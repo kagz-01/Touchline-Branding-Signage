@@ -8,15 +8,9 @@ import { HeaderAuthButton } from './HeaderAuthButton';
 
 export function SpecialismNav({
   brandId,
-  otherBrand,
-  otherLabel,
-  otherHref,
   hubHref,
 }: {
   brandId: BrandId;
-  otherBrand: string;
-  otherLabel: string;
-  otherHref: string;
   hubHref: string;
 }) {
   const pathname = usePathname();
@@ -79,22 +73,12 @@ export function SpecialismNav({
           Hub
         </a>
 
-        {/* Cross-division link */}
-        <a
-          href={otherHref}
-          className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-mono text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-soft)] transition-colors"
-        >
-          <span>{otherLabel}</span>
-          <svg className="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
-        </a>
       </nav>
 
       {/* Right Controls */}
       <div className="flex items-center gap-2.5">
         <ThemeToggle />
-        <HeaderAuthButton />
+        <HeaderAuthButton brandId={brandId === 'branding' ? 'branding' : 'signage'} />
         <Link
           href={quoteHref}
           className="btn-primary text-xs font-semibold py-2 px-4 rounded-xl shadow-sm hover:shadow transition-all"

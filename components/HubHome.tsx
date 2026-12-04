@@ -105,6 +105,8 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
 /* ------------------------------------------------------------------ */
 
 export function HubHome() {
+  const [activePillar, setActivePillar] = useState<'branding' | 'signage'>('branding');
+
   return (
     <div className="relative">
       {/* ── 1. SPLIT CINEMATIC HERO (Asymmetrical Power Split: Hero Stage + 2x2 Quad Gateway) ── */}
@@ -530,9 +532,40 @@ export function HubHome() {
             </div>
           </Reveal>
 
-          <div className="grid lg:grid-cols-2 gap-10">
+          <div role="tablist" aria-label="Browse services by division" className="mb-6 flex w-full max-w-2xl gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-1.5">
+            {([
+              { id: 'branding', label: 'Branding & Merchandise', color: '#c8960c' },
+              { id: 'signage', label: 'Signage & Fabrication', color: '#0070f3' },
+            ] as const).map((tab) => {
+              const isActive = activePillar === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  id={`hub-service-${tab.id}-tab`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="hub-service-panel"
+                  onClick={() => setActivePillar(tab.id)}
+                  className={`min-h-11 flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                    isActive ? 'text-neutral-950 shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                  }`}
+                  style={isActive ? { backgroundColor: tab.color } : undefined}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            id="hub-service-panel"
+            role="tabpanel"
+            aria-labelledby={`hub-service-${activePillar}-tab`}
+            className="max-w-4xl"
+          >
             {/* PILLAR 1: BRANDING */}
-            <Reveal delay={100}>
+            {activePillar === 'branding' && <Reveal delay={100}>
               <div className="card-surface rounded-[var(--radius-lg)] p-8 sm:p-10 border border-[var(--border)] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -579,10 +612,10 @@ export function HubHome() {
                   Launch Branding Platform <span>→</span>
                 </a>
               </div>
-            </Reveal>
+            </Reveal>}
 
             {/* PILLAR 2: SIGNAGE */}
-            <Reveal delay={200}>
+            {activePillar === 'signage' && <Reveal delay={100}>
               <div className="card-surface rounded-[var(--radius-lg)] p-8 sm:p-10 border border-[var(--border)] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -629,7 +662,7 @@ export function HubHome() {
                   Launch Signage Platform <span>→</span>
                 </a>
               </div>
-            </Reveal>
+            </Reveal>}
           </div>
 
           {/* ── Group Sister Brands: TouchGiftShop & Touchline Awards ──── */}

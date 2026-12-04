@@ -140,6 +140,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const brand = brandId === 'hub' ? null : getBrand(brandId);
   const pathname = headers().get('x-pathname') || '';
   const isAdmin = pathname.startsWith('/admin');
+  const isCustomerArea = pathname.startsWith('/account') || pathname.startsWith('/client-dashboard');
+  const hidePublicChrome = isAdmin || isCustomerArea;
 
   // JSON-LD LocalBusiness structured data for Google local search
   const jsonLd = brand
@@ -173,15 +175,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   const body = (
     <body
-      className={`${anton.variable} ${grotesk.variable} ${inter.variable} ${jetbrains.variable} ${playfair.variable} font-body bg-[var(--bg)] text-[var(--text)] antialiased ${isAdmin ? '' : 'pb-16 md:pb-0'}`}
+      className={`${anton.variable} ${grotesk.variable} ${inter.variable} ${jetbrains.variable} ${playfair.variable} font-body bg-[var(--bg)] text-[var(--text)] antialiased ${hidePublicChrome ? '' : 'pb-16 md:pb-0'}`}
     >
-      {!isAdmin && (
+      {!hidePublicChrome && (
         <>
           <div className="gradient-bg" aria-hidden="true" />
           <div className="noise-overlay" aria-hidden="true" />
         </>
       )}
-      {isAdmin ? (
+      {hidePublicChrome ? (
         children
       ) : (
         <>

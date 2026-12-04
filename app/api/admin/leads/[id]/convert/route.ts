@@ -1,15 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/admin-auth";
 
 // Deliberately a manual, admin-triggered action rather than firing automatically
 // on every form submission — that keeps spam/junk enquiries from ever reaching
 // the sourcing board as real tasks. The admin reviews a lead here first, then
 // converts the ones worth acting on.
 export async function POST(_req: NextRequest, { params }: { params: { id: string } }) {
-  const session = await getServerSession(authOptions);
-  if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await requireAdmin();
+  if (denied) return denied;
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {

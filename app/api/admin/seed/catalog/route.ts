@@ -1,15 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { getStaticCatalogItems, getStaticCatalogCategories } from '@/lib/db-catalog';
+import { requireAdmin } from '@/lib/admin-auth';
 
 export async function POST(req: NextRequest) {
   const authHeader = req.headers.get('authorization');
   const secretKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  // Protect seed endpoint
-  if (authHeader !== `Bearer ${secretKey}` && process.env.NODE_ENV === 'production') {
-    return NextResponse.json({ error: 'Unauthorized seed invocation' }, { status: 401 });
-  }
+  const isAuthorizedWithKey = Boolean(secretKey && authHeader === `Bearer ${secretKey}`);
+  const denied = isAuthorizedWithKey ? null : await requireAdmin();
+  if (denied) return denied;
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {

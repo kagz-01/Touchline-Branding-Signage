@@ -9,7 +9,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     <button
       onClick={toggle}
       type="button"
-      className={`relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] text-[var(--text)] transition-all duration-300 shadow-sm group active:scale-95 ${className}`}
+      className={`relative h-11 w-11 flex items-center justify-center rounded-full border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] text-[var(--text)] transition-all duration-300 shadow-sm group active:scale-95 ${className}`}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
       title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
     >

@@ -1,9 +1,15 @@
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { headers } from "next/headers";
+import { authOptions, isAdmin } from "@/lib/auth";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const pathname = headers().get("x-pathname");
+  if (pathname === "/admin/login") return children;
+
   const session = await getServerSession(authOptions);
+  if (!isAdmin(session)) redirect("/admin/login");
 
   return (
     <div className="min-h-screen flex">

@@ -30,80 +30,63 @@ export async function Header({ brand }: { brand: BrandConfig | null }) {
 
     return (
       <header className="glass-nav sticky top-0 z-50 transition-all duration-300">
-        <div className="max-w-content mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-4">
-          {/* Logo Badge */}
-          <Link href="/" data-brand="hub" className="group flex items-center shrink-0">
-            <div className="flex items-center px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] group-hover:border-[var(--accent)]/50 transition-all duration-300 shadow-sm">
-              <Logo brand="hub" className="h-6 sm:h-7 md:h-8 w-auto" />
+        <div className="max-w-content mx-auto px-4 sm:px-6 py-2.5 sm:py-3">
+          <div className="flex items-center justify-between gap-3">
+            <Link href="/" data-brand="hub" className="group flex shrink-0 items-center">
+              <div className="flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 shadow-sm transition-all duration-300 group-hover:border-[var(--accent)]/50">
+                <Logo brand="hub" className="h-6 w-auto sm:h-7 md:h-8" />
+              </div>
+            </Link>
+
+            <nav className="hidden items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 p-1 shadow-sm backdrop-blur-md lg:flex">
+              <Link href="/" className="flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/10 px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent)]" />
+                Hub
+              </Link>
+              <span className="mx-0.5 h-3.5 w-px bg-[var(--border)]" />
+              <a href={brandingUrl} className="flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[#c8960c]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#c8960c]" />
+                Branding
+              </a>
+              <a href={signageUrl} className="flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[#0070f3]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0070f3]" />
+                Signage
+              </a>
+              <a href="https://touchgiftshop.co.ke" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[#9B1B5A]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#9B1B5A]" />
+                Gift Shop ↗
+              </a>
+              <a href={awardsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[#9B2345]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#9B2345]" />
+                Awards ↗
+              </a>
+            </nav>
+
+            <div className="hidden items-center gap-3 lg:flex">
+              <ThemeToggle />
+              <span className="h-4 w-px bg-[var(--border)]" />
+              <HeaderAuthButton brandId="hub" />
+              <Link href="/book" className="btn-primary rounded-xl px-4 py-2 text-xs font-semibold shadow-sm transition-all hover:shadow">
+                Get a Quote <span>→</span>
+              </Link>
             </div>
-          </Link>
 
-          {/* Desktop Nav: Clean Pill Cluster with Active Hub Tab */}
-          <nav className="hidden lg:flex items-center gap-1.5 p-1 rounded-full bg-[var(--surface)]/80 border border-[var(--border)] shadow-sm backdrop-blur-md">
-            <Link
-              href="/"
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-[var(--accent)] bg-[var(--accent)]/10 font-bold border border-[var(--accent)]/20 shadow-xs transition-all"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
-              Hub
-            </Link>
-            <span className="w-px h-3.5 bg-[var(--border)] mx-0.5" />
-            <a
-              href={brandingUrl}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] hover:text-[#c8960c] hover:bg-[var(--bg-soft)] transition-all"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#c8960c]" />
-              Branding
-            </a>
-            <a
-              href={signageUrl}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] hover:text-[#0070f3] hover:bg-[var(--bg-soft)] transition-all"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0070f3]" />
-              Signage
-            </a>
-            <a
-              href="https://touchgiftshop.co.ke"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] hover:text-[#9B1B5A] hover:bg-[var(--bg-soft)] transition-all"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#9B1B5A]" />
-              Gift Shop ↗
-            </a>
-            <a
-              href={awardsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] hover:text-[#9B2345] hover:bg-[var(--bg-soft)] transition-all"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#9B2345]" />
-              Awards ↗
-            </a>
-          </nav>
-
-          {/* Right Action Cluster */}
-          <div className="hidden lg:flex items-center gap-3">
-            <ThemeToggle />
-            <span className="w-px h-4 bg-[var(--border)]" />
-            <HeaderAuthButton />
-            <Link
-              href="/book"
-              className="btn-primary text-xs font-semibold py-2 px-4 rounded-xl shadow-sm hover:shadow transition-all"
-            >
-              Get a Quote <span>→</span>
-            </Link>
+            <div className="flex items-center gap-2 lg:hidden">
+              <ThemeToggle />
+              <HeaderAuthButton mobile brandId="hub" />
+            </div>
           </div>
 
-          {/* Mobile Right Controls & Drawer Trigger */}
-          <MobileNavigation
-            currentBrandId="hub"
-            host={host}
-            brandingUrl={brandingUrl}
-            signageUrl={signageUrl}
-            giftshopUrl="https://touchgiftshop.co.ke"
-            awardsUrl={awardsUrl}
-          />
+          <div className="mt-2 lg:hidden">
+            <MobileNavigation
+              currentBrandId="hub"
+              hubUrl={getCrossBrandUrl('hub', host)}
+              brandingUrl={brandingUrl}
+              signageUrl={signageUrl}
+              giftshopUrl="https://touchgiftshop.co.ke"
+              awardsUrl={awardsUrl}
+            />
+          </div>
         </div>
       </header>
     );
@@ -112,39 +95,39 @@ export async function Header({ brand }: { brand: BrandConfig | null }) {
   /* ── 2. SPECIALISM HEADER (Branding / Signage) ───────────────── */
   const brandId       = typeof effectiveBrand === 'string' ? effectiveBrand : effectiveBrand.id;
   const isBranding    = brandId === 'branding';
-  const otherBrandId  = isBranding ? 'signage' : 'branding';
-  const otherLabel    = isBranding ? 'Signage' : 'Branding';
-  const otherHref     = getCrossBrandUrl(otherBrandId, host);
   const hubHref       = getCrossBrandUrl('hub', host);
 
   return (
     <header className="glass-nav sticky top-0 z-50 transition-all duration-300">
-      <div className="max-w-content mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-4">
-        {/* Division Logo */}
-        <Link href={isBranding ? '/branding' : '/signage'} className="group flex items-center shrink-0">
-          <div className="flex items-center px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] group-hover:border-[var(--accent)]/50 transition-all duration-300 shadow-sm">
-            <Logo brand={brandId} className="h-6 sm:h-7 md:h-8 w-auto" />
+      <div className="max-w-content mx-auto px-4 sm:px-6 py-2.5 sm:py-3">
+        <div className="flex items-center justify-between gap-3">
+          <Link href={isBranding ? '/branding' : '/signage'} className="group flex shrink-0 items-center">
+            <div className="flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 shadow-sm transition-all duration-300 group-hover:border-[var(--accent)]/50">
+              <Logo brand={brandId} className="h-6 w-auto sm:h-7 md:h-8" />
+            </div>
+          </Link>
+
+          <SpecialismNav
+            brandId={brandId}
+            hubHref={hubHref}
+          />
+
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            <HeaderAuthButton mobile brandId={brandId} />
           </div>
-        </Link>
+        </div>
 
-        {/* Center / Desktop Nav */}
-        <SpecialismNav
-          brandId={brandId}
-          otherBrand={otherBrandId}
-          otherLabel={otherLabel}
-          otherHref={otherHref}
-          hubHref={hubHref}
-        />
-
-        {/* Mobile Right Controls & Drawer Trigger */}
-        <MobileNavigation
-          currentBrandId={brandId}
-          host={host}
-          brandingUrl={getCrossBrandUrl('branding', host)}
-          signageUrl={getCrossBrandUrl('signage', host)}
-          giftshopUrl="https://touchgiftshop.co.ke"
-          awardsUrl="https://awards.touchlineltd.co.ke"
-        />
+        <div className="mt-2 lg:hidden">
+          <MobileNavigation
+            currentBrandId={brandId}
+            hubUrl={hubHref}
+            brandingUrl={getCrossBrandUrl('branding', host)}
+            signageUrl={getCrossBrandUrl('signage', host)}
+            giftshopUrl="https://touchgiftshop.co.ke"
+            awardsUrl="https://awards.touchlineltd.co.ke"
+          />
+        </div>
       </div>
     </header>
   );

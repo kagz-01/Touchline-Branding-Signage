@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import type { Session } from 'next-auth';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 const NAV = [
   {
     id: 'overview',
-    label: 'Overview',
-    href: '/client-dashboard',
+    label: 'My Account',
+    href: '/account',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
         <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
@@ -73,8 +74,8 @@ const NAV = [
 function NavLink({ item, collapsed }: { item: typeof NAV[0]; collapsed?: boolean }) {
   const pathname = usePathname();
   // exact match for overview, startsWith for others
-  const isActive = item.href === '/client-dashboard'
-    ? pathname === '/client-dashboard'
+  const isActive = item.href === '/account'
+    ? pathname === '/account'
     : Boolean(pathname?.startsWith(item.href));
 
   return (
@@ -99,9 +100,11 @@ function NavLink({ item, collapsed }: { item: typeof NAV[0]; collapsed?: boolean
 export default function ClientDashboardShell({
   children,
   session,
+  returnHref = '/',
 }: {
   children: React.ReactNode;
   session: Session;
+  returnHref?: string;
 }) {
   const user = session.user;
 
@@ -110,10 +113,11 @@ export default function ClientDashboardShell({
       {/* ── Sidebar (desktop) ─────────────────── */}
       <aside className="hidden md:flex flex-col w-64 shrink-0 border-r border-[var(--border)] bg-[var(--bg-soft)] sticky top-0 h-screen overflow-y-auto">
         {/* Logo area */}
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-[var(--border)]">
-          <Link href="/" className="text-xs font-mono text-[var(--accent)] uppercase tracking-widest hover:opacity-80 transition-opacity">
+        <div className="flex items-center justify-between gap-3 px-5 py-5 border-b border-[var(--border)]">
+          <Link href={returnHref} className="text-xs font-mono text-[var(--accent)] uppercase tracking-widest hover:opacity-80 transition-opacity">
             ← Touchline
           </Link>
+          <ThemeToggle />
         </div>
 
         {/* Nav */}
@@ -140,7 +144,7 @@ export default function ClientDashboardShell({
             </div>
           </div>
           <button
-            onClick={() => signOut({ callbackUrl: '/' })}
+            onClick={() => signOut({ callbackUrl: returnHref })}
             className="mt-2 w-full text-xs text-[var(--text-muted)] hover:text-[var(--text)] py-1.5 rounded-lg hover:bg-[var(--surface)] transition-colors text-left px-2"
           >
             Sign out
@@ -152,9 +156,12 @@ export default function ClientDashboardShell({
       <div className="flex-1 flex flex-col min-w-0">
         {/* Mobile top bar */}
         <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[var(--bg-soft)] border-b border-[var(--border)]">
-          <Link href="/" className="text-xs font-mono text-[var(--accent)] uppercase tracking-widest">← Touchline</Link>
-          <span className="text-sm font-semibold text-[var(--text)]">Dashboard</span>
-          <button onClick={() => signOut({ callbackUrl: '/' })} className="text-xs text-[var(--text-muted)]">Out</button>
+          <Link href={returnHref} className="text-xs font-mono text-[var(--accent)] uppercase tracking-widest">← Touchline</Link>
+          <span className="text-sm font-semibold text-[var(--text)]">My Account</span>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button onClick={() => signOut({ callbackUrl: returnHref })} className="text-xs text-[var(--text-muted)]">Sign out</button>
+          </div>
         </header>
 
         <main className="flex-1 p-4 md:p-8 pb-24 md:pb-8">
@@ -177,8 +184,8 @@ export default function ClientDashboardShell({
 
 function MobileNavItem({ item }: { item: typeof NAV[0] }) {
   const pathname = usePathname();
-  const isActive = item.href === '/client-dashboard'
-    ? pathname === '/client-dashboard'
+  const isActive = item.href === '/account'
+    ? pathname === '/account'
     : Boolean(pathname?.startsWith(item.href));
 
   return (

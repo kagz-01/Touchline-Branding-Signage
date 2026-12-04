@@ -1,5 +1,5 @@
-import Overview from '@/components/client-dashboard/Overview';
+import { redirect } from 'next/navigation';
 
 export default function ClientDashboardPage() {
-  return <Overview />;
+  redirect('/account');
 }

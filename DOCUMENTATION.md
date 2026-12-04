@@ -151,10 +151,16 @@ The signage vertical handles **signage design, fabrication, and installation**.
 
 ### For Admins (/admin)
 
-1. **Sign in** — Google OAuth (email must be in the ADMIN_EMAILS allowlist)
+1. **Sign in** — Google OAuth (only addresses in the ADMIN_EMAILS allowlist can access staff tools)
 2. **View leads** — All submissions from both brands, filterable by brand and status
 3. **Update status** — Mark leads as: New → Contacted → Converted → Closed
 4. **Convert to Task** — One click sends the lead to the inventory-platform as a SourcingTask
+
+### Customer Accounts
+
+- Customers sign in from the Hub, Branding, or Signage and return to the same division.
+- The account page shows the customer's profile, quotation and service requests, documents, and project links.
+- `/admin` remains staff-only; admin pages and API routes require an email allowlisted in `ADMIN_EMAILS`.
 
 ### Spam Protection
 
@@ -258,9 +264,12 @@ touchline-platform/
 | Variable | Purpose | Required |
 |----------|---------|----------|
 | `NEXTAUTH_SECRET` | Session encryption key | Yes |
-| `GOOGLE_CLIENT_ID` | Google OAuth client ID | For /admin |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret | For /admin |
+| `NEXTAUTH_URL` | Canonical auth URL; use the Hub domain in production | Yes |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID | For customer and admin sign-in |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret | For customer and admin sign-in |
 | `ADMIN_EMAILS` | Comma-separated allowed admin emails | For /admin |
+| `ADMIN_PASSWORD` | Optional password for the separate admin login form | Optional |
+| `AUTH_COOKIE_DOMAIN` | Shared auth cookie domain for custom production domains | Optional |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL | For leads |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key | For leads |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key | For leads |

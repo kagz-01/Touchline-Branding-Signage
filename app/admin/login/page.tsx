@@ -10,7 +10,7 @@ function LoginCard() {
   const denied = params?.get("error") === "AccessDenied" || params?.get("error") === "CredentialsSignin";
   const googleConfigured = Boolean(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID);
 
-  const [email, setEmail] = useState("touchlinebrandingsignage@gmail.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -76,6 +76,7 @@ function LoginCard() {
                 type="email"
                 required
                 value={email}
+                autoComplete="username"
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)] text-[var(--text)] font-mono"
               />

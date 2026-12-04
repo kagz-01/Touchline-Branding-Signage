@@ -284,7 +284,7 @@ export function EcosystemInteractiveShowcase() {
   const current = DIVISION_DATA[activeTab];
 
   return (
-    <section className="section-py bg-[var(--bg)] border-b border-[var(--border)] relative overflow-hidden">
+    <section id="hub-work" className="section-py bg-[var(--bg)] border-b border-[var(--border)] relative overflow-hidden">
       <div className="max-w-content mx-auto px-6">
         {/* Section Header */}
         <Reveal>

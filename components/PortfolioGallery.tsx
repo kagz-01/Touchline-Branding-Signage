@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import type { BrandConfig } from '@/config/brands';
 import type { PortfolioItem } from '@/config/brands';
 import { Reveal } from './Reveal';
@@ -15,6 +15,7 @@ import { SIGNAGE_CATALOG_ITEMS, SIGNAGE_CATALOG_CATEGORIES } from '@/config/sign
 import { BRANDING_CATALOG_ITEMS, BRANDING_CATALOG_CATEGORIES } from '@/config/branding-catalog';
 import { AWARDS_CATALOG_ITEMS, AWARDS_CATALOG_CATEGORIES } from '@/config/awards-catalog';
 import type { CatalogItemDB } from '@/lib/supabase';
+import { BrandingCartDrawer, type BrandingCartItem } from './BrandingCart';
 
 export type PortfolioGalleryItem = PortfolioItem & {
   sector?: string;
@@ -23,6 +24,31 @@ export type PortfolioGalleryItem = PortfolioItem & {
   outcome?: string;
   division?: 'branding' | 'signage' | 'awards';
 };
+
+const BRANDING_CART_STORAGE_KEY = 'touchline-branding-cart';
+const BRANDING_QUOTE_CART_KEY = 'touchline-branding-quote-cart';
+
+function isBrandingCartItem(value: unknown): value is BrandingCartItem {
+  if (!value || typeof value !== 'object') return false;
+  return (
+    'id' in value
+    && typeof value.id === 'string'
+    && 'sku' in value
+    && typeof value.sku === 'string'
+    && 'title' in value
+    && typeof value.title === 'string'
+    && 'image' in value
+    && typeof value.image === 'string'
+    && 'priceKes' in value
+    && typeof value.priceKes === 'number'
+    && Number.isFinite(value.priceKes)
+    && value.priceKes > 0
+    && 'quantity' in value
+    && typeof value.quantity === 'number'
+    && Number.isInteger(value.quantity)
+    && value.quantity > 0
+  );
+}
 
 const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
   // ── BRANDING CASE STUDIES ──
@@ -593,6 +619,7 @@ export function PortfolioGallery({
   items?: PortfolioItem[];
   initialDivision?: 'all' | 'branding' | 'signage' | 'awards';
 }) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const brandQuery = searchParams?.get('brand');
 
@@ -606,7 +633,9 @@ export function PortfolioGallery({
 
   const [selectedDivision, setSelectedDivision] = useState<'all' | 'branding' | 'signage' | 'awards'>(resolvedInitial);
   const [selectedSector, setSelectedSector] = useState<string>('All Sectors');
-  const [viewMode, setViewMode] = useState<'case-studies' | 'catalog-archive'>('case-studies');
+  const [viewMode, setViewMode] = useState<'case-studies' | 'catalog-archive'>(
+    resolvedInitial === 'branding' ? 'catalog-archive' : 'case-studies'
+  );
   const [catalogSubcategory, setCatalogSubcategory] = useState<string>('all');
   const [catalogSearch, setCatalogSearch] = useState<string>('');
 
@@ -630,9 +659,87 @@ export function PortfolioGallery({
     division: 'signage' | 'branding' | 'awards';
     priceKes?: number;
   } | null>(null);
+  const [brandingCartItems, setBrandingCartItems] = useState<BrandingCartItem[]>([]);
+  const [brandingCartReady, setBrandingCartReady] = useState(false);
+  const [isBrandingCartOpen, setIsBrandingCartOpen] = useState(false);
+  const [cartQuoteError, setCartQuoteError] = useState<string | null>(null);
 
   // Live Supabase Database state
   const [dbItems, setDbItems] = useState<CatalogItemDB[] | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(BRANDING_CART_STORAGE_KEY);
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setBrandingCartItems(parsed.filter(isBrandingCartItem));
+        }
+      }
+    } catch (error) {
+      console.error('[branding-cart] unable to load saved cart:', error);
+    } finally {
+      setBrandingCartReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!brandingCartReady) return;
+    try {
+      if (brandingCartItems.length) {
+        window.localStorage.setItem(BRANDING_CART_STORAGE_KEY, JSON.stringify(brandingCartItems));
+      } else {
+        window.localStorage.removeItem(BRANDING_CART_STORAGE_KEY);
+      }
+    } catch (error) {
+      console.error('[branding-cart] unable to save cart:', error);
+    }
+  }, [brandingCartItems, brandingCartReady]);
+
+  function addBrandingProductToCart(item: {
+    id: string;
+    sku: string;
+    title: string;
+    image: string;
+    priceKes?: number;
+  }) {
+    if (typeof item.priceKes !== 'number' || item.priceKes <= 0) return;
+    const priceKes = item.priceKes;
+    setBrandingCartItems((current) => {
+      const existing = current.find((cartItem) => cartItem.id === item.id);
+      if (existing) {
+        return current.map((cartItem) => (
+          cartItem.id === item.id
+            ? { ...cartItem, quantity: cartItem.quantity + 1 }
+            : cartItem
+        ));
+      }
+      return [...current, { ...item, priceKes, quantity: 1 }];
+    });
+    setCartQuoteError(null);
+    setIsBrandingCartOpen(true);
+  }
+
+  function changeBrandingCartQuantity(id: string, quantity: number) {
+    if (quantity < 1) {
+      setBrandingCartItems((current) => current.filter((item) => item.id !== id));
+      return;
+    }
+    setBrandingCartItems((current) => current.map((item) => (
+      item.id === id ? { ...item, quantity } : item
+    )));
+  }
+
+  function requestBrandingCartQuote() {
+    try {
+      window.sessionStorage.setItem(BRANDING_QUOTE_CART_KEY, JSON.stringify(brandingCartItems));
+      setCartQuoteError(null);
+      router.push('/book?brand=branding&fromCart=1');
+    } catch (error) {
+      console.error('[branding-cart] unable to prepare quote request:', error);
+      setCartQuoteError('Your browser could not prepare the cart details. Please try again or request a quote for each item.');
+    }
+  }
 
   useEffect(() => {
     let isMounted = true;
@@ -659,7 +766,7 @@ export function PortfolioGallery({
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [dbItems]);
 
   // 1. Featured Case Studies Filter
   const allProjects = EXTENDED_PORTFOLIO;
@@ -687,7 +794,7 @@ export function PortfolioGallery({
         specs: item.specs || [],
         turnaround: item.turnaround || '3 - 5 Days',
         division: item.division,
-        priceKes: item.price_kes || (item.division === 'signage' ? 18000 : 1500),
+        priceKes: item.price_kes ?? undefined,
       }));
     }
 
@@ -717,7 +824,6 @@ export function PortfolioGallery({
         specs: it.specs,
         turnaround: it.turnaround,
         division: 'signage',
-        priceKes: 18000,
       });
     });
 
@@ -893,16 +999,34 @@ export function PortfolioGallery({
                           : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                       }`}
                     >
-                      Complete Works Archive ({filteredCatalogItems.length})
+                      Product Catalog ({filteredCatalogItems.length})
                     </button>
                   </div>
                 </div>
 
-                <div className="text-xs font-mono text-[var(--text-muted)]">
-                  {viewMode === 'case-studies' ? (
-                    <>Showing detailed rollouts with delivery metrics</>
-                  ) : (
-                    <>Showing authentic photography catalog ({filteredCatalogItems.length} items)</>
+                <div className="flex items-center gap-3">
+                  <p className="text-xs font-mono text-[var(--text-muted)]">
+                    {viewMode === 'case-studies'
+                      ? 'Detailed rollouts with delivery metrics'
+                      : `Shop-ready products and custom work (${filteredCatalogItems.length})`}
+                  </p>
+                  {viewMode === 'catalog-archive' && (selectedDivision === 'branding' || brandingCartItems.length > 0) && (
+                    <button
+                      type="button"
+                      onClick={() => setIsBrandingCartOpen(true)}
+                      className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]"
+                      aria-label={`Open cart, ${brandingCartItems.reduce((sum, item) => sum + item.quantity, 0)} items`}
+                    >
+                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                        <path d="M3 3h2l2.2 11.2a2 2 0 002 1.6h8.9a2 2 0 002-1.6L22 7H6" strokeLinecap="round" strokeLinejoin="round" />
+                        <circle cx="10" cy="20" r="1" />
+                        <circle cx="18" cy="20" r="1" />
+                      </svg>
+                      Cart
+                      <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 text-[10px] text-[var(--accent-ink)]">
+                        {brandingCartItems.reduce((sum, item) => sum + item.quantity, 0)}
+                      </span>
+                    </button>
                   )}
                 </div>
               </div>
@@ -1154,6 +1278,8 @@ export function PortfolioGallery({
                       : item.division === 'branding'
                       ? '#c8960c'
                       : '#9B2345';
+                  const isPricedBranding = item.division === 'branding' && Boolean(item.priceKes && item.priceKes > 0);
+                  const quoteHref = `/book?brand=${item.division}&service=${encodeURIComponent(`${item.title} (SKU: ${item.sku})`)}`;
 
                   return (
                     <Reveal key={item.id} delay={(idx % 4) * 60}>
@@ -1162,14 +1288,14 @@ export function PortfolioGallery({
                           {/* Image Container */}
                           <div
                             onClick={() => setActiveCatalogModalItem(item)}
-                            className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[var(--bg-soft)] border border-[var(--border)] mb-3 cursor-pointer group-hover:opacity-95"
+                            className="relative aspect-square w-full rounded-lg overflow-hidden bg-[var(--bg-soft)] border border-[var(--border)] mb-3 cursor-pointer group-hover:opacity-95"
                           >
                             <Image
                               src={item.image}
                               alt={item.title}
                               fill
-                              className="object-cover group-hover:scale-105 transition-transform duration-500"
-                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                              className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                             />
                             <div className="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-black/70 text-white backdrop-blur-xs">
                               {item.badge}
@@ -1209,35 +1335,52 @@ export function PortfolioGallery({
                           </ul>
                         </div>
 
-                        {/* Card Bottom: Lead time & Quote CTA */}
-                        <div className="pt-2.5 border-t border-[var(--border)] flex items-center justify-between text-xs">
-                          <div>
-                            <span className="text-[9px] text-[var(--text-muted)] font-mono block">
-                              Turnaround
-                            </span>
-                            <span className="font-mono font-bold text-[var(--text)] text-[11px]">
-                              {item.turnaround}
-                            </span>
+                        {/* Card Bottom: Price, lead time and next steps */}
+                        <div className="space-y-3 border-t border-[var(--border)] pt-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <span className="block font-mono text-[9px] text-[var(--text-muted)] uppercase">
+                                {item.priceKes ? 'Indicative unit price' : 'Pricing'}
+                              </span>
+                              <span className="text-xs font-bold text-[var(--text)]">
+                                {item.priceKes ? `From KES ${item.priceKes.toLocaleString()}` : 'Custom quotation'}
+                              </span>
+                            </div>
+                            <div className="text-right">
+                              <span className="block font-mono text-[9px] text-[var(--text-muted)] uppercase">Lead time</span>
+                              <span className="text-[11px] font-semibold text-[var(--text)]">{item.turnaround}</span>
+                            </div>
                           </div>
 
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              onClick={() => setActiveCatalogModalItem(item)}
-                              className="px-2 py-1 rounded text-[11px] font-mono bg-[var(--bg-soft)] text-[var(--text)] hover:bg-[var(--border)]"
-                            >
-                              Specs
-                            </button>
-                            <a
-                              href={`https://wa.me/254700000000?text=${encodeURIComponent(
-                                `Hi Touchline, I am inquiring about ${item.title} (${item.sku}) from your online works catalog.`
-                              )}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-2.5 py-1 rounded text-[11px] font-bold text-white shadow-xs"
-                              style={{ backgroundColor: divColor }}
-                            >
-                              Quote ↗
-                            </a>
+                          <div className={`grid gap-2 ${isPricedBranding ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                            {isPricedBranding && (
+                              <button
+                                type="button"
+                                onClick={() => addBrandingProductToCart(item)}
+                                className="min-h-10 rounded-lg border border-[var(--border)] px-2 text-[11px] font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
+                              >
+                                Add to cart
+                              </button>
+                            )}
+                            {item.division === 'awards' ? (
+                              <a
+                                href={`https://wa.me/${brand.contactPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi Touchline, I am inquiring about ${item.title} (${item.sku}) from your online works catalog.`)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex min-h-10 items-center justify-center rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
+                                style={{ backgroundColor: divColor }}
+                              >
+                                Get a quote ↗
+                              </a>
+                            ) : (
+                              <Link
+                                href={quoteHref}
+                                className="flex min-h-10 items-center justify-center rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
+                                style={{ backgroundColor: divColor }}
+                              >
+                                Get a quote →
+                              </Link>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -1412,24 +1555,50 @@ export function PortfolioGallery({
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
+                {activeCatalogModalItem.priceKes && activeCatalogModalItem.priceKes > 0 && (
+                  <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-soft)] p-3">
+                    <span className="text-xs text-[var(--text-muted)]">Indicative unit price</span>
+                    <span className="font-semibold text-[var(--text)]">KES {activeCatalogModalItem.priceKes.toLocaleString()}</span>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
                   <button
                     onClick={() => setActiveCatalogModalItem(null)}
                     className="btn-ghost text-xs"
                   >
                     Close
                   </button>
-                  <a
-                    href={`https://wa.me/254700000000?text=${encodeURIComponent(
-                      `Hi Touchline, I am requesting a quote for ${activeCatalogModalItem.title} (Code: ${activeCatalogModalItem.sku}) from your official works catalog.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary text-xs font-semibold py-2.5 px-6 flex items-center gap-2"
-                  >
-                    <span>Request WhatsApp Quote</span>
-                    <span>↗</span>
-                  </a>
+                  <div className="flex flex-wrap gap-2">
+                    {activeCatalogModalItem.division === 'branding'
+                      && activeCatalogModalItem.priceKes
+                      && activeCatalogModalItem.priceKes > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => addBrandingProductToCart(activeCatalogModalItem)}
+                          className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]"
+                        >
+                          Add to cart
+                        </button>
+                      )}
+                    {activeCatalogModalItem.division === 'awards' ? (
+                      <a
+                        href={`https://wa.me/${brand.contactPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi Touchline, I am requesting a quote for ${activeCatalogModalItem.title} (Code: ${activeCatalogModalItem.sku}) from your official works catalog.`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-semibold"
+                      >
+                        Get a quote ↗
+                      </a>
+                    ) : (
+                      <Link
+                        href={`/book?brand=${activeCatalogModalItem.division}&service=${encodeURIComponent(`${activeCatalogModalItem.title} (SKU: ${activeCatalogModalItem.sku})`)}`}
+                        className="btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-semibold"
+                      >
+                        Get a quote →
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1458,6 +1627,15 @@ export function PortfolioGallery({
             </Reveal>
           </div>
         )}
+        <BrandingCartDrawer
+          open={isBrandingCartOpen}
+          items={brandingCartItems}
+          error={cartQuoteError}
+          onClose={() => setIsBrandingCartOpen(false)}
+          onQuantityChange={changeBrandingCartQuantity}
+          onRemove={(id) => setBrandingCartItems((current) => current.filter((item) => item.id !== id))}
+          onRequestQuote={requestBrandingCartQuote}
+        />
       </div>
     </section>
   );

@@ -54,15 +54,23 @@ deliberately simpler than inventory-platform's full org/invite system, since
 it's just "can this Google account see enquiries," not a multi-tenant app:
 
 - Sign-in is Google OAuth, same as your other Touchline apps, but access is
-  a plain comma-separated email allowlist (`ADMIN_EMAILS`) checked at
-  sign-in \u2014 no invite flow to run first. Add or remove an admin by editing
-  one env var and redeploying.
-- Route protection lives in `middleware.ts` (checks for a valid session JWT
-  on any `/admin/*` or `/api/admin/*` request) \u2014 not just a client-side
-  redirect, so a signed-out visitor can't see a flash of the leads list.
+  granted to addresses in the comma-separated `ADMIN_EMAILS` allowlist \u2014
+  no invite flow to run first. Add or remove an admin by editing that env var
+  and redeploying. An optional `ADMIN_PASSWORD` enables the separate admin
+  credentials form.
+- Server-side authorization protects the admin pages and `/api/admin/*`
+  endpoints. A regular signed-in customer cannot access staff data or actions.
 - `/admin/leads` lists every submission across both brands, filterable by
   brand and status, with an inline status dropdown per row.
 - `robots.ts` disallows `/admin` from being indexed on every brand.
+
+## Customer accounts
+
+Customers can sign in from the Hub, Branding, or Signage and return to the
+matching division. Their account shows their profile, quote and service
+requests, shared documents, and project links. Branding and Signage keep
+division-specific entry points while the Hub remains the place to explore all
+four Touchline destinations.
 
 ## Sourcing-platform hand-off
 

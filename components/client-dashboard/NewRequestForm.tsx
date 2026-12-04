@@ -17,13 +17,17 @@ export default function NewRequestForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const preType = (searchParams?.get('type') ?? 'quote') as RequestType;
+  const requestedDivision = searchParams?.get('division');
+  const initialDivision = requestedDivision === 'branding' || requestedDivision === 'signage'
+    ? requestedDivision
+    : 'hub';
 
   const [step, setStep]           = useState(1);
   const [type, setType]           = useState<RequestType>(preType);
   const [title, setTitle]         = useState('');
   const [description, setDesc]    = useState('');
   const [priority, setPriority]   = useState<Priority>('normal');
-  const [division, setDivision]   = useState<'branding' | 'signage' | 'hub'>('hub');
+  const [division, setDivision]   = useState<'branding' | 'signage' | 'hub'>(initialDivision);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError]         = useState('');
   const titleRef = useRef<HTMLInputElement>(null);

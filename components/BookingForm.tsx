@@ -4,6 +4,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { BrandConfig } from '@/config/brands';
 import { BRANDS } from '@/config/brands';
+import type { BrandingCartItem } from './BrandingCart';
 
 type Step = 1 | 2 | 3;
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
@@ -22,10 +23,32 @@ const QUANTITY_OPTIONS = [
   '500+ units',
   'Not sure yet',
 ];
+const BRANDING_QUOTE_CART_KEY = 'touchline-branding-quote-cart';
+
+function isBrandingQuoteItem(value: unknown): value is BrandingCartItem {
+  if (!value || typeof value !== 'object') return false;
+  return (
+    'id' in value
+    && typeof value.id === 'string'
+    && 'sku' in value
+    && typeof value.sku === 'string'
+    && 'title' in value
+    && typeof value.title === 'string'
+    && 'priceKes' in value
+    && typeof value.priceKes === 'number'
+    && Number.isFinite(value.priceKes)
+    && value.priceKes > 0
+    && 'quantity' in value
+    && typeof value.quantity === 'number'
+    && Number.isInteger(value.quantity)
+    && value.quantity > 0
+  );
+}
 
 export function BookingForm({ brand }: { brand: BrandConfig }) {
   const searchParams = useSearchParams();
   const preselectedService = searchParams?.get('service') || '';
+  const isCartQuote = searchParams?.get('fromCart') === '1';
 
   const initialDivision = (brand.id === 'signage' ? 'signage' : 'branding') as 'branding' | 'signage';
   const [division, setDivision] = useState<'branding' | 'signage'>(initialDivision);
@@ -56,6 +79,39 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
       setFormData((prev) => ({ ...prev, service: preselectedService }));
     }
   }, [preselectedService, formData.service]);
+
+  useEffect(() => {
+    if (!isCartQuote) return;
+
+    try {
+      const saved = window.sessionStorage.getItem(BRANDING_QUOTE_CART_KEY);
+      if (!saved) throw new Error('Cart quote details are missing.');
+
+      const parsed: unknown = JSON.parse(saved);
+      if (!Array.isArray(parsed)) throw new Error('Cart quote details are invalid.');
+      const items = parsed.filter(isBrandingQuoteItem);
+      if (items.length === 0) throw new Error('The cart has no valid products to quote.');
+
+      const productLines = items.map((item) => (
+        `${item.quantity} × ${item.title} (SKU ${item.sku}) — KES ${item.priceKes.toLocaleString()} each`
+      ));
+      setFormData((previous) => ({
+        ...previous,
+        service: 'Branding products basket',
+        message: [
+          previous.message,
+          'Products requested:',
+          ...productLines,
+          'Please confirm final pricing, branding options and delivery.',
+        ].filter(Boolean).join('\n'),
+      }));
+      window.sessionStorage.removeItem(BRANDING_QUOTE_CART_KEY);
+    } catch (error) {
+      console.error('[booking-form] unable to load cart quote details:', error);
+      setStatus('error');
+      setErrorMsg('We could not load the products in your quote request. Return to the cart and try again, or list the products in the request details.');
+    }
+  }, [isCartQuote]);
 
   const updateField = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -427,6 +483,11 @@ function StepTwo({
           className="appearance-none bg-transparent border-b border-[var(--border)] pb-3 text-[var(--text)] focus:border-[var(--accent)] focus:outline-none transition-colors rounded-none"
         >
           <option value="" className="bg-[var(--bg)]">Select a {division} service</option>
+          {formData.service === 'Branding products basket' && (
+            <option value="Branding products basket" className="bg-[var(--bg)]">
+              Branding products basket
+            </option>
+          )}
           {brand.serviceCategories.map((cat) => (
             <optgroup key={cat.name} label={cat.name}>
               {cat.services.map((s) => (
