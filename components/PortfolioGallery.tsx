@@ -15,6 +15,7 @@ import { SIGNAGE_CATALOG_ITEMS, SIGNAGE_CATALOG_CATEGORIES } from '@/config/sign
 import { BRANDING_CATALOG_ITEMS, BRANDING_CATALOG_CATEGORIES } from '@/config/branding-catalog';
 import { AWARDS_CATALOG_ITEMS, AWARDS_CATALOG_CATEGORIES } from '@/config/awards-catalog';
 import type { CatalogItemDB } from '@/lib/supabase';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 import { BrandingCartDrawer, type BrandingCartItem } from './BrandingCart';
 
 export type PortfolioGalleryItem = PortfolioItem & {
@@ -1364,7 +1365,10 @@ export function PortfolioGallery({
                             )}
                             {item.division === 'awards' ? (
                               <a
-                                href={`https://wa.me/${brand.contactPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi Touchline, I am inquiring about ${item.title} (${item.sku}) from your online works catalog.`)}`}
+                                href={buildWhatsAppUrl(
+                                  buildWhatsAppMessage(`I'm interested in ${item.title} (SKU: ${item.sku}). Please share details and pricing.`, brand.name),
+                                  brand.contactPhone,
+                                )}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex min-h-10 items-center justify-center rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
@@ -1583,7 +1587,10 @@ export function PortfolioGallery({
                       )}
                     {activeCatalogModalItem.division === 'awards' ? (
                       <a
-                        href={`https://wa.me/${brand.contactPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi Touchline, I am requesting a quote for ${activeCatalogModalItem.title} (Code: ${activeCatalogModalItem.sku}) from your official works catalog.`)}`}
+                        href={buildWhatsAppUrl(
+                          buildWhatsAppMessage(`I'm interested in ${activeCatalogModalItem.title} (code: ${activeCatalogModalItem.sku}). Please share a quote.`, brand.name),
+                          brand.contactPhone,
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-semibold"

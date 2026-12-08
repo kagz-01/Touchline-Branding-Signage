@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 const FAQS = [
   {
@@ -33,20 +34,23 @@ export default function SupportView() {
 
       {/* Quick contact */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="tel:+254722668696"
+        <a href="tel:+254700485400"
           className="flex items-center gap-4 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
           <span className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-2xl group-hover:bg-[var(--accent)] transition-colors">📞</span>
           <div>
             <p className="font-semibold text-sm text-[var(--text)]">Call Us</p>
-            <p className="text-xs text-[var(--text-muted)]">+254 722 668 696</p>
+            <p className="text-xs text-[var(--text-muted)]">+254 700 485400</p>
           </div>
         </a>
-        <a href="https://wa.me/254722668696" target="_blank" rel="noopener noreferrer"
+        <a
+          href={buildWhatsAppUrl(buildWhatsAppMessage('I need help with my account. Please advise me on the next steps.'))}
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex items-center gap-4 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
           <span className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-2xl group-hover:bg-[var(--accent)] transition-colors">💬</span>
           <div>
             <p className="font-semibold text-sm text-[var(--text)]">WhatsApp</p>
-            <p className="text-xs text-[var(--text-muted)]">Quick responses on WhatsApp</p>
+            <p className="text-xs text-[var(--text-muted)]">Message our support team on WhatsApp</p>
           </div>
         </a>
         <a href="mailto:info@touchlineltd.co.ke"

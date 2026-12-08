@@ -132,7 +132,7 @@ export default function TermsPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2 mt-2">
               <li>Email: info@touchlineltd.co.ke</li>
-              <li>Phone: +254 722 668 696</li>
+              <li>Phone: +254 700 485400</li>
             </ul>
           </section>
         </div>

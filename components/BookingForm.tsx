@@ -4,6 +4,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { BrandConfig } from '@/config/brands';
 import { BRANDS } from '@/config/brands';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 import type { BrandingCartItem } from './BrandingCart';
 
 type Step = 1 | 2 | 3;
@@ -329,7 +330,10 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
           <div className="glass rounded-[var(--radius-lg)] p-6">
             <p className="text-mono-label text-[9px] mb-3">Quick chat?</p>
             <a
-              href={`https://wa.me/${brand.contactPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi ${brand.name}, I'd like to get a quote.`)}`}
+              href={buildWhatsAppUrl(
+                buildWhatsAppMessage("I'd like help with a quote. Please advise me on the next steps.", brand.name),
+                brand.contactPhone,
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 group"
@@ -343,7 +347,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
                 <span className="text-sm font-semibold text-[var(--text)] block group-hover:text-green-500 transition-colors">
                   WhatsApp Us
                 </span>
-                <span className="text-xs text-[var(--text-muted)]">Instant response</span>
+                <span className="text-xs text-[var(--text-muted)]">Opens a ready-to-send message</span>
               </div>
             </a>
           </div>
@@ -607,10 +611,11 @@ function StepThree({ formData, updateField }: { formData: Record<string, string>
 /* ------------------------------------------------------------------ */
 
 function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Record<string, string> }) {
-  const whatsappMessage = encodeURIComponent(
-    `Hi ${brand.name}, I just submitted a quote request.\n\nService: ${formData.service}\nQuantity: ${formData.quantity || 'Not specified'}\nLocation: ${formData.location || 'Not specified'}\n\nLooking forward to hearing from you!`
+  const whatsappMessage = buildWhatsAppMessage(
+    `I submitted a quote request.\n\nService: ${formData.service}\nQuantity: ${formData.quantity || 'Not specified'}\nLocation: ${formData.location || 'Not specified'}\n\nPlease advise me on the next steps.`,
+    brand.name,
   );
-  const whatsappUrl = `https://wa.me/${brand.contactPhone.replace(/\D/g, '')}?text=${whatsappMessage}`;
+  const whatsappUrl = buildWhatsAppUrl(whatsappMessage, brand.contactPhone);
 
   return (
     <div className="max-w-2xl mx-auto text-center py-12 animate-fade-in-up">

@@ -27,7 +27,9 @@ export default function PrivacyPage() {
             <p className="mb-4">We collect information you provide directly:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Name, email address, phone number</li>
-              <li>Company name and business details</li>
+              <li>Account profile details such as company, job role, department, business address, and preferred follow-up method</li>
+              <li>Google profile name and image when you choose Google sign-in</li>
+              <li>For email/password accounts, password hashes and email-verification or password-reset token hashes</li>
               <li>Project specifications (logos, designs, quantities)</li>
               <li>Delivery addresses</li>
               <li>Payment information (processed securely via third-party providers)</li>
@@ -43,12 +45,17 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-display text-2xl mb-4">3. How we use your information</h2>
             <ul className="list-disc pl-6 space-y-2">
+              <li>To maintain your account and provide access to your profile and request history</li>
+              <li>To verify email addresses and support password recovery</li>
               <li>To respond to your enquiries and provide quotes</li>
               <li>To process orders and deliver products/services</li>
               <li>To send project updates and order confirmations</li>
               <li>To improve our website and services</li>
               <li>To comply with legal obligations</li>
             </ul>
+            <p className="mt-4">
+              Your preferred follow-up method helps our team choose how to contact you; it does not enable automatic email or WhatsApp notifications.
+            </p>
           </section>
 
           <section>
@@ -120,7 +127,7 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2 mt-2">
               <li>Email: info@touchlineltd.co.ke</li>
-              <li>Phone: +254 722 668 696</li>
+              <li>Phone: +254 700 485400</li>
               <li>Location: Nairobi, Kenya</li>
             </ul>
           </section>

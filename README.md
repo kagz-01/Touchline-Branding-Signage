@@ -23,7 +23,7 @@ color block in `app/globals.css`, new subdomain check in `lib/brand.ts`.
 - Cross-sell banner on every brand page linking to the other vertical
 - Footer link out to TouchGiftShop on every page
 - `/api/leads` \u2014 stores quote/site-visit requests in Supabase (`leads` table,
-  schema in `db/leads.sql`), logs to console if Supabase isn't configured yet
+  schema in `db/schema.sql`), logs to console if Supabase isn't configured yet
   so you can demo the flow before wiring the database
 - Spam protection on the booking form: an invisible honeypot field, a
   minimum-fill-time check, and a basic per-IP rate limit \u2014 all silent to
@@ -71,6 +71,17 @@ matching division. Their account shows their profile, quote and service
 requests, shared documents, and project links. Branding and Signage keep
 division-specific entry points while the Hub remains the place to explore all
 four Touchline destinations.
+
+Customer sign-in supports Google and verified email/password accounts.
+Password registration and recovery require the SMTP settings in `.env.local`.
+The complete, rerunnable database definition is `db/schema.sql`; it includes
+the catalog, leads, portfolio, and customer account tables. Apply it through
+the Supabase SQL editor or `node scripts/apply-migration.js` with a direct
+database URL configured. The numbered files in `supabase/migrations/` preserve
+the earlier incremental migration history.
+The profile page stores personal and business contact details, plus a preferred
+follow-up method; that preference guides staff and does not enable automatic
+email or WhatsApp notifications.
 
 ## Sourcing-platform hand-off
 
@@ -141,7 +152,7 @@ branches for `<img src="/logos/branding.svg" ... />` and
 
 ## Setting up leads storage
 
-1. In Supabase, run `db/leads.sql` (SQL editor) to create the `leads` table
+1. In Supabase, run `db/schema.sql` (SQL editor) to create the complete schema,
    with row-level security \u2014 the public can only insert, never read leads back.
 2. Add `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (and the anon
    key, for consistency with your other Touchline apps) to your environment.

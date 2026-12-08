@@ -12,7 +12,6 @@ interface ClientItem {
   aspectClass?: string;
 }
 
-// Track 1 — Public Sector, State Corporations & Leading Universities
 const TRACK_ONE: ClientItem[] = [
   {
     id: 'krcs',
@@ -58,7 +57,6 @@ const TRACK_ONE: ClientItem[] = [
   },
 ];
 
-// Track 2 — Commercial, Banking, Real Estate & Consumer Brands
 const TRACK_TWO: ClientItem[] = [
   {
     id: 'familybank',
@@ -111,9 +109,9 @@ const TRACK_TWO: ClientItem[] = [
   },
 ];
 
-// Duplicate for continuous seamless infinite loop without stutter
-const ROW_ONE = [...TRACK_ONE, ...TRACK_ONE];
-const ROW_TWO = [...TRACK_TWO, ...TRACK_TWO];
+const CLIENTS = Array.from(
+  new Map([...TRACK_ONE, ...TRACK_TWO].map((client) => [client.logo, client] as const)).values()
+);
 
 function LogoCard({ client }: { client: ClientItem }) {
   return (
@@ -140,7 +138,7 @@ export function ClientTrustMarquee() {
   return (
     <section
       aria-label="Trusted by Kenya's Public Authorities, Universities and Enterprises"
-      className="relative py-8 sm:py-12 border-y border-[var(--border)] bg-[var(--surface)]/30 backdrop-blur-sm overflow-hidden select-none"
+      className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--surface)]/30 py-6 backdrop-blur-sm select-none sm:py-10"
     >
       {/* ── Cinematic Edge Fade Overlays ──────────────────────────── */}
       <div
@@ -155,26 +153,26 @@ export function ClientTrustMarquee() {
       />
 
       {/* ── Section Title ─────────────────────────────────────────── */}
-      <div className="relative z-10 max-w-content mx-auto px-4 sm:px-6 text-center mb-6 sm:mb-8">
+      <div className="relative z-10 max-w-content mx-auto px-4 sm:px-6 text-center mb-4 sm:mb-6">
         <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[var(--text-muted)] font-semibold">
           Trusted by Kenya&apos;s Public Authorities, Universities &amp; Leading Enterprises
         </p>
       </div>
 
-      {/* ── Track 1: Leftward Auto-Scroll ─────────────────────────── */}
-      <div className="flex overflow-hidden mb-3.5 sm:mb-4">
-        <div className="animate-marquee-left flex items-center gap-4 sm:gap-6 py-1">
-          {ROW_ONE.map((client, idx) => (
-            <LogoCard key={`row1-${client.id}-${idx}`} client={client} />
-          ))}
-        </div>
-      </div>
-
-      {/* ── Track 2: Counter Rightward Auto-Scroll ─────────────────── */}
-      <div className="flex overflow-hidden">
-        <div className="animate-marquee-right flex items-center gap-4 sm:gap-6 py-1">
-          {ROW_TWO.map((client, idx) => (
-            <LogoCard key={`row2-${client.id}-${idx}`} client={client} />
+      <div className="client-marquee-viewport flex overflow-hidden">
+        <div className="animate-marquee-left flex w-max items-center py-1">
+          {[false, true].map((isClone) => (
+            <div
+              key={isClone ? 'clone' : 'clients'}
+              aria-hidden={isClone || undefined}
+              className={`flex shrink-0 items-center gap-4 pr-4 sm:gap-6 sm:pr-6 ${
+                isClone ? 'client-marquee-clone' : ''
+              }`}
+            >
+              {CLIENTS.map((client) => (
+                <LogoCard key={`${isClone ? 'clone-' : ''}${client.id}`} client={client} />
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -190,7 +188,7 @@ export function ClientTrustMarquee() {
             url: 'https://touchlineltd.co.ke',
             description:
               'Official branding, merchandise, 3D architectural signage and award clients serviced by Touchline Group across Kenya.',
-            hasMember: [...TRACK_ONE, ...TRACK_TWO].map((c) => ({
+            hasMember: CLIENTS.map((c) => ({
               '@type': 'Organization',
               name: c.name,
             })),

@@ -1125,15 +1125,10 @@ h2.font-display,
   display: none;
 }
 
-/* ── Infinite Dual-Track Client Trust Marquee ──────────────── */
+/* ── Infinite Client Trust Marquee ─────────────────────────── */
 @keyframes marquee-scroll-left {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
-}
-
-@keyframes marquee-scroll-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0%); }
 }
 
 .animate-marquee-left {
@@ -1143,23 +1138,23 @@ h2.font-display,
   will-change: transform;
 }
 
-.animate-marquee-right {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll-right 42s linear infinite;
-  will-change: transform;
-}
-
 .animate-marquee-left:hover,
-.animate-marquee-right:hover {
+.animate-marquee-left:focus-within {
   animation-play-state: paused;
 }
 
-@media (max-width: 640px) {
-  .animate-marquee-left {
-    animation-duration: 28s;
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-viewport {
+    overflow-x: auto !important;
   }
-  .animate-marquee-right {
-    animation-duration: 28s;
+
+  .animate-marquee-left {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .client-marquee-clone {
+    display: none !important;
   }
 }

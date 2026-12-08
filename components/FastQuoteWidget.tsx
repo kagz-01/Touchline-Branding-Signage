@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 interface FastQuoteWidgetProps {
   initialBrand?: 'branding' | 'signage';
@@ -76,7 +77,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
 
   if (submittedId) {
     return (
-      <div className="card-surface p-8 sm:p-10 rounded-[var(--radius-lg)] border border-emerald-500/30 text-center animate-fade-in">
+      <div className="card-surface p-6 sm:p-10 rounded-[var(--radius-lg)] border border-emerald-500/30 text-center animate-fade-in" role="status" aria-live="polite">
         <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
           <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -86,16 +87,18 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
           Request Logged with TouchDesk
         </h3>
         <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto mb-6">
-          Thank you, <span className="font-medium text-[var(--text)]">{fullName}</span>. Our desk operations team is reviewing your specs and will follow up with an initial quote via WhatsApp or phone within 2 business hours.
+          Thank you, <span className="font-medium text-[var(--text)]">{fullName}</span>. Our team will review your brief and follow up by phone or WhatsApp to discuss scope and pricing.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
-            href={`https://wa.me/254722668696?text=Hi%20Touchline%2C%20I%20just%20submitted%20a%20quote%20request%20for%20${encodeURIComponent(service)}.%20Name%3A%20${encodeURIComponent(fullName)}`}
+            href={buildWhatsAppUrl(
+              buildWhatsAppMessage(`I submitted a quote request for ${service}. Please help me with the next steps.`),
+            )}
             target="_blank"
-            rel="noreferrer"
-            className="btn-primary text-xs px-5 py-2.5 flex items-center gap-2"
+            rel="noopener noreferrer"
+            className="btn-primary text-xs px-5 py-2.5 min-h-11 flex items-center"
           >
-            <span>💬</span> Expedite on WhatsApp
+            Continue on WhatsApp
           </a>
           <button
             type="button"
@@ -103,7 +106,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               setSubmittedId(null);
               setService('');
             }}
-            className="btn-secondary text-xs px-5 py-2.5"
+            className="btn-secondary text-xs px-5 py-2.5 min-h-11"
           >
             Submit Another Request
           </button>
@@ -113,11 +116,11 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
   }
 
   return (
-    <div className="card-surface p-8 sm:p-10 rounded-[var(--radius-lg)] border border-[var(--border)] shadow-xl relative overflow-hidden">
+    <div className="card-surface p-5 sm:p-10 rounded-[var(--radius-lg)] border border-[var(--border)] shadow-xl relative overflow-hidden">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent)] block mb-1">
-            Fast-Track Estimator // TouchDesk Direct
+            Quote request // TouchDesk Direct
           </span>
           <h3 className="font-display text-2xl sm:text-3xl text-[var(--text)]">
             Get an Initial Estimate
@@ -132,7 +135,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               setDivision('branding');
               setService('');
             }}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
               division === 'branding'
                 ? 'bg-[#c8960c] text-white shadow font-semibold'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -146,7 +149,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               setDivision('signage');
               setService('');
             }}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
               division === 'signage'
                 ? 'bg-[#0070f3] text-white shadow font-semibold'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -157,8 +160,8 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="grid sm:grid-cols-2 gap-6">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="grid sm:grid-cols-2 gap-4">
           <label className="flex flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
               Your Name <span className="text-[var(--accent)]">*</span>
@@ -169,7 +172,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="e.g. Samuel Mutua"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
 
@@ -183,12 +186,12 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="07XX XXX XXX"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 gap-4">
           <label className="flex flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
               Company / Organisation <span className="text-xs font-normal opacity-60">(Optional)</span>
@@ -198,7 +201,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="e.g. Apex Logistics Ltd"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
 
@@ -210,7 +213,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               required
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors appearance-none"
+              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors appearance-none"
             >
               <option value="">Select a service category</option>
               {services.map((s) => (
@@ -223,22 +226,18 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
         </div>
 
         {error && (
-          <div className="p-3 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-400">
+          <div role="alert" className="p-3 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-400">
             {error}
           </div>
         )}
 
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-[var(--text-muted)]">
-            🔒 Direct SSL transmission to TouchDesk internal operations queue.
-          </p>
-
+        <div className="pt-2 flex justify-end">
           <button
             type="submit"
             disabled={submitting}
-            className="w-full sm:w-auto btn-primary px-7 py-3 text-sm disabled:opacity-50"
+            className="w-full sm:w-auto min-h-11 btn-primary px-7 py-3 text-sm disabled:opacity-50"
           >
-            {submitting ? 'Sending to Desk...' : 'Request Instant Estimate →'}
+            {submitting ? 'Sending Request...' : 'Send Quote Request →'}
           </button>
         </div>
       </form>

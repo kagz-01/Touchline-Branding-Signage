@@ -2,15 +2,16 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Logo } from './Logo';
 import { Reveal } from './Reveal';
 import { HowItWorks } from './HowItWorks';
-import { ProjectPhoto } from './ProjectPhoto';
 import { FastQuoteWidget } from './FastQuoteWidget';
 import { EcosystemInteractiveShowcase } from './EcosystemInteractiveShowcase';
 import { EcosystemHeroSlideshow } from './EcosystemHeroSlideshow';
 import { ClientTrustMarquee } from './ClientTrustMarquee';
+import { BRANDS } from '@/config/brands';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 function getBrandUrl(brandId: 'branding' | 'signage'): string {
   if (typeof window === 'undefined') return `/${brandId}`;
@@ -19,86 +20,19 @@ function getBrandUrl(brandId: 'branding' | 'signage'): string {
   return `https://${brandId}.touchlineltd.co.ke/`;
 }
 
-/* ------------------------------------------------------------------ */
-/* Trust Stats & Testimonials                                          */
-/* ------------------------------------------------------------------ */
-
-const TRUST_STATS = [
-  { value: 500, suffix: '+', label: 'Commercial Projects Delivered across Kenya' },
-  { value: 47, suffix: '/47', label: 'Kenyan Counties Served Nationwide' },
-  { value: 98, suffix: '%', label: 'On-Time Delivery & Installation Rate' },
-  { value: 10, suffix: 'K+', label: 'Branded Apparel & Promotional Units' },
-];
+const HERO_DIVISIONS = [
+  { id: 'branding', label: 'Branding & Apparel', detail: 'Uniforms · merchandise', color: '#c8960c' },
+  { id: 'signage', label: 'Signage & Fabrication', detail: 'Signs · wayfinding', color: '#0070f3' },
+  { id: 'giftshop', label: 'Gift Shop', detail: 'Hampers · corporate gifts', color: '#9B1B5A', href: 'https://touchgiftshop.co.ke', external: true },
+  { id: 'awards', label: 'Awards', detail: 'Trophies · plaques', color: '#9B2345', href: 'https://awards.touchlineltd.co.ke', external: true },
+] as const;
 
 const CLIENT_SECTORS = [
-  { name: 'Corporate & Banking', desc: 'HQ architectural signs, executive merchandise, board gift sets' },
-  { name: 'Government & Tenders', desc: '100% tax compliant, tender-scale uniforms, bulk supply rollouts' },
-  { name: 'Retail & Hospitality', desc: 'Chain storefront fascias, staff aprons/polos, illuminated lightboxes' },
-  { name: 'Logistics & Fleet', desc: 'High-durability cast vinyl vehicle wraps, warehouse wayfinding' },
+  { name: 'Corporate & Banking', desc: 'Office signage, branded apparel, and executive gifts' },
+  { name: 'Government & Tenders', desc: 'Uniform supply and bulk orders for tender requirements' },
+  { name: 'Retail & Hospitality', desc: 'Storefront signs, staff apparel, and display graphics' },
+  { name: 'Logistics & Fleet', desc: 'Vehicle graphics and warehouse wayfinding' },
 ];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      'Touchline handled our entire 12-branch signage rebranding across Kenya and our corporate staff uniforms in one go. We never had to chase separate vendors.',
-    name: 'James Mwangi',
-    role: 'Procurement Director, Financial Services Group',
-    division: 'branding' as const,
-  },
-  {
-    quote:
-      'The 3D illuminated letters on our Mombasa and Nairobi locations look flawless after two years of weather. Precision fabrication that commands respect.',
-    name: 'Peter Odhiambo',
-    role: 'Head of Facilities, Retail Chain',
-    division: 'signage' as const,
-  },
-  {
-    quote:
-      'Met a tight county tender delivery deadline with zero defects on 2,500 branded garments. Everything was counted, inspected, and certified.',
-    name: 'Amina Hassan',
-    role: 'Supply Chain Manager, Regional NGO',
-    division: 'branding' as const,
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Animated Counter                                                    */
-/* ------------------------------------------------------------------ */
-
-function AnimatedCounter({ target, suffix }: { target: number; suffix: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          const duration = 1800;
-          const startTime = performance.now();
-          const animate = (currentTime: number) => {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(eased * target));
-            if (progress < 1) requestAnimationFrame(animate);
-          };
-          requestAnimationFrame(animate);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {count}{suffix}
-    </span>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Main HubHome Component                                              */
@@ -106,11 +40,18 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
 
 export function HubHome() {
   const [activePillar, setActivePillar] = useState<'branding' | 'signage'>('branding');
+  const activeDivision = BRANDS[activePillar];
+  const servicePreviews = activeDivision.serviceCategories
+    .slice(0, 2)
+    .flatMap((category) => category.services.slice(0, 2).map((service) => ({
+      ...service,
+      category: category.name,
+    })));
 
   return (
     <div className="relative">
       {/* ── 1. SPLIT CINEMATIC HERO (Asymmetrical Power Split: Hero Stage + 2x2 Quad Gateway) ── */}
-      <section className="relative min-h-[90vh] lg:min-h-[calc(100vh-65px)] flex items-center overflow-hidden py-10 sm:py-14 border-b border-white/10 bg-[#090b0e] text-white">
+      <section className="relative flex min-h-0 items-center overflow-hidden border-b border-white/10 bg-[#090b0e] py-8 text-white lg:min-h-[calc(100vh-65px)] sm:py-14">
         {/* Full-Bleed Executive Background Image */}
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
           <Image
@@ -136,7 +77,7 @@ export function HubHome() {
         <div className="relative z-10 max-w-content mx-auto px-4 sm:px-6 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-center">
             {/* ── LEFT COLUMN: Headline, Value Prop & Prominent hub-hero Stage ── */}
-            <div className="lg:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-5">
+            <div className="flex flex-col justify-center space-y-4 sm:space-y-5 lg:col-span-6">
               <Reveal>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 shadow-sm backdrop-blur-md">
                   <span className="w-2 h-2 rounded-full bg-[#c8960c] animate-pulse" />
@@ -154,8 +95,8 @@ export function HubHome() {
               </Reveal>
 
               <Reveal delay={120}>
-                <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed font-normal text-balance drop-shadow-sm">
-                  The unified physical brand ecosystem across Kenya. Commercial apparel, architectural signage, curated executive gifts, and bespoke awards — engineered and delivered under direct factory oversight.
+                <p className="text-sm leading-relaxed font-normal text-neutral-200 text-balance drop-shadow-sm">
+                  From uniforms and signs to gifts and awards, one team takes your project from brief to delivery.
                 </p>
               </Reveal>
 
@@ -163,30 +104,78 @@ export function HubHome() {
                 <div className="flex flex-wrap items-center gap-3 pt-0.5">
                   <Link
                     href="/book"
-                    className="btn-primary shadow-lg shadow-[#c8960c]/20 px-5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-xl"
+                    className="btn-primary min-h-11 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-lg shadow-[#c8960c]/20 sm:px-6"
                   >
-                    Request TouchDesk Quote <span>→</span>
+                    Get a quote <span>→</span>
                   </Link>
                   <a
-                    href="https://wa.me/254722668696?text=Hi%20Touchline%2C%20I%20would%20like%20to%20discuss%20a%20branding%20or%20signage%20project."
+                    href={buildWhatsAppUrl(
+                      buildWhatsAppMessage("I'd like to discuss a branding or signage project. Please advise me on the next steps."),
+                    )}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-white border border-white/15 backdrop-blur-md transition-all flex items-center gap-2"
+                    className="hidden min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md transition-all hover:bg-white/10 lg:flex sm:px-5"
                   >
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     WhatsApp Desk Hotline
                   </a>
+                  <a
+                    href="#hub-work"
+                    className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-neutral-200 underline-offset-4 hover:text-white hover:underline lg:hidden"
+                  >
+                    Explore all four divisions <span className="ml-1" aria-hidden="true">↓</span>
+                  </a>
                 </div>
               </Reveal>
 
-              {/* ── LIVE MULTI-DIVISION SLIDESHOW COMPONENT ── */}
+              <nav aria-label="Explore Touchline divisions" className="grid grid-cols-2 gap-2.5 lg:hidden">
+                {HERO_DIVISIONS.map((division, index) => {
+                  const href = division.id === 'branding'
+                    ? getBrandUrl('branding')
+                    : division.id === 'signage'
+                    ? getBrandUrl('signage')
+                    : division.href;
+                  const external = 'external' in division && division.external;
+
+                  return (
+                    <a
+                      key={division.id}
+                      href={href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                      className="group flex min-h-[76px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2.5 transition-colors hover:border-white/30 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                      style={{ outlineColor: division.color }}
+                    >
+                      <span
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-bold"
+                        style={{ backgroundColor: `${division.color}24`, color: division.color }}
+                        aria-hidden="true"
+                      >
+                        0{index + 1}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-xs font-semibold text-white">
+                          {division.label}
+                        </span>
+                        <span className="mt-0.5 block truncate text-[10px] text-neutral-300">
+                          {division.detail}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-xs text-neutral-300" aria-hidden="true">→</span>
+                    </a>
+                  );
+                })}
+              </nav>
+
               <Reveal delay={240}>
-                <EcosystemHeroSlideshow />
+                <div className="hidden aspect-[16/10] lg:block">
+                  <EcosystemHeroSlideshow />
+                </div>
               </Reveal>
             </div>
 
             {/* ── RIGHT COLUMN: Interactive 2x2 Quad-Gateway Stack ── */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
+            <div className="hidden flex-col justify-center lg:col-span-6 lg:flex">
               <div className="grid grid-cols-2 sm:grid-cols-2 gap-2.5 sm:gap-3.5 xl:gap-4 items-stretch">
                 {/* ── DIVISION 01: TOUCHLINE BRANDING ──────────────── */}
                 <Reveal delay={220}>
@@ -238,12 +227,9 @@ export function HubHome() {
                       </div>
                     </div>
 
-                    <div className="relative z-10 pt-2 border-t border-amber-900/30 flex items-center justify-between">
+                    <div className="relative z-10 pt-2 border-t border-amber-900/30 flex items-center justify-end">
                       <span className="font-display text-[10px] uppercase tracking-wider text-[#d4a820] flex items-center gap-1 group-hover:gap-2 transition-all">
                         Explore Branding <span>→</span>
-                      </span>
-                      <span className="font-mono text-[9px] text-amber-300/60">
-                        500+ Items
                       </span>
                     </div>
                   </a>
@@ -299,12 +285,9 @@ export function HubHome() {
                       </div>
                     </div>
 
-                    <div className="relative z-10 pt-2 border-t border-blue-900/30 flex items-center justify-between">
+                    <div className="relative z-10 pt-2 border-t border-blue-900/30 flex items-center justify-end">
                       <span className="font-display text-[10px] uppercase tracking-wider text-[#38bdf8] flex items-center gap-1 group-hover:gap-2 transition-all">
                         Explore Signage <span>→</span>
-                      </span>
-                      <span className="font-mono text-[9px] text-blue-300/60">
-                        200+ Sites
                       </span>
                     </div>
                   </a>
@@ -448,91 +431,39 @@ export function HubHome() {
       {/* ── 2. PHILOSOPHY: THE PHYSICAL REALITY ───────────────────── */}
       <section className="section-py bg-[var(--bg)] border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <h2 className="font-display text-3xl sm:text-5xl leading-tight text-[var(--text)] mb-6">
-                  Most brands have a logo in a deck.
-                  <br />
-                  Few command a <span className="grad-text">real presence.</span>
-                </h2>
-              </Reveal>
-              <Reveal delay={120}>
-                <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed mb-6 font-normal">
-                  Digital ads vanish after a single scroll. But the tangible world is defined by what people actually touch, wear, and see every day: the executive uniform your team wears on site, the precision 3D signage on your building, and the fleet vehicles driving across the city.
-                </p>
-                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                  Touchline exists to turn your graphic guidelines into physical assets built with industrial permanence, certified materials, and meticulous finishing.
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="lg:col-span-5 grid grid-cols-2 gap-2.5 sm:gap-3.5">
-              <div className="p-3.5 sm:p-5 rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] tilt-card glass-interactive">
-                <span className="font-mono text-[10px] sm:text-xs text-[#c8960c] block mb-1 font-semibold">01 / MERCHANDISE</span>
-                <h4 className="font-display text-sm sm:text-lg text-[var(--text)] mb-1">Carried &amp; Worn</h4>
-                <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">
-                  Apparel, staff uniforms, drinkware, and tender kits that put your brand directly in client hands.
-                </p>
-              </div>
-
-              <div className="p-3.5 sm:p-5 rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] tilt-card glass-interactive">
-                <span className="font-mono text-[10px] sm:text-xs text-[#0070f3] block mb-1 font-semibold">02 / STRUCTURES</span>
-                <h4 className="font-display text-sm sm:text-lg text-[var(--text)] mb-1">Built &amp; Seen</h4>
-                <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">
-                  3D letters, illuminated pylons, and architectural wayfinding that anchor your physical locations.
-                </p>
-              </div>
-
-              <div className="p-3.5 sm:p-5 rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] tilt-card glass-interactive">
-                <span className="font-mono text-[10px] sm:text-xs text-[#9B1B5A] block mb-1 font-semibold">03 / CORPORATE GIFTS</span>
-                <h4 className="font-display text-sm sm:text-lg text-[var(--text)] mb-1">Remembered &amp; Valued</h4>
-                <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">
-                  Curated hampers, VIP executive onboarding kits, and premium lifestyle items via TouchGiftShop.
-                </p>
-              </div>
-
-              <div className="p-3.5 sm:p-5 rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] tilt-card glass-interactive">
-                <span className="font-mono text-[10px] sm:text-xs text-[#9B2345] block mb-1 font-semibold">04 / RECOGNITION</span>
-                <h4 className="font-display text-sm sm:text-lg text-[var(--text)] mb-1">Honoured &amp; Cherished</h4>
-                <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">
-                  Custom optical crystal trophies, engraved wooden plaques, and commemorative medals via Touchline Awards.
-                </p>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] col-span-2 tilt-card glass-interactive">
-                <div className="flex items-center gap-2.5 mb-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[var(--text)] font-semibold">
-                    TouchDesk Operations Engine
-                  </span>
-                </div>
-                <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">
-                  Every order is tracked through TouchDesk — from digital stitch file approvals and CNC routing proofs to delivery notes with biometric signatures and verified field handover.
-                </p>
-              </div>
-            </div>
+          <div className="max-w-3xl">
+            <Reveal>
+              <h2 className="font-display text-3xl leading-tight text-[var(--text)] sm:text-5xl">
+                Most brands have a logo in a deck. Few command a <span className="grad-text">real presence.</span>
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:mt-5 sm:text-base">
+                Your brand is shaped by the things people wear, use, and see every day. We translate your visual identity into physical touchpoints designed for everyday use.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ── 3. THE TWO PILLARS (Visual Showcase with Image Slots) ─── */}
+      {/* ── 3. SERVICE PREVIEW ─────────────────────────────────────── */}
       <section id="the-two-pillars" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div className="mb-8 flex flex-col gap-3 sm:mb-10">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                Two specialist teams
+              </span>
               <div>
                 <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)]">
-                  The Two Operational Pillars
+                  Explore our services
                 </h2>
               </div>
               <p className="text-sm text-[var(--text-muted)] max-w-md">
-                Dive directly into either dedicated platform for full technical service specifications, materials catalogues, and division pricing.
+                Browse a few real offerings from each team. Choose a division to find the services that fit your project.
               </p>
             </div>
           </Reveal>
 
-          <div role="tablist" aria-label="Browse services by division" className="mb-6 flex w-full max-w-2xl gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-1.5">
+          <div role="tablist" aria-label="Browse services by division" className="mb-6 flex w-full gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-1.5">
             {([
               { id: 'branding', label: 'Branding & Merchandise', color: '#c8960c' },
               { id: 'signage', label: 'Signage & Fabrication', color: '#0070f3' },
@@ -547,6 +478,22 @@ export function HubHome() {
                   aria-selected={isActive}
                   aria-controls="hub-service-panel"
                   onClick={() => setActivePillar(tab.id)}
+                  onKeyDown={(event) => {
+                    const nextPillar = event.key === 'ArrowRight' || event.key === 'ArrowDown'
+                      ? tab.id === 'branding' ? 'signage' : 'branding'
+                      : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+                      ? tab.id === 'signage' ? 'branding' : 'signage'
+                      : event.key === 'Home'
+                      ? 'branding'
+                      : event.key === 'End'
+                      ? 'signage'
+                      : null;
+                    if (!nextPillar) return;
+                    event.preventDefault();
+                    setActivePillar(nextPillar);
+                    document.getElementById(`hub-service-${nextPillar}-tab`)?.focus();
+                  }}
+                  tabIndex={isActive ? 0 : -1}
                   className={`min-h-11 flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                     isActive ? 'text-neutral-950 shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                   }`}
@@ -562,191 +509,82 @@ export function HubHome() {
             id="hub-service-panel"
             role="tabpanel"
             aria-labelledby={`hub-service-${activePillar}-tab`}
-            className="max-w-4xl"
+            tabIndex={0}
+            className="w-full"
           >
-            {/* PILLAR 1: BRANDING */}
-            {activePillar === 'branding' && <Reveal delay={100}>
-              <div className="card-surface rounded-[var(--radius-lg)] p-8 sm:p-10 border border-[var(--border)] flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] font-semibold">
-                      TOUCHLINE BRANDING
-                    </span>
-                    <span className="text-xs font-mono text-[var(--text-muted)]">Division 01</span>
-                  </div>
-
-                  <h3 className="font-display text-3xl sm:text-4xl text-[var(--text)] mb-4">
-                    Apparel &amp; Promotional Merchandise
-                  </h3>
-
-                  <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed mb-8">
-                    Certified raw fabric sourcing, precision multi-head computerized embroidery, high-definition DTF heat press, and executive corporate kit assembly.
-                  </p>
-
-                  <div className="mb-8 rounded-[var(--radius-md)] overflow-hidden border border-[var(--border)]">
-                    <ProjectPhoto
-                      src="/images/branding/branding-hero.webp"
-                      alt="Touchline Branded Corporate Merchandise"
-                      division="branding"
-                      badge="Textile Production"
-                      aspect="aspect-[16/9]"
-                    />
-                  </div>
-
-                  <div className="space-y-3 mb-8">
-                    {[
-                      { title: 'Apparel & Uniforms', detail: 'Executive polos, heavy-duty overalls, hoodies, cotton tees' },
-                      { title: 'VIP Hard Goods', detail: 'Laser-engraved thermal flasks, notebooks, metal pens' },
-                      { title: 'Woven Crests & Patches', detail: 'High-density woven damask, velcro patches, debossed leather' },
-                      { title: 'Tender Rollouts', detail: 'County and institutional bulk orders up to 50,000 units' },
-                    ].map((cap) => (
-                      <div key={cap.title} className="p-3.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                        <div className="font-semibold text-sm text-[var(--text)]">{cap.title}</div>
-                        <div className="text-xs text-[var(--text-muted)] mt-0.5">{cap.detail}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <a href={getBrandUrl('branding')} className="btn-primary w-full justify-center text-center py-3.5">
-                  Launch Branding Platform <span>→</span>
-                </a>
-              </div>
-            </Reveal>}
-
-            {/* PILLAR 2: SIGNAGE */}
-            {activePillar === 'signage' && <Reveal delay={100}>
-              <div className="card-surface rounded-[var(--radius-lg)] p-8 sm:p-10 border border-[var(--border)] flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] font-semibold">
-                      TOUCHLINE SIGNAGE
-                    </span>
-                    <span className="text-xs font-mono text-[var(--text-muted)]">Division 02</span>
-                  </div>
-
-                  <h3 className="font-display text-3xl sm:text-4xl text-[var(--text)] mb-4">
-                    Architectural &amp; Commercial Signage
-                  </h3>
-
-                  <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed mb-8">
-                    Fiber laser cutting, automated channel letter return bending, IP67 Samsung LED modules, structural engineering calculations, and DOSH-certified site rigging.
-                  </p>
-
-                  <div className="mb-8 rounded-[var(--radius-md)] overflow-hidden border border-[var(--border)]">
-                    <ProjectPhoto
-                      src="/images/signage/signage-hero.webp"
-                      alt="Touchline 3D Illuminated Channel Letters Architectural Facade"
-                      division="signage"
-                      badge="Nairobi Fabrication Workshop"
-                      aspect="aspect-[16/9]"
-                    />
-                  </div>
-
-                  <div className="space-y-3 mb-8">
-                    {[
-                      { title: '3D Illuminated Letters', detail: 'Stainless steel, aluminum returns, diffusing acrylic faces' },
-                      { title: 'Architectural Lightboxes', detail: 'Ultra-slim LED edge-lit, tension fabric, aluminum extrusions' },
-                      { title: 'Vehicle Fleet Wraps', detail: 'Premium cast vinyl with UV overlaminate for logistics fleets' },
-                      { title: 'Highway Pylons & Totems', detail: 'Heavy structural steel, KenHA clearance, wind-load certified' },
-                    ].map((cap) => (
-                      <div key={cap.title} className="p-3.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                        <div className="font-semibold text-sm text-[var(--text)]">{cap.title}</div>
-                        <div className="text-xs text-[var(--text-muted)] mt-0.5">{cap.detail}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <a href={getBrandUrl('signage')} className="btn-secondary w-full justify-center text-center py-3.5 hover:border-[#0070f3] hover:text-[#0070f3]">
-                  Launch Signage Platform <span>→</span>
-                </a>
-              </div>
-            </Reveal>}
-          </div>
-
-          {/* ── Group Sister Brands: TouchGiftShop & Touchline Awards ──── */}
-          <div className="mt-12 pt-10 border-t border-[var(--border)]">
             <Reveal delay={100}>
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h3 className="font-display text-xl sm:text-2xl text-[var(--text)]">
-                    Specialized Retail &amp; Recognition Platforms
-                  </h3>
+              <div>
+                <div className="mb-5 flex flex-col justify-between gap-2 sm:mb-6 sm:flex-row sm:items-end">
+                  <div>
+                    <span
+                      className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em]"
+                      style={{ color: activePillar === 'branding' ? '#c8960c' : '#0070f3' }}
+                    >
+                      {activeDivision.name}
+                    </span>
+                    <p className="mt-1 text-sm text-[var(--text-muted)]">{activeDivision.tagline}</p>
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                    A few of our services
+                  </span>
                 </div>
-                <span className="hidden sm:inline-block font-mono text-xs text-[var(--text-muted)]">
-                  Under Touchline Group
-                </span>
-              </div>
-              <div className="grid md:grid-cols-2 gap-5">
-                <a
-                  href="https://touchgiftshop.co.ke"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-5 sm:p-6 rounded-[var(--radius-lg)] bg-[var(--surface)] border border-[var(--border)] hover:border-[#9B1B5A]/60 transition-all flex flex-col sm:flex-row items-start gap-4 group shadow-sm hover:shadow-md"
-                >
-                  <div className="relative w-full sm:w-28 h-28 rounded-xl overflow-hidden bg-black/40 border border-[#9B1B5A]/30 shrink-0">
-                    <Image
-                      src="/images/giftshop/giftshop-luxury-trio-box.webp"
-                      alt="TouchGiftShop Curated Executive Hampers"
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Logo brand="giftshop" className="h-7 sm:h-8 w-auto" />
-                      <span className="text-xs text-[var(--text-muted)] group-hover:text-[#9B1B5A] transition-colors">↗</span>
-                    </div>
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-2">
-                      Kenya&apos;s premium gifting engine with signature superpowers: <strong>Pool a Gift™</strong> (collective group contributions for farewells &amp; celebrations), <strong>Build a Hamper</strong> (modular bespoke curation), <strong>WhatsApp Recipient-Choice</strong> delivery confirmation, and <strong>Photo-Proof</strong> sent before dispatch.
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 mb-2.5">
-                      {['Pool a Gift™', 'Build a Hamper', 'Recipient-Choice', 'Photo-Proof Before Dispatch', 'Park Towers, Utalii St.'].map((sp) => (
-                        <span key={sp} className="font-mono text-[9px] px-2 py-0.5 rounded bg-[#9B1B5A]/10 text-[#9B1B5A] border border-[#9B1B5A]/25 font-semibold">
-                          {sp}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#9B1B5A] font-semibold">
-                      Same-Day Nairobi Delivery (Order by 6 PM) + Physical Store at Park Towers <span>✓</span>
-                    </span>
-                  </div>
-                </a>
 
-                <a
-                  href="https://awards.touchlineltd.co.ke"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-5 sm:p-6 rounded-[var(--radius-lg)] bg-[var(--surface)] border border-[var(--border)] hover:border-[#801435]/60 transition-all flex flex-col sm:flex-row items-start gap-4 group shadow-sm hover:shadow-md"
-                >
-                  <div className="relative w-full sm:w-28 h-28 rounded-xl overflow-hidden bg-black/40 border border-[#801435]/30 shrink-0">
-                    <Image
-                      src="/images/awards/prismara-crystal-pillar.webp"
-                      alt="Touchline Awards Optical Crystal Trophies"
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Logo brand="awards" className="h-7 sm:h-8 w-auto" />
-                      <span className="text-xs text-[var(--text-muted)] group-hover:text-[#9B2345] transition-colors">↗</span>
-                    </div>
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed italic mb-1.5">
-                      &ldquo;Recognition worth remembering. Tuzo zinazostahili kukumbukwa.&rdquo;
-                    </p>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed mb-2">
-                      Proof before we cut · Stocked blanks ship next working day in Nairobi · Optical crystal, trophies &amp; plaques.
-                    </p>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#9B2345] font-semibold">
-                      Direct Hotline: +254 183 172 111 <span>✓</span>
-                    </span>
-                  </div>
-                </a>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {servicePreviews.map((service, index) => (
+                    <article
+                      key={`${service.category}-${service.name}`}
+                      className="group flex min-h-52 flex-col rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--accent)]/50 sm:p-5"
+                    >
+                      <div className="mb-5 flex items-center justify-between gap-2">
+                        <span
+                          className="rounded-full px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-wider"
+                          style={{
+                            backgroundColor: `${activePillar === 'branding' ? '#c8960c' : '#0070f3'}15`,
+                            color: activePillar === 'branding' ? '#c8960c' : '#0070f3',
+                          }}
+                        >
+                          {service.category}
+                        </span>
+                        <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                          0{index + 1}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-lg font-semibold leading-snug text-[var(--text)]">
+                        {service.name}
+                      </h3>
+                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                        {service.description}
+                      </p>
+                      {service.bestFor && (
+                        <p className="mt-auto pt-4 text-[10px] leading-relaxed text-[var(--text-muted)]">
+                          <span className="font-semibold text-[var(--text)]">Best for: </span>
+                          {service.bestFor}
+                        </p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Looking for something specific? Explore the full service list and details.
+                  </p>
+                  <Link
+                    href={`/services?brand=${activePillar}`}
+                    className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${
+                      activePillar === 'branding'
+                        ? 'bg-[#c8960c] text-neutral-950 hover:bg-[#d9a514]'
+                        : 'bg-[#0070f3] text-white hover:bg-[#0062d6]'
+                    }`}
+                  >
+                    See all {activePillar === 'branding' ? 'Branding' : 'Signage'} services
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
               </div>
             </Reveal>
           </div>
+
         </div>
       </section>
 
@@ -757,81 +595,61 @@ export function HubHome() {
       <section className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] relative overflow-hidden">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div className="mb-8 flex flex-col gap-3 sm:mb-10 md:flex-row md:items-end md:justify-between md:gap-6">
               <div>
-                <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)]">
-                  The Single-Source Advantage: 4 Divisions. One Master Partner.
+                <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                  Enterprise procurement
+                </p>
+                <h2 className="font-display text-3xl text-[var(--text)] sm:text-5xl">
+                  Built for complex rollouts
                 </h2>
               </div>
-              <p className="text-sm text-[var(--text-muted)] max-w-md leading-relaxed">
-                Why Kenya&apos;s leading banking, retail, and government procurement directors consolidate their entire physical brand operations under Touchline Group.
+              <p className="max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
+                Coordinate apparel, signage, gifting, and awards while keeping specifications, procurement documents, and site handovers aligned.
               </p>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {[
               {
-                num: '01',
-                title: 'One Master Agreement',
-                subtitle: 'Zero Vendor Fragmentation',
-                desc: 'Consolidate staff uniforms, architectural signage, executive hampers, and annual awards under a single verified framework contract.',
+                title: 'Coordinated sourcing',
+                desc: 'Manage branding, signage, gifting, and awards through one procurement contact.',
                 color: '#c8960c',
               },
               {
-                num: '02',
-                title: 'Exact Color & Material Match',
-                subtitle: 'Flawless Brand Integrity',
-                desc: 'Your Pantone standards, vector geometry, and finish codes match perfectly across embroidered pique cotton, 3D acrylic signs, and crystal trophies.',
+                title: 'Consistent brand specifications',
+                desc: 'Align approved colors, artwork, and finish requirements across products and locations.',
                 color: '#0070f3',
               },
               {
-                num: '03',
-                title: '100% Tax Compliant (KRA ETR)',
-                subtitle: 'Statutory Peace of Mind',
-                desc: 'Every milestone delivery is backed by KRA ETR electronic tax invoices, certificates of origin, and formal batch inspection certificates.',
+                title: 'Procurement paperwork',
+                desc: 'KRA ETR invoicing and supporting documentation for tenders and bulk orders.',
                 color: '#9B1B5A',
               },
               {
-                num: '04',
-                title: 'Synchronized 47 Counties',
-                subtitle: 'Direct Site & Branch Handover',
-                desc: 'Unified logistics network executing staggered branch rollouts from Mombasa to Turkana with digital dispatch sign-offs via TouchDesk.',
+                title: 'Multi-site delivery planning',
+                desc: 'Plan phased deliveries and installation handovers across locations.',
                 color: '#9B2345',
               },
             ].map((adv) => (
               <div
-                key={adv.num}
-                className="p-3.5 sm:p-6 rounded-[var(--radius-lg)] bg-[var(--surface)] border border-[var(--border)] hover:border-white/20 transition-all flex flex-col justify-between h-full shadow-sm"
+                key={adv.title}
+                className="flex h-full flex-col rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm transition-colors hover:border-white/20 sm:p-5"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span
-                      className="font-mono text-xs font-bold tracking-wider"
-                      style={{ color: adv.color }}
-                    >
-                      Advantage {adv.num}
-                    </span>
-                    <span
-                      className="w-2.5 h-2.5 rounded-full"
-                      style={{ backgroundColor: adv.color }}
-                    />
-                  </div>
-                  <h4 className="font-display text-lg text-[var(--text)] font-semibold mb-1">
+                <div className="mb-2 flex items-center gap-2">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: adv.color }}
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-display text-base font-semibold text-[var(--text)] sm:text-lg">
                     {adv.title}
-                  </h4>
-                  <div className="text-[11px] font-mono text-[var(--accent)] font-semibold mb-3">
-                    {adv.subtitle}
-                  </div>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                    {adv.desc}
-                  </p>
+                  </h3>
                 </div>
-                <div className="pt-4 mt-4 border-t border-[var(--border)]">
-                  <span className="text-[10px] font-mono text-emerald-500 font-semibold flex items-center gap-1">
-                    ✓ Verified Enterprise Standard
-                  </span>
-                </div>
+                <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                  {adv.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -842,32 +660,22 @@ export function HubHome() {
       <section className="section-py bg-[var(--bg)] border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
               <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                Sectors That Trust Touchline
+                Sectors We Support
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                From corporate banks with strict branding guidelines to commercial fleets demanding heavy-abrasion vinyl.
+                Branding, signage, apparel, and merchandise for teams across corporate, public-sector, retail, and logistics settings.
               </p>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            {CLIENT_SECTORS.map((sector, i) => (
-              <Reveal key={sector.name} delay={i * 80}>
-                <div className="p-3.5 sm:p-6 rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] h-full flex flex-col justify-between">
-                  <div>
-                    <span className="font-mono text-xs text-[var(--accent)] font-semibold block mb-3">
-                      Sector 0{i + 1}
-                    </span>
-                    <h4 className="font-display text-xl text-[var(--text)] mb-3">{sector.name}</h4>
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">{sector.desc}</p>
-                  </div>
-                  <div className="pt-6 mt-6 border-t border-[var(--border)]">
-                    <span className="text-[11px] font-mono text-[var(--accent)] flex items-center gap-1">
-                      Verified Commercial Grade <span>✓</span>
-                    </span>
-                  </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {CLIENT_SECTORS.map((sector) => (
+              <Reveal key={sector.name}>
+                <div className="h-full rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] p-4 sm:p-5">
+                  <h3 className="font-display text-base sm:text-xl text-[var(--text)] mb-2">{sector.name}</h3>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">{sector.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -875,73 +683,16 @@ export function HubHome() {
         </div>
       </section>
 
-      {/* ── 6. NATIONWIDE METRICS & TRUST PROOF ───────────────────── */}
-      <section className="py-20 bg-[var(--bg-soft)] border-b border-[var(--border)]">
-        <div className="max-w-content mx-auto px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center">
-            {TRUST_STATS.map((stat, i) => (
-              <Reveal key={stat.label} delay={i * 80}>
-                <div>
-                  <div className="font-display text-4xl sm:text-5xl lg:text-6xl text-[var(--text)] mb-2">
-                    <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-[200px] mx-auto leading-relaxed">
-                    {stat.label}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 7. VERIFIED COMMERCIAL TESTIMONIALS ───────────────────── */}
-      <section className="section-py bg-[var(--bg)] border-b border-[var(--border)]">
-        <div className="max-w-content mx-auto px-6">
-          <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                What Procurement &amp; Facilities Teams Say
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {TESTIMONIALS.map((t, i) => (
-              <Reveal key={t.name} delay={i * 100}>
-                <div className="card-surface p-8 rounded-[var(--radius-lg)] border border-[var(--border)] flex flex-col justify-between h-full">
-                  <div>
-                    <div className="flex items-center gap-2 mb-6">
-                      <span className={`w-2 h-2 rounded-full ${t.division === 'branding' ? 'bg-[#c8960c]' : 'bg-[#0070f3]'}`} />
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                        {t.division === 'branding' ? 'Branding Project' : 'Signage Project'}
-                      </span>
-                    </div>
-                    <blockquote className="text-sm text-[var(--text)] leading-relaxed italic mb-6">
-                      &ldquo;{t.quote}&rdquo;
-                    </blockquote>
-                  </div>
-                  <div className="pt-4 border-t border-[var(--border)]">
-                    <div className="font-semibold text-sm text-[var(--text)]">{t.name}</div>
-                    <div className="text-xs text-[var(--text-muted)]">{t.role}</div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 8. LIVE FAST-QUOTE CONFIGURATOR ───────────────────────── */}
+      {/* ── 6. QUOTE REQUEST ──────────────────────────────────────── */}
       <section id="fast-quote" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
               <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                FastQuote Estimator
+                Request a Quote
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                Get an instant budgetary estimate for standard apparel, corporate gifts, 3D signs, or vehicle wraps.
+                Choose Branding or Signage, select the type of work, and send your details. Our team will follow up to discuss scope and pricing.
               </p>
             </div>
           </Reveal>
@@ -952,7 +703,7 @@ export function HubHome() {
         </div>
       </section>
 
-      {/* ── 9. BOTTOM COMMAND CTA (The Unified Handshake) ─────────── */}
+      {/* ── 7. CLOSING CTA ────────────────────────────────────────── */}
       <section className="section-py bg-[var(--bg)] relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] rounded-full bg-[var(--accent)] opacity-[0.04] blur-[180px]" />
@@ -961,20 +712,20 @@ export function HubHome() {
         <div className="relative z-10 max-w-content mx-auto px-6 text-center">
           <Reveal>
             <h2 className="font-display text-4xl sm:text-6xl text-[var(--text)] mb-6 max-w-3xl mx-auto leading-tight">
-              Ready to manufacture your brand&apos;s physical presence?
+              Have a tailored project in mind?
             </h2>
             <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-xl mx-auto mb-10">
-              One tender quote, one point of contact, two specialized factories. Let&apos;s build something tangible.
+              For custom briefs or site requirements, share the details with our team and plan the right next step.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/book" className="btn-primary px-8 py-4 text-base font-semibold shadow-xl shadow-[var(--accent)]/15">
-                Start TouchDesk Quote <span>→</span>
+                Share a Detailed Brief <span>→</span>
               </Link>
               <a
-                href="tel:+254722668696"
+                href="tel:+254700485400"
                 className="btn-secondary px-8 py-4 text-base font-semibold"
               >
-                Call Nairobi HQ: +254 722 668 696
+                Call Touchline
               </a>
             </div>
           </Reveal>

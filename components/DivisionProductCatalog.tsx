@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export interface CatalogProduct {
   id: string;
@@ -161,7 +162,9 @@ export function DivisionProductCatalog({
                 <span>Download Full Catalog PDF</span>
               </Link>
               <a
-                href={`https://wa.me/254722668696?text=Hi%20Touchline%2C%20please%20send%20me%20the%20official%20${encodeURIComponent(catalogPdfTitle)}%20(PDF)%20for%20our%20procurement%20team.`}
+                href={buildWhatsAppUrl(
+                  buildWhatsAppMessage(`Please send me the ${catalogPdfTitle} PDF catalog for my procurement team.`),
+                )}
                 target="_blank"
                 rel="noreferrer"
                 className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[var(--bg)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--text-muted)] transition-all flex items-center gap-1.5"
@@ -331,7 +334,9 @@ export function DivisionProductCatalog({
                   )}
 
                   <a
-                    href={`https://wa.me/254722668696?text=Hi%20Touchline%2C%20I%20am%20inquiring%20about%20${encodeURIComponent(p.title)}%20(SKU:%20${encodeURIComponent(p.sku || p.id)})`}
+                    href={buildWhatsAppUrl(
+                      buildWhatsAppMessage(`I'm interested in ${p.title} (SKU: ${p.sku || p.id}). Please share details and pricing.`),
+                    )}
                     target="_blank"
                     rel="noreferrer"
                     className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all flex items-center gap-1 shrink-0"
@@ -451,12 +456,14 @@ export function DivisionProductCatalog({
 
                   <div className="flex flex-wrap gap-2">
                     <a
-                      href={`https://wa.me/254722668696?text=Hi%20Touchline%2C%20I%20would%20like%20a%20quote%20for%20${encodeURIComponent(activeModalProduct.title)}%20(SKU:%20${encodeURIComponent(activeModalProduct.sku || activeModalProduct.id)})`}
+                      href={buildWhatsAppUrl(
+                        buildWhatsAppMessage(`I'm interested in ${activeModalProduct.title} (SKU: ${activeModalProduct.sku || activeModalProduct.id}). Please share a quote.`),
+                      )}
                       target="_blank"
                       rel="noreferrer"
                       className="btn-primary flex-1 justify-center py-2.5 text-xs sm:text-sm font-semibold rounded-xl text-center"
                     >
-                      Instant WhatsApp Quote <span>→</span>
+                      Request a WhatsApp Quote <span>→</span>
                     </a>
                     <Link
                       href="/book"

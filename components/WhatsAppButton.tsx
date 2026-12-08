@@ -1,19 +1,25 @@
 'use client';
 
 import type { BrandConfig } from '@/config/brands';
+import { DEFAULT_CONTACT_PHONE } from '@/config/brands';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export function WhatsAppButton({ brand }: { brand: BrandConfig | null }) {
-  const phoneNumber = brand?.contactPhone.replace(/\D/g, '') || '254722668696';
-  const message = encodeURIComponent(
-    `Hi Touchline${brand ? ` ${brand.id === 'branding' ? 'Branding' : 'Signage'}` : ''}, I'd like to get a quote.`
+  const phoneNumber = brand?.contactPhone || DEFAULT_CONTACT_PHONE;
+  const message = buildWhatsAppMessage(
+    brand
+      ? "I'd like help with a project. Please reply here when you can."
+      : "I'd like help choosing the right team for my branding or signage project. Please reply here when you can.",
+    brand?.name,
   );
 
   return (
     <a
-      href={`https://wa.me/${phoneNumber}?text=${message}`}
+      href={buildWhatsAppUrl(message, phoneNumber)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
+      aria-label="Open WhatsApp with a ready-to-send message"
+      title="Review and send your message in WhatsApp"
       className="fab-whatsapp"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">

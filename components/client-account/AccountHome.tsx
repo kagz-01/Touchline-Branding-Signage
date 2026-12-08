@@ -120,10 +120,11 @@ export default function AccountHome({
         </Link>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <AccountLink href="/client-dashboard/requests" title="Quotes & requests" detail="Check replies and request progress" />
         <AccountLink href="/client-dashboard/documents" title="Documents" detail="View quotations, invoices and delivery notes" />
         <AccountLink href="/client-dashboard/projects" title="Projects" detail="Follow active work and updates" />
+        <AccountLink href={`/account/profile?division=${division}`} title="Profile settings" detail="Update your contact and business details" />
       </div>
 
       {error && (

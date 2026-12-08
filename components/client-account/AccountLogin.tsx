@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { signIn, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import type { BrandId } from '@/lib/brand';
+import Link from 'next/link';
 
 const divisionNames: Record<BrandId, string> = {
   hub: 'Touchline',
@@ -25,21 +26,54 @@ export default function AccountLogin({
   const { data: session, status } = useSession();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
     if (session) router.replace(`/account?division=${division}`);
   }, [division, router, session]);
 
-  const errorMessage = authError
+  const errorMessage = formError ?? (authError
     ? 'We could not complete sign-in. Please try again or contact Touchline for help.'
-    : null;
+    : null);
 
-  async function handleSignIn() {
+  async function handleGoogleSignIn() {
+    setFormError(null);
     setSubmitting(true);
-    await signIn('google', {
-      callbackUrl: `${window.location.origin}/account?division=${division}`,
-    });
-    setSubmitting(false);
+    try {
+      await signIn('google', {
+        callbackUrl: `${window.location.origin}/account?division=${division}`,
+      });
+    } catch {
+      setFormError('Google sign-in is temporarily unavailable. Please try email sign-in or try again later.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handlePasswordSignIn(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormError(null);
+    setSubmitting(true);
+    try {
+      const result = await signIn('client-password', {
+        email,
+        password,
+        redirect: false,
+        callbackUrl: `${window.location.origin}/account?division=${division}`,
+      });
+      if (result?.error) {
+        setFormError('We could not sign you in. Check your email and password, and verify your email address.');
+        return;
+      }
+      router.replace(result?.url ?? `/account?division=${division}`);
+      router.refresh();
+    } catch {
+      setFormError('Sign-in is temporarily unavailable. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (status === 'loading' || session) {
@@ -71,18 +105,68 @@ export default function AccountLogin({
             </p>
           )}
 
+          <form onSubmit={handlePasswordSignIn} className="mt-6 space-y-4">
+            <label className="block text-sm font-medium text-[var(--text)]">
+              Email address
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20"
+              />
+            </label>
+            <label className="block text-sm font-medium text-[var(--text)]">
+              Password
+              <input
+                type="password"
+                name="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20"
+              />
+            </label>
+            <div className="flex items-center justify-between gap-3 text-xs">
+              <Link href={`/account/forgot-password?division=${division}`} className="font-semibold text-[var(--accent)] hover:underline">
+                Forgot password?
+              </Link>
+              <Link href={`/account/register?division=${division}`} className="font-semibold text-[var(--accent)] hover:underline">
+                Create account
+              </Link>
+            </div>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-primary min-h-12 w-full rounded-xl px-5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {submitting ? 'Signing in…' : 'Sign in with email'}
+            </button>
+          </form>
+
+          {googleEnabled && (
+            <div className="my-6 flex items-center gap-3 text-xs text-[var(--text-muted)]">
+              <span className="h-px flex-1 bg-[var(--border)]" />
+              <span>or</span>
+              <span className="h-px flex-1 bg-[var(--border)]" />
+            </div>
+          )}
+
           <button
             type="button"
             disabled={!googleEnabled || submitting}
-            onClick={handleSignIn}
-            className="mt-7 flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-5 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-soft)] disabled:cursor-not-allowed disabled:opacity-50"
+            onClick={handleGoogleSignIn}
+            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-5 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-soft)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <GoogleMark />
             {submitting ? 'Connecting…' : 'Continue with Google'}
           </button>
           {!googleEnabled && (
             <p className="mt-3 text-center text-xs text-[var(--text-muted)]">
-              Sign-in is temporarily unavailable. Please contact Touchline for assistance.
+              Google sign-in is unavailable right now. You can still sign in with your email and password.
             </p>
           )}
 

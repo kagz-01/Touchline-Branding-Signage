@@ -92,6 +92,15 @@ export function EcosystemHeroSlideshow() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 1024px)');
+    const updateViewport = () => setIsDesktop(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener('change', updateViewport);
+    return () => mediaQuery.removeEventListener('change', updateViewport);
+  }, []);
 
   // Builds an interleaved, randomly shuffled dynamic list across all active database items
   const buildDynamicSlides = useCallback((signage: any[], branding: any[], awards: any[]): EcosystemSlideItem[] => {
@@ -157,6 +166,7 @@ export function EcosystemHeroSlideshow() {
 
   // Fetch dynamic items directly from database across all divisions (unified single call)
   useEffect(() => {
+    if (!isDesktop) return;
     let isMounted = true;
     async function loadDynamicCatalog() {
       try {
@@ -182,17 +192,19 @@ export function EcosystemHeroSlideshow() {
     return () => {
       isMounted = false;
     };
-  }, [buildDynamicSlides]);
+  }, [buildDynamicSlides, isDesktop]);
 
   useEffect(() => {
-    if (isPaused || slides.length <= 1) return;
+    if (!isDesktop || isPaused || slides.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentIdx((prev) => (prev + 1) % slides.length);
     }, 4200);
     return () => clearInterval(timer);
-  }, [isPaused, slides.length]);
+  }, [isDesktop, isPaused, slides.length]);
 
   const current = slides[currentIdx] || slides[0];
+
+  if (!isDesktop) return null;
 
   const getDivisionTheme = (div: string, domainLabel: string) => {
     if (domainLabel.includes('touchgiftshop')) {

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Reveal } from './Reveal';
 import { Logo } from './Logo';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 type DivisionTab = 'branding' | 'signage' | 'giftshop' | 'awards';
 
@@ -13,7 +14,6 @@ interface ShowcaseItem {
   category: string;
   image: string;
   specs: string[];
-  turnaround: string;
   badge: string;
 }
 
@@ -27,7 +27,6 @@ const DIVISION_DATA: Record<
     url: string;
     accentColor: string;
     borderGlow: string;
-    stats: { label: string; value: string }[];
     items: ShowcaseItem[];
   }
 > = {
@@ -39,20 +38,13 @@ const DIVISION_DATA: Record<
     url: '/branding',
     accentColor: '#c8960c',
     borderGlow: 'hover:border-[#c8960c]/70',
-    stats: [
-      { label: 'Sourced Items', value: '500+' },
-      { label: 'Turnaround', value: '3-5 Days' },
-      { label: 'Minimum Order', value: '10 Units' },
-      { label: 'Tender Scale', value: '50K+ Units' },
-    ],
     items: [
       {
         id: 'POL-001',
         name: 'Executive Pique Cotton Polo',
         category: 'Corporate Apparel',
         image: '/images/branding/apparel-executive-polo.webp',
-        specs: ['100% Combed Heavy Pique Cotton', '20,000-Stitch High-Density Embroidery', 'Anti-Curl Reinforced Collar'],
-        turnaround: '3 - 5 Days',
+        specs: ['Heavy Pique Cotton', 'High-Density Embroidery', 'Anti-Curl Reinforced Collar'],
         badge: 'Best Seller',
       },
       {
@@ -61,7 +53,6 @@ const DIVISION_DATA: Record<
         category: 'Corporate Gift Sets',
         image: '/images/branding/gift-executive-vip-set.webp',
         specs: ['Debossed Leather Journal', 'Thermal Vacuum Flask', 'Soft-Touch Stylus Pen'],
-        turnaround: '3 - 5 Days',
         badge: 'VIP Onboarding',
       },
       {
@@ -70,7 +61,6 @@ const DIVISION_DATA: Record<
         category: 'Desk & Office',
         image: '/images/branding/gift-luxury-leather-desk.webp',
         specs: ['Gold Foil Inlay Branding', 'Matching Business Card Case', 'Custom Rigid Gift Box'],
-        turnaround: '4 - 6 Days',
         badge: 'Executive Desk',
       },
       {
@@ -79,7 +69,6 @@ const DIVISION_DATA: Record<
         category: 'Tech & Lifestyle',
         image: '/images/branding/gift-tech-hydration-set.webp',
         specs: ['Matte Black Thermal Flask', 'Wireless Charging Pad', 'Custom High-Density Foam Cutout'],
-        turnaround: '4 - 5 Days',
         badge: 'Modern Tech',
       },
     ],
@@ -92,20 +81,13 @@ const DIVISION_DATA: Record<
     url: '/signage',
     accentColor: '#0070f3',
     borderGlow: 'hover:border-[#0070f3]/70',
-    stats: [
-      { label: 'Sites Fabricated', value: '200+' },
-      { label: 'Outdoor Durability', value: '7+ Years' },
-      { label: 'LED Modules', value: 'Samsung IP67' },
-      { label: 'Site Clearance', value: 'KenHA & DOSH' },
-    ],
     items: [
       {
         id: 'SIG-3D',
         name: '3D Front-Lit Channel Letters',
         category: 'Architectural Facade',
         image: '/images/signage/3d-channel-letters.webp',
-        specs: ['Laser-Cut Stainless Returns', 'Cast Optical Diffusing Acrylic', 'IP67 Samsung LED Backing'],
-        turnaround: '5 - 7 Days',
+        specs: ['Laser-Cut Stainless Returns', 'Cast Optical Diffusing Acrylic', 'LED Backing'],
         badge: 'Commercial Facade',
       },
       {
@@ -114,7 +96,6 @@ const DIVISION_DATA: Record<
         category: 'Storefront & Interior',
         image: '/images/signage/architectural-fabric-lightbox.webp',
         specs: ['Heavy Extruded Aluminum Frame', 'Even Edge-Lit Illumination', 'Silicone Edge Tension Graphic (SEG)'],
-        turnaround: '4 - 5 Days',
         badge: 'Storefront Lightbox',
       },
       {
@@ -122,8 +103,7 @@ const DIVISION_DATA: Record<
         name: 'High-Rise Monolith & Pylon Sign',
         category: 'Highway & Monument',
         image: '/images/signage/highway-monolith-pylon.webp',
-        specs: ['Internal Structural RHS Steel', 'Wind-Load Certified Engineering', 'Day/Night Dual Luminescence'],
-        turnaround: '10 - 14 Days',
+        specs: ['Internal Structural RHS Steel', 'Wind-Load Engineering', 'Day/Night Dual Luminescence'],
         badge: 'Monument Pylon',
       },
       {
@@ -132,7 +112,6 @@ const DIVISION_DATA: Record<
         category: 'Campus & Wayfinding',
         image: '/images/signage/wayfinding-totem.webp',
         specs: ['Modular Anodized Aluminum Profile', 'Tactile Directional Graphics', 'Weatherproof Standoff Base'],
-        turnaround: '4 - 6 Days',
         badge: 'Directional',
       },
     ],
@@ -145,12 +124,6 @@ const DIVISION_DATA: Record<
     url: 'https://touchgiftshop.co.ke',
     accentColor: '#9B1B5A',
     borderGlow: 'hover:border-[#9B1B5A]/70',
-    stats: [
-      { label: 'Group Funding', value: 'Pool a Gift™' },
-      { label: 'Nairobi Delivery', value: 'Same-Day 6 PM' },
-      { label: 'Dispatch Guarantee', value: 'Photo Proof' },
-      { label: 'Physical Store', value: 'Park Towers' },
-    ],
     items: [
       {
         id: 'TGS-POOL',
@@ -158,7 +131,6 @@ const DIVISION_DATA: Record<
         category: 'Group Contributions',
         image: '/images/giftshop/giftshop-celebration-hamper.webp',
         specs: ['Shared Contributor Link & Live Ledger', 'Automated M-Pesa Group Pooling', 'Surprise Digital QR Unwrapping Note'],
-        turnaround: 'Same-Day Nairobi',
         badge: 'Pool a Gift™',
       },
       {
@@ -166,8 +138,7 @@ const DIVISION_DATA: Record<
         name: 'Build a Hamper™ Luxury Executive Suite',
         category: 'Modular Curation',
         image: '/images/giftshop/giftshop-luxury-trio-box.webp',
-        specs: ['Bespoke Component Selection Studio', 'Handcrafted 1200 GSM Keepsake Box', 'Wax-Sealed Custom Card Note'],
-        turnaround: '24 - 48h',
+        specs: ['Bespoke Component Selection Studio', 'Handcrafted Keepsake Box', 'Wax-Sealed Custom Card Note'],
         badge: 'Build a Hamper',
       },
       {
@@ -176,7 +147,6 @@ const DIVISION_DATA: Record<
         category: 'Curated Hampers',
         image: '/images/giftshop/giftshop-curated-perfume-hamper.webp',
         specs: ['Imported Luxury Fragrance Pairing', 'Photo-Proof Sent to Buyer Before Dispatch', 'Anonymous Sender Toggle Available'],
-        turnaround: 'Same-Day / 24h',
         badge: 'Photo-Proof Verified',
       },
       {
@@ -184,8 +154,7 @@ const DIVISION_DATA: Record<
         name: 'Corporate Portal Milestone & Onboarding Packs',
         category: 'Corporate Accounts',
         image: '/images/giftshop/giftshop-executive-packaging.webp',
-        specs: ['Recipient Confirms Address via WhatsApp', 'Automated Birthday & Milestone Gifting', '100% KRA eTIMS Tax Compliant'],
-        turnaround: 'On-Demand Dispatch',
+        specs: ['Recipient Confirms Address via WhatsApp', 'Automated Birthday & Milestone Gifting', 'Corporate Order Support'],
         badge: 'Corporate Portal',
       },
     ],
@@ -198,12 +167,6 @@ const DIVISION_DATA: Record<
     url: 'https://awards.touchlineltd.co.ke',
     accentColor: '#9B2345',
     borderGlow: 'hover:border-[#9B2345]/70',
-    stats: [
-      { label: 'Award Models', value: '90+ Styles' },
-      { label: 'Laser Precision', value: '0.01mm' },
-      { label: 'Materials', value: 'Crystal & Teak' },
-      { label: 'Dispatch', value: 'Next-Day Blanks' },
-    ],
     items: [
       {
         id: 'AWD-004',
@@ -211,7 +174,6 @@ const DIVISION_DATA: Record<
         category: 'Optical Crystal',
         image: '/images/awards/prismara-crystal-pillar.webp',
         specs: ['Optical K9 Lead-Free Crystal', 'Sub-Surface 3D Laser Etch', 'Diamond-Beveled Facets & Weighted Base'],
-        turnaround: '3 - 4 Days',
         badge: 'Excellence Award',
       },
       {
@@ -220,7 +182,6 @@ const DIVISION_DATA: Record<
         category: 'Crystal Towers',
         image: '/images/awards/ascendant-crystal-tower.webp',
         specs: ['Multi-Faceted Monolith Architecture', 'High-Refraction Pristine Clarity', 'Deep Sandblast Frost Inscription'],
-        turnaround: '3 - 5 Days',
         badge: 'Leadership Tower',
       },
       {
@@ -229,7 +190,6 @@ const DIVISION_DATA: Record<
         category: 'Architectural Flame',
         image: '/images/awards/prestige-flame-trophy.webp',
         specs: ['Dual-Tone Amber Glass Flame Contour', 'Hand-Polished Contour Cut', 'Solid Optical Black Crystal Pedestal'],
-        turnaround: '2 - 3 Days',
         badge: 'Distinguished Service',
       },
       {
@@ -238,25 +198,31 @@ const DIVISION_DATA: Record<
         category: 'Timber Plaques',
         image: '/images/awards/african-teak-glass-plaque.webp',
         specs: ['Kiln-Dried Sustainable African Hardwood', 'Mounted Beveled Float Glass Shield', 'Laser Rotary Cut Lettering'],
-        turnaround: '4 - 5 Days',
         badge: 'Board & Long Service',
       },
     ],
   },
 };
 
+const DIVISION_TABS: { id: DivisionTab; num: string; label: string; color: string }[] = [
+  { id: 'branding', num: '01', label: 'Branding & Apparel', color: '#c8960c' },
+  { id: 'signage', num: '02', label: 'Architectural Signs', color: '#0070f3' },
+  { id: 'giftshop', num: '03', label: 'TouchGiftShop', color: '#9B1B5A' },
+  { id: 'awards', num: '04', label: 'Touchline Awards', color: '#9B2345' },
+];
+
 const MATERIALS_LAB = [
   {
     name: 'K9 Optical Crystal',
     division: 'Touchline Awards',
-    rating: '99.8% Light Transmission',
+    rating: 'Optical Clarity',
     specs: 'Diamond polished surfaces, scratch-resistant surface hardness, 3D sub-surface laser focal points.',
     iconColor: '#eab308',
   },
   {
     name: 'African Hardwood & Teak',
     division: 'Touchline Awards & Merch',
-    rating: 'Class 1 Durability Timber',
+    rating: 'Kiln-Dried Hardwood',
     specs: 'Kiln-dried sustainable hardwood, hand-waxed matte sheen, deep contrast laser engraving.',
     iconColor: '#d4a017',
   },
@@ -270,7 +236,7 @@ const MATERIALS_LAB = [
   {
     name: '18/8 Double-Wall Steel',
     division: 'Touchline Branding & Gifts',
-    rating: '12h Heat / 24h Cold Retention',
+    rating: 'Vacuum Insulation',
     specs: 'BPA-free vacuum insulated core, matte powder-coat exterior, seamless laser engraving.',
     iconColor: '#9B1B5A',
   },
@@ -278,8 +244,8 @@ const MATERIALS_LAB = [
 
 export function EcosystemInteractiveShowcase() {
   const [activeTab, setActiveTab] = useState<DivisionTab>('branding');
+  const [mobileOpenTab, setMobileOpenTab] = useState<DivisionTab | null>('branding');
   const [previewItem, setPreviewItem] = useState<ShowcaseItem | null>(null);
-  const [mobileLayout, setMobileLayout] = useState<'carousel' | 'grid'>('carousel');
 
   const current = DIVISION_DATA[activeTab];
 
@@ -295,242 +261,293 @@ export function EcosystemInteractiveShowcase() {
               </h2>
             </div>
             <p className="text-sm text-[var(--text-muted)] max-w-md">
-              Toggle between the 4 divisions to inspect real manufactured items, production specs, and delivery turnarounds.
+              Explore what each team makes, how it is produced, and examples of finished work.
             </p>
           </div>
         </Reveal>
 
-        {/* ── 4 Division Cockpit Switcher ─────────────────────────── */}
-        <Reveal delay={60}>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-10">
-            {(
-              [
-                { id: 'branding', num: '01', label: 'Branding & Apparel', color: '#c8960c' },
-                { id: 'signage', num: '02', label: 'Architectural Signs', color: '#0070f3' },
-                { id: 'giftshop', num: '03', label: 'TouchGiftShop', color: '#9B1B5A' },
-                { id: 'awards', num: '04', label: 'Touchline Awards', color: '#9B2345' },
-              ] as const
-            ).map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
+        {/* Mobile: keep each division's promise and examples together. */}
+        <div className="mb-6 space-y-3 lg:hidden">
+          {DIVISION_TABS.map((tab) => {
+            const division = DIVISION_DATA[tab.id];
+            const isOpen = mobileOpenTab === tab.id;
+
+            return (
+              <article
+                key={tab.id}
+                className="overflow-hidden rounded-2xl border bg-[var(--surface)] transition-colors"
+                style={{ borderColor: isOpen ? tab.color : 'var(--border)' }}
+              >
                 <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`p-3.5 sm:p-4 rounded-xl text-left border transition-all duration-300 relative overflow-hidden ${
-                    isActive
-                      ? 'bg-[var(--surface)] shadow-lg'
-                      : 'bg-[var(--bg-soft)] border-[var(--border)] hover:border-white/20 opacity-80 hover:opacity-100'
-                  }`}
-                  style={{
-                    borderColor: isActive ? tab.color : undefined,
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`hub-work-mobile-${tab.id}-panel`}
+                  onClick={() => {
+                    setMobileOpenTab(isOpen ? null : tab.id);
+                    if (!isOpen) setActiveTab(tab.id);
                   }}
+                  className="flex min-h-20 w-full items-center gap-3 p-4 text-left"
                 >
-                  {isActive && (
-                    <div
-                      className="absolute top-0 left-0 right-0 h-1"
-                      style={{ backgroundColor: tab.color }}
-                    />
-                  )}
-                  <div className="flex items-center justify-between mb-1.5">
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold"
+                    style={{ backgroundColor: `${tab.color}18`, color: tab.color }}
+                    aria-hidden="true"
+                  >
+                    {tab.num}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-base font-semibold text-[var(--text)]">
+                      {tab.label}
+                    </span>
+                    <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-[var(--text-muted)]">
+                      {division.tagline}
+                    </span>
+                  </span>
+                  <span
+                    className={`shrink-0 text-lg text-[var(--text-muted)] transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  >
+                    ⌄
+                  </span>
+                </button>
+
+                <div
+                  id={`hub-work-mobile-${tab.id}-panel`}
+                  hidden={!isOpen}
+                  className="border-t border-[var(--border)] px-4 pb-4 pt-3"
+                >
+                  <div className="mb-3 flex flex-col gap-1">
                     <span
-                      className="font-mono text-[10px] uppercase font-bold tracking-wider"
+                      className="font-mono text-[10px] font-semibold uppercase tracking-wider"
                       style={{ color: tab.color }}
                     >
-                      DIV {tab.num}
+                      {division.subtitle}
                     </span>
-                    <span
-                      className="w-2 h-2 rounded-full"
-                      style={{
-                        backgroundColor: tab.color,
-                        boxShadow: isActive ? `0 0 10px ${tab.color}` : 'none',
-                      }}
-                    />
+                    <span className="font-mono text-[9px] text-[var(--text-muted)]">
+                      {division.domain}
+                    </span>
                   </div>
-                  <div className="font-display text-sm sm:text-base text-[var(--text)] font-semibold truncate">
-                    {tab.label}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
 
-        {/* ── Active Division Overview Banner ─────────────────────── */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-10 shadow-sm relative overflow-hidden">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 mb-2">
-                <span
-                  className="font-mono text-[11px] uppercase tracking-wider font-semibold"
-                  style={{ color: current.accentColor }}
-                >
-                  {current.subtitle}
-                </span>
-                <span className="text-[var(--text-muted)]">·</span>
-                <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                  {current.domain}
-                </span>
-              </div>
-              {/* Real logo for giftshop and awards; text title for branding/signage */}
-              {activeTab === 'giftshop' ? (
-                <div className="mb-3">
-                  <Logo brand="giftshop" className="h-10 sm:h-12 w-auto" />
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {division.items.slice(0, 2).map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setPreviewItem(item)}
+                        className="min-w-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left"
+                      >
+                        <div className="relative aspect-[4/3] w-full bg-black/5 dark:bg-black/30">
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            sizes="(max-width: 640px) 42vw, 220px"
+                            className="object-contain p-2"
+                          />
+                        </div>
+                        <span className="block px-2.5 pb-2.5 pt-2">
+                          <span
+                            className="block truncate font-mono text-[9px] font-semibold uppercase"
+                            style={{ color: tab.color }}
+                          >
+                            {item.category}
+                          </span>
+                          <span className="mt-1 block line-clamp-2 text-xs font-semibold leading-snug text-[var(--text)]">
+                            {item.name}
+                          </span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-end gap-3">
+                    <a
+                      href={division.url}
+                      target={division.url.startsWith('http') ? '_blank' : undefined}
+                      rel={division.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-xs font-semibold text-neutral-950"
+                      style={{ backgroundColor: tab.color }}
+                    >
+                      Explore {division.title} <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
                 </div>
-              ) : activeTab === 'awards' ? (
-                <div className="mb-3">
-                  <Logo brand="awards" className="h-8 sm:h-10 w-auto" />
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Desktop: retain the four-division tabbed showcase. */}
+        <div className="hidden lg:block">
+          <Reveal delay={60}>
+            <div role="tablist" aria-label="Explore Touchline divisions" className="mb-10 grid grid-cols-4 gap-3">
+              {DIVISION_TABS.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    id={`hub-work-${tab.id}-tab`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="hub-work-division-panel"
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => setActiveTab(tab.id)}
+                    onKeyDown={(event) => {
+                      const currentIndex = DIVISION_TABS.findIndex((entry) => entry.id === tab.id);
+                      const nextIndex = event.key === 'ArrowRight' || event.key === 'ArrowDown'
+                        ? (currentIndex + 1) % DIVISION_TABS.length
+                        : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+                        ? (currentIndex - 1 + DIVISION_TABS.length) % DIVISION_TABS.length
+                        : event.key === 'Home'
+                        ? 0
+                        : event.key === 'End'
+                        ? DIVISION_TABS.length - 1
+                        : -1;
+                      if (nextIndex < 0) return;
+                      event.preventDefault();
+                      const nextTab = DIVISION_TABS[nextIndex];
+                      setActiveTab(nextTab.id);
+                      document.getElementById(`hub-work-${nextTab.id}-tab`)?.focus();
+                    }}
+                    className={`p-4 rounded-xl text-left border transition-all duration-300 relative overflow-hidden ${
+                      isActive
+                        ? 'bg-[var(--surface)] shadow-lg'
+                        : 'bg-[var(--bg-soft)] border-[var(--border)] hover:border-white/20 opacity-80 hover:opacity-100'
+                    }`}
+                    style={{ borderColor: isActive ? tab.color : undefined }}
+                  >
+                    {isActive && (
+                      <div className="absolute left-0 right-0 top-0 h-1" style={{ backgroundColor: tab.color }} />
+                    )}
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider" style={{ color: tab.color }}>
+                        DIV {tab.num}
+                      </span>
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{
+                          backgroundColor: tab.color,
+                          boxShadow: isActive ? `0 0 10px ${tab.color}` : 'none',
+                        }}
+                      />
+                    </div>
+                    <div className="truncate font-display text-base font-semibold text-[var(--text)]">
+                      {tab.label}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          <div
+            id="hub-work-division-panel"
+            role="tabpanel"
+            aria-labelledby={`hub-work-${activeTab}-tab`}
+            tabIndex={0}
+          >
+            <div className="relative mb-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:mb-10 sm:p-8">
+              <div>
+                <div>
+                  <div className="mb-2 flex items-center gap-2">
+                    <span
+                      className="font-mono text-[11px] font-semibold uppercase tracking-wider"
+                      style={{ color: current.accentColor }}
+                    >
+                      {current.subtitle}
+                    </span>
+                    <span className="text-[var(--text-muted)]">·</span>
+                    <span className="font-mono text-[11px] text-[var(--text-muted)]">{current.domain}</span>
+                  </div>
+                  {activeTab === 'giftshop' ? (
+                    <div className="mb-3"><Logo brand="giftshop" className="h-10 w-auto sm:h-12" /></div>
+                  ) : activeTab === 'awards' ? (
+                    <div className="mb-3"><Logo brand="awards" className="h-8 w-auto sm:h-10" /></div>
+                  ) : (
+                    <h3 className="mb-3 font-display text-2xl text-[var(--text)] sm:text-3xl">{current.title}</h3>
+                  )}
+                  <p className="mb-6 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">{current.tagline}</p>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={current.url}
+                      target={current.url.startsWith('http') ? '_blank' : undefined}
+                      rel={current.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="flex min-h-11 items-center gap-1.5 rounded-xl px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-neutral-950 shadow-md transition-all hover:scale-105"
+                      style={{ backgroundColor: current.accentColor }}
+                    >
+                      Launch {current.title} <span>↗</span>
+                    </a>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">Direct Division Portal</span>
+                  </div>
                 </div>
-              ) : (
-                <h3 className="font-display text-2xl sm:text-3xl text-[var(--text)] mb-3">
-                  {current.title}
-                </h3>
-              )}
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6 max-w-xl">
-                {current.tagline}
-              </p>
-              <div className="flex items-center gap-3">
-                <a
-                  href={current.url}
-                  target={current.url.startsWith('http') ? '_blank' : undefined}
-                  rel={current.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="px-5 py-2.5 rounded-xl text-xs font-semibold text-neutral-950 font-display uppercase tracking-wider transition-all hover:scale-105 flex items-center gap-1.5 shadow-md"
-                  style={{ backgroundColor: current.accentColor }}
-                >
-                  Launch {current.title} <span>↗</span>
-                </a>
-                <span className="font-mono text-xs text-[var(--text-muted)]">
-                  Direct Division Portal
-                </span>
+
               </div>
             </div>
 
-            {/* Quick Stats Matrix */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
-              {current.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)]"
+            <div className="mb-14 grid grid-cols-2 gap-5 lg:grid-cols-4">
+              {current.items.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setPreviewItem(item)}
+                  aria-label={`Inspect specifications for ${item.name}`}
+                  className="card-surface group relative flex w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border)] p-4 text-left transition-all duration-300 hover:border-white/30 hover:shadow-xl"
                 >
-                  <div
-                    className="font-display text-xl sm:text-2xl font-bold mb-0.5"
-                    style={{ color: current.accentColor }}
-                  >
-                    {stat.value}
+                  <div className="relative mb-2.5 flex h-32 w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-black/5 p-2 dark:bg-black/30 sm:mb-3.5 sm:h-52">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute left-2 top-2 rounded border border-white/10 bg-black/75 px-1.5 py-0.5 font-mono text-[8px] text-white/90 backdrop-blur-md sm:px-2 sm:text-[9px]">
+                      {item.id}
+                    </div>
                   </div>
-                  <div className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
-                    {stat.label}
+
+                  <div>
+                    <div className="mb-1 flex items-center justify-between">
+                      <span
+                        className="truncate font-mono text-[9px] font-semibold uppercase sm:text-[10px]"
+                        style={{ color: current.accentColor }}
+                      >
+                        {item.category}
+                      </span>
+                      <span className="shrink-0 font-mono text-[9px] text-[var(--text-muted)] sm:text-[10px]">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <h4 className="mb-1.5 line-clamp-1 font-display text-xs leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent)] sm:mb-2 sm:text-base">
+                      {item.name}
+                    </h4>
+                    <div className="mb-2.5 space-y-0.5 sm:mb-3 sm:space-y-1">
+                      {item.specs.slice(0, 2).map((spec) => (
+                        <div
+                          key={spec}
+                          className="flex items-center gap-1 truncate text-[10px] text-[var(--text-muted)] sm:gap-1.5 sm:text-[11px]"
+                        >
+                          <span className="text-emerald-500">✓</span>
+                          <span>{spec}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+
+                  <div className="flex items-center justify-between border-t border-[var(--border)] pt-2 sm:pt-2.5">
+                    <span className="flex items-center gap-1 text-[10px] font-semibold text-[var(--text)] transition-all group-hover:gap-2 sm:text-[11px]">
+                      Inspect Spec <span>→</span>
+                    </span>
+                    <span className="font-mono text-[10px] text-[var(--text-muted)]">Click to Zoom</span>
+                  </div>
+                </button>
               ))}
             </div>
           </div>
         </div>
 
-        {/* ── Active Items Photographic Grid (Hybrid Swipe/Grid on Mobile) ── */}
-        <div className="flex sm:hidden items-center justify-between mb-3">
-          <span className="font-mono text-[10px] uppercase text-[var(--text-muted)] font-semibold">
-            {current.items.length} Manufactured Items
-          </span>
-          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]">
-            <button
-              type="button"
-              onClick={() => setMobileLayout('carousel')}
-              className={`px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-wider transition-all ${
-                mobileLayout === 'carousel'
-                  ? 'bg-[var(--accent)]/15 text-[var(--accent)] font-bold shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              Swipe
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileLayout('grid')}
-              className={`px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-wider transition-all ${
-                mobileLayout === 'grid'
-                  ? 'bg-[var(--accent)]/15 text-[var(--accent)] font-bold shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              2-Col
-            </button>
-          </div>
-        </div>
-
-        <div
-          className={
-            mobileLayout === 'carousel'
-              ? 'flex sm:grid overflow-x-auto snap-x snap-mandatory scrollbar-none gap-3 sm:gap-5 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-4 mb-14'
-              : 'grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 mb-14'
-          }
-        >
-          {current.items.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => setPreviewItem(item)}
-              className={`card-surface rounded-2xl border border-[var(--border)] hover:border-white/30 p-3 sm:p-4.5 flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:shadow-xl relative overflow-hidden ${
-                mobileLayout === 'carousel'
-                  ? 'w-[75vw] max-w-[270px] shrink-0 snap-center sm:w-auto'
-                  : 'w-full'
-              }`}
-            >
-              <div className="relative h-32 sm:h-52 w-full rounded-xl overflow-hidden bg-black/5 dark:bg-black/30 border border-[var(--border)] mb-2.5 sm:mb-3.5 flex items-center justify-center p-2">
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute top-2 left-2 px-1.5 sm:px-2 py-0.5 rounded bg-black/75 backdrop-blur-md text-[8px] sm:text-[9px] font-mono text-white/90 border border-white/10">
-                  {item.id}
-                </div>
-                <div className="absolute top-2 right-2 px-1.5 sm:px-2 py-0.5 rounded bg-black/75 backdrop-blur-md text-[8px] sm:text-[9px] font-mono text-emerald-400 border border-white/10">
-                  {item.turnaround}
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <span
-                    className="font-mono text-[9px] sm:text-[10px] uppercase font-semibold truncate"
-                    style={{ color: current.accentColor }}
-                  >
-                    {item.category}
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] font-mono text-[var(--text-muted)] shrink-0">
-                    {item.badge}
-                  </span>
-                </div>
-                <h4 className="font-display text-xs sm:text-base text-[var(--text)] mb-1.5 sm:mb-2 group-hover:text-[var(--accent)] transition-colors leading-snug line-clamp-1">
-                  {item.name}
-                </h4>
-                <div className="space-y-0.5 sm:space-y-1 mb-2.5 sm:mb-3">
-                  {item.specs.slice(0, 2).map((s) => (
-                    <div
-                      key={s}
-                      className="text-[10px] sm:text-[11px] text-[var(--text-muted)] flex items-center gap-1 sm:gap-1.5 truncate"
-                    >
-                      <span className="text-emerald-500">✓</span>
-                      <span>{s}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-2 sm:pt-2.5 border-t border-[var(--border)] flex items-center justify-between">
-                <span className="text-[10px] sm:text-[11px] font-semibold text-[var(--text)] flex items-center gap-1 group-hover:gap-2 transition-all">
-                  Inspect Spec <span>→</span>
-                </span>
-                <span className="text-[10px] font-mono text-[var(--text-muted)]">
-                  Click to Zoom
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
         {/* ── Materials & Industrial Certification Strip ───────────── */}
-        <div className="p-6 rounded-2xl bg-[var(--bg-soft)] border border-[var(--border)]">
+        <div className="hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-soft)] p-6 lg:block">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-4 border-b border-[var(--border)] gap-2">
             <div>
               <h4 className="font-display text-lg text-[var(--text)]">
@@ -573,6 +590,22 @@ export function EcosystemInteractiveShowcase() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-soft)] p-4 lg:hidden">
+          <h3 className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            Tested materials
+          </h3>
+          <ul className="flex flex-wrap gap-2">
+            {MATERIALS_LAB.map((mat) => (
+              <li
+                key={mat.name}
+                className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs text-[var(--text)]"
+              >
+                {mat.name}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -629,11 +662,11 @@ export function EcosystemInteractiveShowcase() {
                 Inquire via {current.title} <span>→</span>
               </a>
               <a
-                href={`https://wa.me/254722668696?text=Hi%20Touchline%2C%20I%20am%20inquiring%20about%20item%20${encodeURIComponent(
-                  previewItem.name
-                )}%20(${previewItem.id}).`}
+                href={buildWhatsAppUrl(
+                  buildWhatsAppMessage(`I'm interested in ${previewItem.name} (code ${previewItem.id}). Please share details and pricing.`),
+                )}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="px-4 py-3 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-all"
               >
                 WhatsApp Desk

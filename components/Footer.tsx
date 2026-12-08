@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { headers } from 'next/headers';
 import type { BrandConfig } from '@/config/brands';
-import { getBrand } from '@/config/brands';
+import { DEFAULT_CONTACT_PHONE, getBrand } from '@/config/brands';
 import { getCrossBrandUrl } from '@/lib/brand';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 import { Logo } from './Logo';
 
 const WhatsAppIcon = () => (
@@ -47,30 +48,33 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
   const signageUrl = getCrossBrandUrl('signage', host);
   const awardsUrl = 'https://awards.touchlineltd.co.ke';
 
-  const whatsappNumber = effectiveBrand?.contactPhone.replace(/\D/g, '') || '254722668696';
-  const whatsappMsg = encodeURIComponent(`Hi Touchline${effectiveBrand ? ` ${effectiveBrand.id === 'branding' ? 'Branding' : 'Signage'}` : ''}, I'd like to get a quote.`);
+  const whatsappNumber = effectiveBrand?.contactPhone || DEFAULT_CONTACT_PHONE;
+  const whatsappMsg = buildWhatsAppMessage(
+    "I'd like to discuss a quote. Please advise me on the next steps.",
+    effectiveBrand?.name,
+  );
 
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--bg-soft)]">
-      <div className="max-w-content mx-auto px-6 py-16 grid gap-10 md:grid-cols-4">
+      <div className="max-w-content mx-auto grid grid-cols-2 gap-6 px-6 py-10 sm:gap-10 sm:py-16 md:grid-cols-4">
         {/* Brand */}
-        <div className="md:col-span-1 flex flex-col gap-4">
+        <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
           <div className="inline-flex self-start items-center px-3.5 py-1.5 rounded-xl bg-[#0b0e14] border border-white/10 shadow-sm">
-            <Logo brand={effectiveBrand?.id ?? 'hub'} className="h-6 sm:h-7 w-auto" />
+            <Logo brand={effectiveBrand?.id ?? 'hub'} className="h-6 sm:h-7 w-auto" forceLight />
           </div>
           <p className="text-sm text-[var(--text-muted)] leading-relaxed">
             {effectiveBrand
               ? effectiveBrand.tagline
-              : 'One company, two specialisms: branded merchandise and structural signage.'}
+              : 'One hub for branding, signage, corporate gifts, and awards.'}
           </p>
           {/* Social links */}
-          <div className="flex items-center gap-3 mt-2">
+          <div className="mt-2 flex items-center gap-3">
             <a
-              href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`}
+              href={buildWhatsAppUrl(whatsappMsg, whatsappNumber)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-all duration-200 hover:scale-110"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <WhatsAppIcon />
             </a>
@@ -79,7 +83,7 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow on Instagram"
-              className="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-all duration-200 hover:scale-110"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <InstagramIcon />
             </a>
@@ -88,7 +92,7 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Connect on LinkedIn"
-              className="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-all duration-200 hover:scale-110"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <LinkedInIcon />
             </a>
@@ -98,66 +102,65 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
         {/* Services */}
         <div>
           <p className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Services</p>
-          <ul className="space-y-2 text-sm text-[var(--text-muted)]">
-            <li><a href={brandingUrl} className="hover:text-[var(--accent)] transition-colors">Branding — Merchandise &amp; apparel</a></li>
-            <li><a href={signageUrl} className="hover:text-[var(--accent)] transition-colors">Signage — Fabrication &amp; LED</a></li>
-            <li><a href="https://touchgiftshop.co.ke" className="hover:text-[var(--accent)] transition-colors" target="_blank" rel="noopener noreferrer">TouchGiftShop — Sister company, corporate gifting</a></li>
-            <li><a href={awardsUrl} className="hover:text-[var(--accent)] transition-colors" target="_blank" rel="noopener noreferrer">Touchline Awards — Trophies &amp; crystal plaques</a></li>
+          <ul className="space-y-1 text-sm text-[var(--text-muted)]">
+            <li><a href={brandingUrl} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Branding — Merchandise &amp; apparel</a></li>
+            <li><a href={signageUrl} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Signage — Fabrication &amp; LED</a></li>
+            <li><a href="https://touchgiftshop.co.ke" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors" target="_blank" rel="noopener noreferrer">TouchGiftShop — Sister company, corporate gifting</a></li>
+            <li><a href={awardsUrl} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors" target="_blank" rel="noopener noreferrer">Touchline Awards — Trophies &amp; crystal plaques</a></li>
           </ul>
         </div>
 
         {/* Company */}
         <div>
           <p className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Company</p>
-          <ul className="space-y-2 text-sm text-[var(--text-muted)]">
-            <li><Link href="/portfolio" className="hover:text-[var(--accent)] transition-colors">Portfolio</Link></li>
-            <li><Link href="/services" className="hover:text-[var(--accent)] transition-colors">Services</Link></li>
-            <li><Link href="/book" className="hover:text-[var(--accent)] transition-colors">Get a Quote</Link></li>
+          <ul className="space-y-1 text-sm text-[var(--text-muted)]">
+            <li><Link href="/portfolio" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Portfolio</Link></li>
+            <li><Link href="/services" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Services</Link></li>
+            <li><Link href="/book" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Get a Quote</Link></li>
           </ul>
         </div>
 
         {/* Contact */}
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <p className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Get in touch</p>
           {effectiveBrand ? (
-            <ul className="space-y-3 text-sm text-[var(--text-muted)]">
+            <ul className="space-y-1 text-sm text-[var(--text-muted)]">
               <li>
-                <a href={`tel:${effectiveBrand.contactPhone}`} className="hover:text-[var(--accent)] transition-colors">
+                <a href={`tel:${effectiveBrand.contactPhone}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">
                   {effectiveBrand.contactPhone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${effectiveBrand.contactEmail}`} className="hover:text-[var(--accent)] transition-colors">
+                <a href={`mailto:${effectiveBrand.contactEmail}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">
                   {effectiveBrand.contactEmail}
                 </a>
               </li>
               <li>
                 <a
-                  href={`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`}
+                  href={buildWhatsAppUrl(whatsappMsg, whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-[var(--accent)] transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 hover:text-[var(--accent)] transition-colors"
                 >
                   <WhatsAppIcon /> WhatsApp us
                 </a>
               </li>
-              <li><Link href="/book" className="hover:text-[var(--accent)] transition-colors">Book a site visit →</Link></li>
+              <li><Link href="/book" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Book a site visit →</Link></li>
             </ul>
           ) : (
-            <ul className="space-y-3 text-sm text-[var(--text-muted)]">
-              <li><a href="tel:+254722668696" className="hover:text-[var(--accent)] transition-colors">+254 722 668 696</a></li>
-              <li><a href="mailto:info@touchlineltd.co.ke" className="hover:text-[var(--accent)] transition-colors">info@touchlineltd.co.ke</a></li>
+            <ul className="space-y-1 text-sm text-[var(--text-muted)]">
+              <li><a href="tel:+254700485400" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">+254 700 485400</a></li>
+              <li><a href="mailto:info@touchlineltd.co.ke" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">info@touchlineltd.co.ke</a></li>
               <li>
                 <a
-                  href={`https://wa.me/254722668696?text=${whatsappMsg}`}
+                  href={buildWhatsAppUrl(whatsappMsg, whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-[var(--accent)] transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 hover:text-[var(--accent)] transition-colors"
                 >
                   <WhatsAppIcon /> WhatsApp us
                 </a>
               </li>
-              <li><Link href="/book" className="hover:text-[var(--accent)] transition-colors">Book a site visit →</Link></li>
             </ul>
           )}
         </div>
@@ -171,14 +174,14 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
             <span className="hidden sm:inline">·</span>
             <span className="hidden sm:inline">Nairobi, Kenya</span>
           </div>
-          <div className="flex items-center gap-4 text-xs text-[var(--text-muted)]">
-            <Link href="/privacy" className="hover:text-[var(--accent)] transition-colors">Privacy</Link>
+          <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] sm:gap-4">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Privacy</Link>
             <span>·</span>
-            <Link href="/terms" className="hover:text-[var(--accent)] transition-colors">Terms</Link>
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Terms</Link>
             <span>·</span>
-            <Link href="/refunds" className="hover:text-[var(--accent)] transition-colors">Refunds</Link>
+            <Link href="/refunds" className="inline-flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Refunds</Link>
             <span>·</span>
-            <Link href="/cookies" className="hover:text-[var(--accent)] transition-colors">Cookies</Link>
+            <Link href="/cookies" className="inline-flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Cookies</Link>
           </div>
         </div>
       </div>

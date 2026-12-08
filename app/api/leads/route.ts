@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSupabaseAdmin } from '@/lib/supabase';
-import nodemailer from 'nodemailer';
+import { isEmailConfigured, sendConfiguredEmail } from '@/lib/email';
 
 // ── Zod schema — single source of truth for validation ──────────────────────
 const LeadSchema = z.object({
@@ -34,21 +34,12 @@ function getClientIp(req: NextRequest) {
 }
 
 async function sendLeadEmail(body: LeadPayload) {
-  const host = process.env.EMAIL_SERVER_HOST;
-  const user = process.env.EMAIL_SERVER_USER;
-  const pass = process.env.EMAIL_SERVER_PASSWORD;
+  if (!isEmailConfigured()) return;
+  const fallbackRecipient = process.env.EMAIL_SERVER_USER;
+  if (!fallbackRecipient) return;
 
-  if (!host || !user || !pass) return; // email not configured — skip silently
-
-  const transporter = nodemailer.createTransport({
-    host,
-    port: Number(process.env.EMAIL_SERVER_PORT) || 587,
-    auth: { user, pass },
-  });
-
-  await transporter.sendMail({
-    from: process.env.EMAIL_FROM ?? '"Touchline Website" <no-reply@touchlineltd.co.ke>',
-    to: process.env.ADMIN_EMAILS?.split(',')[0] ?? user,
+  await sendConfiguredEmail({
+    to: process.env.ADMIN_EMAILS?.split(',')[0] ?? fallbackRecipient,
     subject: `New Lead: ${body.brand.toUpperCase()} — ${body.fullName}`,
     text: [
       `A new lead was submitted on the ${body.brand} website.`,

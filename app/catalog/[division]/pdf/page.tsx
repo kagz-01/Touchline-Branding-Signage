@@ -8,6 +8,7 @@ import { SIGNAGE_CATALOG_ITEMS, SIGNAGE_CATALOG_CATEGORIES } from '@/config/sign
 import { BRANDING_CATALOG_ITEMS, BRANDING_CATALOG_CATEGORIES } from '@/config/branding-catalog';
 import { AWARDS_CATALOG_ITEMS, AWARDS_CATALOG_CATEGORIES } from '@/config/awards-catalog';
 import type { CatalogItemDB, CatalogCategoryDB } from '@/lib/supabase';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export default function DivisionCatalogPdfPage() {
   const params = useParams();
@@ -138,9 +139,9 @@ export default function DivisionCatalogPdfPage() {
     window.print();
   };
 
-  const whatsappQuoteUrl = `https://wa.me/254700000000?text=${encodeURIComponent(
-    `Hello Touchline Team, I am reviewing the official ${meta.title} (${meta.refCode}) and would like to request an official custom quote / bulk procurement invoice.`
-  )}`;
+  const whatsappQuoteUrl = buildWhatsAppUrl(
+    buildWhatsAppMessage(`I'm reviewing the official ${meta.title} (${meta.refCode}) and would like a custom quote or bulk procurement details.`),
+  );
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 font-sans antialiased selection:bg-neutral-200 print:bg-white print:text-black">

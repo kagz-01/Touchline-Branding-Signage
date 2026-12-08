@@ -69,6 +69,16 @@ const NAV = [
       </svg>
     ),
   },
+  {
+    id: 'profile',
+    label: 'Profile settings',
+    href: '/account/profile',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+        <circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0114 0" />
+      </svg>
+    ),
+  },
 ];
 
 function NavLink({ item, collapsed }: { item: typeof NAV[0]; collapsed?: boolean }) {

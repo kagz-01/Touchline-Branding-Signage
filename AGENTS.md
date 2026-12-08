@@ -1,3 +1,4 @@
+
 # Reusable Coding Agent Guidance
 
 These instructions are designed to be shared across software projects. Adapt

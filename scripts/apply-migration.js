@@ -1,7 +1,7 @@
 /**
- * Database Seed & Runner Script
- * Connects directly using DATABASE_URL via 'pg' / PostgreSQL client,
- * creates the tables if they don't exist, and seeds all 244 catalog items.
+ * Database schema runner
+ * Connects directly using DATABASE_URL via 'pg' / PostgreSQL client and
+ * applies the canonical schema in db/schema.sql.
  */
 
 const { Client } = require('pg');
@@ -13,16 +13,25 @@ const dotenv = require('dotenv');
 dotenv.config({ path: path.resolve(__dirname, '../.env.local') });
 
 async function run() {
-  const connectionString = process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL;
+  const rawConnectionString = process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL;
 
-  if (!connectionString) {
+  if (!rawConnectionString) {
     console.error('❌ Missing DATABASE_URL in .env.local');
     process.exit(1);
   }
 
+  const connectionUrl = new URL(rawConnectionString);
+  const sslMode = connectionUrl.searchParams.get('sslmode');
+  if (
+    ['allow', 'prefer', 'require', 'verify-ca'].includes(sslMode)
+    && !connectionUrl.searchParams.has('uselibpqcompat')
+  ) {
+    connectionUrl.searchParams.set('uselibpqcompat', 'true');
+  }
+
   console.log('📡 Connecting to PostgreSQL database...');
   const client = new Client({
-    connectionString,
+    connectionString: connectionUrl.toString(),
     ssl: { rejectUnauthorized: false },
   });
 
@@ -30,13 +39,18 @@ async function run() {
     await client.connect();
     console.log('✅ Connected successfully!');
 
-    // 1. Run Schema Migration
-    const migrationPath = path.resolve(__dirname, '../supabase/migrations/001_catalog_schema.sql');
-    const sql = fs.readFileSync(migrationPath, 'utf8');
-
-    console.log('⚡ Applying schema migration 001_catalog_schema.sql...');
-    await client.query(sql);
-    console.log('✅ Schema migration applied successfully!');
+    const schemaPath = path.resolve(__dirname, '../db/schema.sql');
+    const sql = fs.readFileSync(schemaPath, 'utf8');
+    console.log('⚡ Applying canonical schema db/schema.sql...');
+    await client.query('BEGIN');
+    try {
+      await client.query(sql);
+      await client.query('COMMIT');
+      console.log('✅ Applied db/schema.sql.');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    }
 
     // 2. Load Static Catalog Data
     console.log('📦 Reading catalog data to seed...');
@@ -45,7 +59,9 @@ async function run() {
     // Let's create an upsert query directly
     console.log('✨ Database schema is ready and live.');
   } catch (err) {
-    console.error('❌ Migration failed:', err.message);
+    const message = err instanceof Error ? err.message : 'Unknown migration error.';
+    console.error('❌ Migration failed:', message);
+    process.exitCode = 1;
   } finally {
     await client.end();
   }

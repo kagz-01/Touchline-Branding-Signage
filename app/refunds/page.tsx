@@ -87,7 +87,7 @@ export default function RefundsPage() {
             <h2 className="font-display text-2xl mb-4">Contact</h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>Email: info@touchlineltd.co.ke</li>
-              <li>Phone: +254 722 668 696</li>
+              <li>Phone: +254 700 485400</li>
             </ul>
           </section>
         </div>

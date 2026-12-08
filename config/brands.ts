@@ -1,5 +1,7 @@
 import type { BrandId } from '@/lib/brand';
 
+export const DEFAULT_CONTACT_PHONE = '+254700485400';
+
 export type ServiceCategory = {
   name: string;
   description: string;
@@ -162,7 +164,7 @@ export const BRANDS: Record<'branding' | 'signage', BrandConfig> = {
       ctaLabel: 'See Touchline Signage',
       targetBrand: 'signage'
     },
-    contactPhone: '+254722668696',
+    contactPhone: DEFAULT_CONTACT_PHONE,
     contactEmail: 'info@touchlineltd.co.ke',
     themeClass: 'branding'
   },
@@ -288,7 +290,7 @@ export const BRANDS: Record<'branding' | 'signage', BrandConfig> = {
       ctaLabel: 'See Touchline Branding',
       targetBrand: 'branding'
     },
-    contactPhone: '+254722668696',
+    contactPhone: DEFAULT_CONTACT_PHONE,
     contactEmail: 'info@touchlineltd.co.ke',
     themeClass: 'signage'
   }

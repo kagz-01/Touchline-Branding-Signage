@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 interface ProductPricingConfig {
   id: string;
@@ -458,14 +459,14 @@ export function BulkPricingMatrix() {
           </div>
           <div className="pt-2">
             <a
-              href={`https://wa.me/254722668696?text=Hi%20Touchline%2C%20I%20just%20submitted%20estimate%20${encodeURIComponent(
-                submittedId
-              )}%20for%20${quantity}%20${encodeURIComponent(product.name)}`}
+              href={buildWhatsAppUrl(
+                buildWhatsAppMessage(`I submitted estimate ${submittedId} for ${quantity} ${product.name}. Please help me with the next steps.`),
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block text-xs font-mono text-[var(--accent)] hover:underline"
             >
-              Send WhatsApp notification to desk →
+              Review and send in WhatsApp →
             </a>
           </div>
         </div>
