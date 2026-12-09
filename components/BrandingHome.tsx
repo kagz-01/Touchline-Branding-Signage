@@ -319,13 +319,13 @@ export function BrandingHome() {
               { href: '#roi-calculator', label: 'Reach Estimator' },
               {
                 href: '#roi-calculator',
-                label: 'Tender Checker',
+                label: 'Tender Checklist',
               },
             ].map(({ href, label }) => (
               <a
                 key={label}
                 href={href}
-                onClick={label === 'Tender Checker' ? () => setActiveToolTab('tender') : undefined}
+                onClick={label === 'Tender Checklist' ? () => setActiveToolTab('tender') : undefined}
                 className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)]"
               >
                 {label}
@@ -582,7 +582,7 @@ export function BrandingHome() {
                 </h2>
               </div>
               <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
-                Compare minimum orders, typical costs and turnaround, durability, and the best use for each method.
+                Compare common applications and finish considerations, then confirm order details with your quote.
               </p>
             </div>
           </Reveal>
@@ -643,13 +643,13 @@ export function BrandingHome() {
                 </span>
               </div>
               <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
-                <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">WASH DURABILITY</span>
+                <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">FINISH &amp; CARE</span>
                 <span className="text-sm font-semibold text-[var(--text)]">
                   {COMPARISON_DATA[activeComparison].durability}
                 </span>
               </div>
               <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
-                <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">TYPICAL TURNAROUND</span>
+                <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">ORDER TIMING</span>
                 <span className="text-sm font-semibold text-[var(--text)]">
                   {COMPARISON_DATA[activeComparison].turnaround}
                 </span>
@@ -662,7 +662,7 @@ export function BrandingHome() {
               </div>
             </div>
             <p className="mt-6 text-xs text-[var(--text-muted)]">
-              Minimums, cost guidance, and turnaround are indicative; confirm them against your artwork and order details.
+              Minimums, costs, lead times, and finish suitability depend on product, artwork, quantity, and availability; confirm them in your quote.
             </p>
           </div>
         </div>
@@ -682,7 +682,7 @@ export function BrandingHome() {
                 </h2>
               </div>
               <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
-                Estimate merchandise reach or check tender requirements before submitting a bid.
+                Estimate merchandise reach or review common tender items; verify each against the current bid documents.
               </p>
             </div>
           </Reveal>
@@ -714,7 +714,7 @@ export function BrandingHome() {
                     : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[#c8960c]/50 hover:text-[var(--text)]'
                 }`}
               >
-                Tender Compliance Checklist
+                Tender Readiness Checklist
               </button>
             </div>
           </div>
