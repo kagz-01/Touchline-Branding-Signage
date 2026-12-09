@@ -18,6 +18,7 @@ import { ProjectPhoto } from './ProjectPhoto';
 import { FastQuoteWidget } from './FastQuoteWidget';
 import { SignageZoneDetector } from './SignageZoneDetector';
 import { DivisionHeroShowcase, HeroSlide } from './DivisionHeroShowcase';
+import { ProductDetailsDialog, type ProductDetails } from './ProductDetailsDialog';
 
 const SIGNAGE_HERO_SLIDES: HeroSlide[] = [
   {
@@ -184,6 +185,23 @@ const SIGN_SYSTEMS: SignSystemCategory[] = [
   },
 ];
 
+function getSignSystemDetails(system: SignSystemCategory): ProductDetails {
+  return {
+    id: system.id,
+    division: 'signage',
+    title: system.title,
+    category: system.badge,
+    image: system.photoSrc,
+    alt: system.title,
+    description: system.description,
+    detailsHeading: 'Technical specifications & applications',
+    details: [
+      ...system.specs.map((spec) => `${spec.label}: ${spec.value}`),
+      `Typical applications: ${system.applications.join(', ')}`,
+    ],
+  };
+}
+
 const SIGNAGE_STEPS = [
   {
     num: '01',
@@ -265,6 +283,7 @@ const VEHICLE_COMPARISON = [
 
 export function SignageHome() {
   const [activeVehicle, setActiveVehicle] = useState(0);
+  const [activeProductDetail, setActiveProductDetail] = useState<ProductDetails | null>(null);
 
   return (
     <div className="relative">
@@ -449,18 +468,26 @@ export function SignageHome() {
               <Reveal key={system.id} delay={i * 80}>
                 <div className="card-surface rounded-[var(--radius-lg)] p-6 sm:p-8 border border-[var(--border)] hover:border-[#0070f3]/40 transition-all flex flex-col justify-between h-full shadow-xs">
                   <div>
-                    <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-black/40 mb-6 border border-white/10">
+                    <button
+                      type="button"
+                      aria-label={`View ${system.title} details`}
+                      onClick={() => setActiveProductDetail(getSignSystemDetails(system))}
+                      className="relative mb-6 block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-black/40 p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0070f3]"
+                    >
                       <Image
                         src={system.photoSrc}
                         alt={system.title}
                         fill
-                        className="object-cover"
+                        className="object-contain"
                         sizes="(max-width: 768px) 100vw, 550px"
                       />
                       <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/80 text-white backdrop-blur-xs">
                         {system.badge}
                       </div>
-                    </div>
+                      <span className="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white">
+                        View details
+                      </span>
+                    </button>
                     <h3 className="font-display text-2xl text-[var(--text)] mb-3">{system.title}</h3>
                     <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">{system.description}</p>
                     
@@ -482,6 +509,16 @@ export function SignageHome() {
                     <p className="text-sm text-[var(--text)] leading-relaxed">
                       {system.applications.join(', ')}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveProductDetail(getSignSystemDetails(system))}
+                      className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent)] hover:underline"
+                    >
+                      View product details
+                      <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                        <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
                   </div>
                 </div>
               </Reveal>
@@ -702,6 +739,13 @@ export function SignageHome() {
           </div>
         </div>
       </section>
+
+      {activeProductDetail && (
+        <ProductDetailsDialog
+          product={activeProductDetail}
+          onClose={() => setActiveProductDetail(null)}
+        />
+      )}
     </div>
   );
 }

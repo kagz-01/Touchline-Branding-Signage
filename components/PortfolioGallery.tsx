@@ -694,6 +694,7 @@ export function PortfolioGallery({
     title: string;
     category: string;
     badge: string;
+    description?: string;
     image: string;
     specs: string[];
     turnaround: string;
@@ -879,6 +880,7 @@ export function PortfolioGallery({
         category: item.category,
         categorySlug: item.category_slug,
         badge: item.badge || item.category,
+        description: item.description ?? undefined,
         image: item.image,
         specs: item.specs || [],
         turnaround: item.turnaround || '3 - 5 Days',
@@ -894,6 +896,7 @@ export function PortfolioGallery({
       category: string;
       categorySlug: string;
       badge: string;
+      description?: string;
       image: string;
       specs: string[];
       turnaround: string;
@@ -909,6 +912,7 @@ export function PortfolioGallery({
         category: it.category,
         categorySlug: it.categorySlug,
         badge: it.badge,
+        description: it.applications,
         image: it.image,
         specs: it.specs,
         turnaround: it.turnaround,
@@ -924,6 +928,7 @@ export function PortfolioGallery({
         category: it.category,
         categorySlug: it.categorySlug,
         badge: it.category,
+        description: it.description,
         image: it.image,
         specs: it.specs,
         turnaround: it.turnaround,
@@ -1997,6 +2002,12 @@ export function PortfolioGallery({
               </div>
 
               <div className="space-y-4">
+                {activeCatalogModalItem.description && (
+                  <p className="text-sm leading-relaxed text-[var(--text-muted)]">
+                    {activeCatalogModalItem.description}
+                  </p>
+                )}
+
                 <div>
                   <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] mb-2">
                     Production &amp; Material Specifications
@@ -2047,24 +2058,24 @@ export function PortfolioGallery({
                     {activeCatalogModalItem.division === 'awards' ? (
                       <a
                         href={buildWhatsAppUrl(
-                          buildWhatsAppMessage(`I'm interested in ${activeCatalogModalItem.title} (code: ${activeCatalogModalItem.sku}). Please share a quote.`, brand.name),
+                          buildWhatsAppMessage(`I'm looking for something similar to ${activeCatalogModalItem.title} (code: ${activeCatalogModalItem.sku}). Please share the available options and a quote.`, brand.name),
                           brand.contactPhone,
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-semibold"
+                        className="btn-primary inline-flex min-h-11 items-center gap-2 px-6 py-2.5 text-xs font-semibold"
                       >
-                        Get a quote
+                        Ask for something similar
                         <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                           <path d="M6 3h7v7m0-7L5 11" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </a>
                     ) : (
                       <Link
-                        href={`/book?brand=${activeCatalogModalItem.division}&service=${encodeURIComponent(`${activeCatalogModalItem.title} (SKU: ${activeCatalogModalItem.sku})`)}`}
-                        className="btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-semibold"
+                        href={`/book?brand=${activeCatalogModalItem.division}&service=${encodeURIComponent(`Something similar to ${activeCatalogModalItem.title} (SKU: ${activeCatalogModalItem.sku})`)}`}
+                        className="btn-primary inline-flex min-h-11 items-center gap-2 px-6 py-2.5 text-xs font-semibold"
                       >
-                        Get a quote
+                        Ask for something similar
                         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                           <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>

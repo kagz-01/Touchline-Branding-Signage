@@ -427,6 +427,13 @@ function StepTwo({
   division: 'branding' | 'signage';
   setDivision: (d: 'branding' | 'signage') => void;
 }) {
+  const isCustomService = Boolean(formData.service)
+    && formData.service !== 'Branding products basket'
+    && formData.service !== 'Not sure / other'
+    && !brand.serviceCategories.some((category) =>
+      category.services.some((service) => service.name === formData.service)
+    );
+
   return (
     <div className="space-y-8">
       <div>
@@ -501,6 +508,11 @@ function StepTwo({
           {formData.service === 'Branding products basket' && (
             <option value="Branding products basket" className="bg-[var(--bg)]">
               Branding products basket
+            </option>
+          )}
+          {isCustomService && (
+            <option value={formData.service} className="bg-[var(--bg)]">
+              {formData.service}
             </option>
           )}
           {brand.serviceCategories.map((cat) => (

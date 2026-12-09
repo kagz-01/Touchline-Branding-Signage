@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useState } from 'react';
 import type { BrandConfig } from '@/config/brands';
 import {
   SIGNAGE_TYPES,
@@ -16,8 +17,42 @@ import { CrossSellBanner } from './CrossSellBanner';
 import { CTASection } from './CTASection';
 import { Reveal } from './Reveal';
 import { SignageZoneDetector } from './SignageZoneDetector';
+import { ProductDetailsDialog, type ProductDetails } from './ProductDetailsDialog';
+
+const SIGNAGE_TYPE_IMAGES: Partial<Record<SignageType, string>> = {
+  'channel-letters': '/images/signage/3d-channel-letters.webp',
+  'led-neon': '/images/signage/custom-flex-neon.webp',
+  lightbox: '/images/signage/architectural-fabric-lightbox.webp',
+  wayfinding: '/images/signage/wayfinding-totem.webp',
+  monument: '/images/signage/highway-monolith-pylon.webp',
+};
+
+function getSignageProductDetails(typeKey: SignageType): ProductDetails {
+  const type = SIGNAGE_TYPES[typeKey];
+
+  return {
+    id: typeKey,
+    division: 'signage',
+    title: type.name,
+    category: 'Signage system',
+    image: SIGNAGE_TYPE_IMAGES[typeKey],
+    alt: `${type.name} signage example`,
+    description: type.description,
+    detailsHeading: 'Project considerations',
+    details: [
+      `Best for: ${type.bestFor.join(', ')}`,
+      `Indicative price range: ${type.priceRange}`,
+      `Expected lifespan: ${type.lifespan}`,
+      `Materials: ${type.materials.join(', ')}`,
+      `Installation planning: ${type.installationTime}`,
+      `Outdoor use: ${type.outdoorRated ? 'suitable, subject to project specification' : 'not recommended'}`,
+    ],
+  };
+}
 
 export function SignageContent({ brand }: { brand: BrandConfig }) {
+  const [activeProductDetail, setActiveProductDetail] = useState<ProductDetails | null>(null);
+
   return (
     <>
       {/* ── 1. ASYMMETRICAL SPLIT HERO ──────────────────────────── */}
@@ -118,13 +153,18 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                   </div>
 
                   {/* Product Specimen */}
-                  <div className="relative rounded-xl overflow-hidden border border-[var(--border)] group">
+                  <button
+                    type="button"
+                    aria-label="View 3D illuminated channel letters details"
+                    onClick={() => setActiveProductDetail(getSignageProductDetails('channel-letters'))}
+                    className="relative block w-full rounded-xl overflow-hidden border border-[var(--border)] p-0 text-left group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                  >
                     <Image
                       src="/images/signage/3d-channel-letters.webp"
                       alt="Touchline 3D Channel Letter Signage Specimen"
                       width={600}
                       height={420}
-                      className="w-full h-64 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-64 sm:h-72 bg-black/40 object-contain"
                       priority
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
@@ -139,7 +179,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                         Day/Night Illuminated
                       </div>
                     </div>
-                  </div>
+                  </button>
 
                   {/* Blueprint Specs */}
                   <div className="space-y-2 pt-1">
@@ -252,9 +292,29 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
             {(['channel-letters', 'led-neon', 'lightbox', 'vinyl-wrap', 'wayfinding', 'monument'] as SignageType[]).map(
               (typeKey, i) => {
                 const type = SIGNAGE_TYPES[typeKey];
+                const image = SIGNAGE_TYPE_IMAGES[typeKey];
                 return (
                   <Reveal key={typeKey} delay={i * 80}>
                     <div className="card-theme rounded-[var(--radius-lg)] p-6 h-full border border-[var(--border)]">
+                      {image && (
+                        <button
+                          type="button"
+                          aria-label={`View ${type.name} details`}
+                          onClick={() => setActiveProductDetail(getSignageProductDetails(typeKey))}
+                          className="relative mb-4 block aspect-square w-full overflow-hidden rounded-lg border border-[var(--border)] bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                        >
+                          <Image
+                            src={image}
+                            alt={`${type.name} signage example`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-contain p-2"
+                          />
+                          <span className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white">
+                            View details
+                          </span>
+                        </button>
+                      )}
                       <h3 className="font-display text-lg text-[var(--text)] mb-2">{type.name}</h3>
                       <div className="flex items-center gap-3 mb-3">
                         <span className="text-xs text-[var(--text-muted)]">{type.priceRange}</span>
@@ -273,6 +333,16 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                           </span>
                         ))}
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => setActiveProductDetail(getSignageProductDetails(typeKey))}
+                        className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent)] hover:underline"
+                      >
+                        View product details
+                        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                          <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
                     </div>
                   </Reveal>
                 );
@@ -400,6 +470,13 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
       <section className="section-py">
         <CTASection brand={brand} />
       </section>
+
+      {activeProductDetail && (
+        <ProductDetailsDialog
+          product={activeProductDetail}
+          onClose={() => setActiveProductDetail(null)}
+        />
+      )}
     </>
   );
 }

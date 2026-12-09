@@ -16,8 +16,60 @@ import { BrandingROICalculator } from './BrandingROICalculator';
 import { TenderComplianceChecker } from './TenderComplianceChecker';
 import { FastQuoteWidget } from './FastQuoteWidget';
 import { DivisionHeroShowcase, type HeroSlide } from './DivisionHeroShowcase';
+import { ProductDetailsDialog, type ProductDetails } from './ProductDetailsDialog';
 
 const brand = getBrand('branding');
+
+const BRANDING_HOME_PRODUCTS: ProductDetails[] = [
+  {
+    id: 'apparel-uniforms',
+    division: 'branding',
+    title: 'Apparel & Uniforms',
+    category: 'Apparel & textiles',
+    image: '/images/branding/apparel-executive-polo.webp',
+    alt: 'Corporate apparel and uniform example',
+    description:
+      'Choose garment styles, colours, size ranges, and branding placement for staff apparel or uniforms.',
+    detailsHeading: 'Options to discuss',
+    details: ['Garment and fabric options', 'Screen printing, embroidery, or transfer methods', 'Size mix, artwork, and order quantity'],
+  },
+  {
+    id: 'executive-gifts-drinkware',
+    division: 'branding',
+    title: 'Executive Gifts & Drinkware',
+    category: 'Corporate hard goods',
+    image: '/images/branding/gift-executive-vip-set.webp',
+    alt: 'Executive gift set and drinkware example',
+    description:
+      'Explore drinkware, notebooks, pens, and accessories, with branding and presentation selected for each item.',
+    detailsHeading: 'Options to discuss',
+    details: ['Product selection and materials', 'Engraving, print, or debossing options', 'Presentation and quantity requirements'],
+  },
+  {
+    id: 'delegate-bags-totes',
+    division: 'branding',
+    title: 'Delegate Bags & Totes',
+    category: 'Conference & merchandise',
+    image: '/images/branding/catalog/bag-024.webp',
+    alt: 'Delegate bag and tote example',
+    description:
+      'Plan branded bags and accessories for conferences, events, and staff use. Construction, branding, and capacity vary by product.',
+    detailsHeading: 'Options to discuss',
+    details: ['Bag style and material', 'Handle, reinforcement, and capacity options', 'Print finish, artwork, and quantity'],
+  },
+  {
+    id: 'tender-procurement',
+    division: 'branding',
+    title: 'Tender-Scale Procurement',
+    category: 'Institutional tenders',
+    image: '/images/branding/apparel-staff-uniform.webp',
+    alt: 'Staff uniform procurement example',
+    description:
+      'Coordinate uniform and merchandise requests against tender requirements, with quantities, documentation, and delivery scoped per bid.',
+    detailsHeading: 'Options to discuss',
+    details: ['Tender requirements and product specifications', 'Quality checks and required documentation', 'Quantity, delivery plan, and locations'],
+  },
+];
 
 const BRANDING_HERO_SLIDES: HeroSlide[] = [
   {
@@ -152,6 +204,7 @@ export function BrandingHome() {
   const [activeComparison, setActiveComparison] = useState(0);
   const [heroIdx, setHeroIdx] = useState(0);
   const [activeToolTab, setActiveToolTab] = useState<'roi' | 'tender'>('roi');
+  const [activeProductDetail, setActiveProductDetail] = useState<ProductDetails | null>(null);
 
   useEffect(() => {
     const desktopQuery = window.matchMedia('(min-width: 1024px)');
@@ -373,18 +426,26 @@ export function BrandingHome() {
             <Reveal delay={80}>
               <div className="card-surface rounded-[var(--radius-lg)] p-6 sm:p-8 border border-[var(--border)] hover:border-[#c8960c]/40 transition-all flex flex-col justify-between h-full shadow-xs">
                 <div>
-                  <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-black/40 mb-6 border border-white/10">
+                  <button
+                    type="button"
+                    aria-label="View Apparel & Uniforms details"
+                    onClick={() => setActiveProductDetail(BRANDING_HOME_PRODUCTS[0])}
+                    className="relative mb-6 block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c8960c]"
+                  >
                     <Image
                       src="/images/branding/apparel-executive-polo.webp"
                       alt="Apparel & Uniforms"
                       fill
-                      className="object-cover"
+                      className="object-contain"
                       sizes="(max-width: 768px) 100vw, 550px"
                     />
                     <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/80 text-white backdrop-blur-xs">
                       Apparel &amp; Textiles
                     </div>
-                  </div>
+                    <span className="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white">
+                      View details
+                    </span>
+                  </button>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Apparel &amp; Uniforms</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
                     Executive polos, staff overalls, cotton tees, and hoodies. Fabric, fit, and care guidance vary by style.
@@ -404,18 +465,26 @@ export function BrandingHome() {
             <Reveal delay={160}>
               <div className="card-surface rounded-[var(--radius-lg)] p-6 sm:p-8 border border-[var(--border)] hover:border-[#c8960c]/40 transition-all flex flex-col justify-between h-full shadow-xs">
                 <div>
-                  <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-black/40 mb-6 border border-white/10">
+                  <button
+                    type="button"
+                    aria-label="View Executive Gifts & Drinkware details"
+                    onClick={() => setActiveProductDetail(BRANDING_HOME_PRODUCTS[1])}
+                    className="relative mb-6 block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c8960c]"
+                  >
                     <Image
                       src="/images/branding/gift-executive-vip-set.webp"
                       alt="Executive Gifts & Drinkware"
                       fill
-                      className="object-cover"
+                      className="object-contain"
                       sizes="(max-width: 768px) 100vw, 550px"
                     />
                     <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/80 text-white backdrop-blur-xs">
                       Corporate Hard Goods
                     </div>
-                  </div>
+                    <span className="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white">
+                      View details
+                    </span>
+                  </button>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Executive Gifts &amp; Drinkware</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
                     Drinkware, notebooks, engraved pens, and tech accessories. Available materials and specifications vary by item.
@@ -435,18 +504,26 @@ export function BrandingHome() {
             <Reveal delay={240}>
               <div className="card-surface rounded-[var(--radius-lg)] p-6 sm:p-8 border border-[var(--border)] hover:border-[#c8960c]/40 transition-all flex flex-col justify-between h-full shadow-xs">
                 <div>
-                  <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-black/40 mb-6 border border-white/10">
+                  <button
+                    type="button"
+                    aria-label="View Delegate Bags & Totes details"
+                    onClick={() => setActiveProductDetail(BRANDING_HOME_PRODUCTS[2])}
+                    className="relative mb-6 block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c8960c]"
+                  >
                     <Image
                       src="/images/branding/catalog/bag-024.webp"
                       alt="Delegate Bags & Totes"
                       fill
-                      className="object-cover"
+                      className="object-contain"
                       sizes="(max-width: 768px) 100vw, 550px"
                     />
                     <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/80 text-white backdrop-blur-xs">
                       Conference &amp; Merch
                     </div>
-                  </div>
+                    <span className="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white">
+                      View details
+                    </span>
+                  </button>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Delegate Bags &amp; Totes</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
                     Canvas totes, document folders, and conference backpacks. Material, construction, and capacity are confirmed per product.
@@ -466,18 +543,26 @@ export function BrandingHome() {
             <Reveal delay={320}>
               <div className="card-surface rounded-[var(--radius-lg)] p-6 sm:p-8 border border-[var(--border)] hover:border-[#c8960c]/40 transition-all flex flex-col justify-between h-full shadow-xs">
                 <div>
-                  <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-black/40 mb-6 border border-white/10">
+                  <button
+                    type="button"
+                    aria-label="View Tender-Scale Procurement details"
+                    onClick={() => setActiveProductDetail(BRANDING_HOME_PRODUCTS[3])}
+                    className="relative mb-6 block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c8960c]"
+                  >
                     <Image
                       src="/images/branding/apparel-staff-uniform.webp"
                       alt="Tender-Scale Procurement"
                       fill
-                      className="object-cover"
+                      className="object-contain"
                       sizes="(max-width: 768px) 100vw, 550px"
                     />
                     <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/80 text-white backdrop-blur-xs">
                       Institutional Tenders
                     </div>
-                  </div>
+                    <span className="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white">
+                      View details
+                    </span>
+                  </button>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Tender-Scale Procurement</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
                     Uniform and supply requests for County Governments, NGOs, financial institutions, and multi-county campaigns; quantities and delivery plans are scoped per bid.
@@ -770,6 +855,13 @@ export function BrandingHome() {
           </div>
         </div>
       </section>
+
+      {activeProductDetail && (
+        <ProductDetailsDialog
+          product={activeProductDetail}
+          onClose={() => setActiveProductDetail(null)}
+        />
+      )}
     </div>
   );
 }

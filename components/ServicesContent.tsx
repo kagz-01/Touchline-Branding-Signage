@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useState } from 'react';
 import type { BrandConfig } from '@/config/brands';
 import {
   METHOD_GUIDES,
@@ -20,8 +21,77 @@ import { FabricGsmInspector } from './FabricGsmInspector';
 import { BulkPricingMatrix } from './BulkPricingMatrix';
 import { ColorSubstrateAdvisor } from './ColorSubstrateAdvisor';
 import { TurnaroundDeliveryScheduler } from './TurnaroundDeliveryScheduler';
+import { ProductDetailsDialog, type ProductDetails } from './ProductDetailsDialog';
+
+type BrandingCapability = ProductDetails & {
+  image: string;
+  alt: string;
+  summary: string;
+  highlights: string[];
+};
+
+const BRANDING_CAPABILITIES: BrandingCapability[] = [
+  {
+    id: 'corporate-apparel',
+    division: 'branding',
+    title: 'Executive Corporate Polos & Staff Apparel',
+    category: 'Apparel & uniforms',
+    image: '/images/branding/apparel-executive-polo.webp',
+    alt: 'Executive corporate polo shirt',
+    summary: 'Corporate polos and staff apparel with branding options chosen for the garment and artwork.',
+    description:
+      'Choose garment styles, fabric and colour options, size range, and branding placement. We confirm the final garment specifications and care guidance for the selected item before production.',
+    highlights: ['Embroidery & print options', 'Styles and sizes by order', 'Specs confirmed per garment'],
+    detailsHeading: 'Options to discuss',
+    details: ['Garment style, material, and colour', 'Embroidery or print placement', 'Size mix and quantity'],
+  },
+  {
+    id: 'industrial-workwear',
+    division: 'branding',
+    title: 'Heavy Industrial Workwear & Reflective PPE',
+    category: 'Workwear & visibility apparel',
+    image: '/images/branding/apparel-heavyweight-tee.webp',
+    alt: 'Workwear garment specimen',
+    summary: 'Workwear and visibility garment options scoped to your team and procurement requirements.',
+    description:
+      'Select workwear such as overalls, coats, or visibility garments. We confirm construction, reflective details, and any requested standards or documentation against the selected item and tender brief.',
+    highlights: ['Workwear options', 'Visibility details per item', 'Tender scope confirmed'],
+    detailsHeading: 'Options to discuss',
+    details: ['Garment and fabric options', 'Visibility features confirmed per item', 'Tender requirements reviewed per bid'],
+  },
+  {
+    id: 'executive-gift-sets',
+    division: 'branding',
+    title: 'Premium Executive Gift Sets & Drinkware',
+    category: 'Gifts & drinkware',
+    image: '/images/branding/gift-executive-vip-set.webp',
+    alt: 'Executive gift set with notebook and drinkware',
+    summary: 'Corporate gift sets assembled from drinkware, stationery, and selected accessories.',
+    description:
+      'Choose items, branding, and presentation to suit your recipients and budget. Materials, available finishes, and product specifications are confirmed for each selected item.',
+    highlights: ['Gift-set selection', 'Branding by product', 'Options confirmed per order'],
+    detailsHeading: 'Options to discuss',
+    details: ['Drinkware, journals, pens, and accessories', 'Branding methods matched to the product', 'Presentation options scoped to the order'],
+  },
+  {
+    id: 'event-merchandise',
+    division: 'branding',
+    title: 'Promotional Event Kits & Tender Merchandise',
+    category: 'Events & procurement',
+    image: '/images/branding/merch-tote-bag.webp',
+    alt: 'Promotional tote bag',
+    summary: 'Branded event and tender merchandise organized around your audience and delivery plan.',
+    description:
+      'Build a kit from items such as tote bags, lanyards, umbrellas, and campaign collateral. Quantities, materials, branding positions, and delivery details are confirmed against your brief.',
+    highlights: ['Event merchandise', 'Kit selection by brief', 'Delivery plan by order'],
+    detailsHeading: 'Options to discuss',
+    details: ['Merchandise selection by event or brief', 'Branding choices confirmed per product', 'Delivery plan scoped to the order'],
+  },
+];
 
 export function ServicesContent({ brand }: { brand: BrandConfig }) {
+  const [activeCapability, setActiveCapability] = useState<BrandingCapability | null>(null);
+
   return (
     <div className="relative">
       {/* ── 1. SERVICES HERO (ASYMMETRICAL SPLIT STAGE) ─────────── */}
@@ -250,110 +320,65 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
 
           {/* 4 Pillars with ProjectPhoto slots */}
           <div className="grid md:grid-cols-2 gap-8 mb-16">
-            <div className="card-theme rounded-[var(--radius-lg)] p-6 border border-[var(--border)] space-y-4">
-              <ProjectPhoto
-                src="/images/branding/apparel-executive-polo.webp"
-                alt="Touchline Executive Corporate Polos and Uniforms"
-                division="branding"
-                badge="Apparel Division"
-                aspect="aspect-[16/10]"
-              />
-              <div className="pt-2">
-                <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider block mb-1">
-                  Pique & Combed Cotton
-                </span>
-                <h3 className="font-display text-xl text-[var(--text)] font-semibold mb-2">
-                  Executive Corporate Polos & Staff Apparel
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
-                  Custom-milled 220-240 GSM pique knit with reactive anti-shrink dyes, non-curling knit collars, and multi-position high-density embroidery.
-                </p>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Tajima Embroidery</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Pre-Shrunk</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Care and wash guidance by method</span>
+            {BRANDING_CAPABILITIES.map((capability) => (
+              <div
+                key={capability.title}
+                className="card-theme rounded-[var(--radius-lg)] p-6 border border-[var(--border)] space-y-4 transition-colors hover:border-[var(--accent)]/40"
+              >
+                <button
+                  type="button"
+                  aria-label={`View details for ${capability.title}`}
+                  aria-haspopup="dialog"
+                  onClick={() => setActiveCapability(capability)}
+                  className="block w-full cursor-pointer rounded-[var(--radius-md)] p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                >
+                  <ProjectPhoto
+                    src={capability.image}
+                    alt={capability.alt}
+                    division="branding"
+                    badge={capability.category}
+                    aspect="aspect-square"
+                    fit="contain"
+                  />
+                </button>
+                <div className="pt-2">
+                  <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider block mb-1">
+                    {capability.category}
+                  </span>
+                  <h3 className="font-display text-xl text-[var(--text)] font-semibold mb-2">
+                    {capability.title}
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
+                    {capability.summary}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
+                    {capability.highlights.map((highlight) => (
+                      <span key={highlight} className="rounded bg-[var(--bg-soft)] px-2 py-0.5">
+                        {highlight}
+                      </span>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveCapability(capability)}
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent)] hover:underline"
+                  >
+                    View product details
+                    <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
                 </div>
               </div>
-            </div>
-
-            <div className="card-theme rounded-[var(--radius-lg)] p-6 border border-[var(--border)] space-y-4">
-              <ProjectPhoto
-                src="/images/branding/apparel-heavyweight-tee.webp"
-                alt="Touchline Heavy Duty Safety Overalls and Reflective Vests"
-                division="branding"
-                badge="Safety & PPE Division"
-                aspect="aspect-[16/10]"
-              />
-              <div className="pt-2">
-                <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider block mb-1">
-                  Reflective Safety Apparel
-                </span>
-                <h3 className="font-display text-xl text-[var(--text)] font-semibold mb-2">
-                  Heavy Industrial Workwear & Reflective PPE
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
-                  280-340 GSM heavy cotton twill overalls, dustcoats, and EN471 Class 2 reflective vests engineered for construction, oil & gas, and manufacturing floors.
-                </p>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Triple-Needle Stitch</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Acid / Flame Retardant</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Heavy Poly Thread</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="card-theme rounded-[var(--radius-lg)] p-6 border border-[var(--border)] space-y-4">
-              <ProjectPhoto
-                src="/images/branding/gift-executive-vip-set.webp"
-                alt="Touchline Laser Engraved Stainless Drinkware and PU Notebooks"
-                division="branding"
-                badge="Executive Gifts"
-                aspect="aspect-[16/10]"
-              />
-              <div className="pt-2">
-                <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider block mb-1">
-                  Fiber Laser & Blind Debossing
-                </span>
-                <h3 className="font-display text-xl text-[var(--text)] font-semibold mb-2">
-                  Premium Executive Gift Sets & Drinkware
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
-                  Double-wall vacuum insulated SS304 flasks, wireless charging desk organizers, PU leather debossed diaries, and weighted brass ballpoint pens.
-                </p>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Deep Laser Annealing</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Bespoke Hardbox Packaging</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Zero Scratch-Off</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="card-theme rounded-[var(--radius-lg)] p-6 border border-[var(--border)] space-y-4">
-              <ProjectPhoto
-                src="/images/branding/merch-tote-bag.webp"
-                alt="Touchline Event Totes, Lanyards and Large Scale Promotional Merch"
-                division="branding"
-                badge="Tender & Events"
-                aspect="aspect-[16/10]"
-              />
-              <div className="pt-2">
-                <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider block mb-1">
-                  Bulk-Order Projects
-                </span>
-                <h3 className="font-display text-xl text-[var(--text)] font-semibold mb-2">
-                  Promotional Event Kits & Tender Merchandise
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
-                  Full delegate kits, satin woven lanyards, heavy canvas shopper totes, water-resistant umbrellas, and marketing collateral for projects across 14+ counties.
-                </p>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">High-Speed Automated Screen</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Staggered Delivery</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Itemized Quotations</span>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
+
+          {activeCapability && (
+            <ProductDetailsDialog
+              product={activeCapability}
+              onClose={() => setActiveCapability(null)}
+            />
+          )}
 
           {/* Full Detailed Grid */}
           <ServicesGrid brand={brand} />
