@@ -1138,7 +1138,7 @@ export const BRANDING_CATALOG_ITEMS: BrandingCatalogItem[] = [
     "priceKes": 650,
     "image": "/images/branding/catalog/apparel-07.webp",
     "specs": [
-      "EN ISO 20471 Certified Class 2 Band",
+      "Class 2 reflective band option",
       "Tajima 12-Needle High-Density Embroidery",
       "Double-Stitched Reinforced Seams"
     ],

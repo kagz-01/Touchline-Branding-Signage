@@ -179,22 +179,25 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
   }
 
   return (
-    <div className="grid md:grid-cols-12 gap-12 w-full">
+    <div className="grid md:grid-cols-12 gap-12 w-full min-w-0">
       {/* Form */}
-      <form ref={formRef} onSubmit={handleSubmit} className="md:col-span-8">
+      <form ref={formRef} onSubmit={handleSubmit} className="min-w-0 md:col-span-8">
         {/* Step indicator */}
-        <div className="flex items-center gap-2 mb-10">
+        <div className="mb-10 flex min-w-0 items-center gap-1 sm:gap-2">
           {STEPS.map((s, i) => (
-            <div key={s.id} className="flex items-center gap-2">
+            <div key={s.id} className="flex items-center gap-1 sm:gap-2">
               <button
                 type="button"
+                aria-label={`${s.label}, ${step === s.id ? 'current step' : step > s.id ? 'completed' : 'upcoming'}`}
+                aria-current={step === s.id ? 'step' : undefined}
+                disabled={s.id >= step}
                 onClick={() => {
                   if (s.id < step) {
                     setDirection('back');
                     setStep(s.id);
                   }
                 }}
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-mono transition-all duration-300 ${
+                className={`w-11 h-11 min-w-11 rounded-full flex items-center justify-center text-xs font-mono transition-all duration-300 ${
                   step === s.id
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)] scale-110'
                     : step > s.id
@@ -205,13 +208,13 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
                 {step > s.id ? '✓' : s.id}
               </button>
               {i < STEPS.length - 1 && (
-                <div className={`w-12 h-px transition-colors duration-500 ${
+                <div className={`w-6 sm:w-12 h-px transition-colors duration-500 ${
                   step > s.id ? 'bg-[var(--accent)]' : 'bg-[var(--border)]'
                 }`} />
               )}
             </div>
           ))}
-          <span className="ml-3 text-mono-label text-[9px]">
+          <span className="ml-1 whitespace-nowrap text-mono-label text-[9px] sm:ml-3">
             {STEPS[step - 1].label}
           </span>
         </div>
@@ -440,6 +443,7 @@ function StepTwo({
         <div className="inline-flex p-1 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] gap-1 w-full sm:w-auto">
           <button
             type="button"
+            aria-pressed={division === 'branding'}
             onClick={() => {
               if (division !== 'branding') {
                 setDivision('branding');
@@ -453,10 +457,14 @@ function StepTwo({
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-amber-200" />
-            Touchline Branding (Apparel & Merch)
+            <span className="text-center leading-tight">
+              <span className="block">Branding</span>
+              <span className="block text-[10px]">Apparel &amp; merch</span>
+            </span>
           </button>
           <button
             type="button"
+            aria-pressed={division === 'signage'}
             onClick={() => {
               if (division !== 'signage') {
                 setDivision('signage');
@@ -470,7 +478,10 @@ function StepTwo({
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-cyan-200" />
-            Touchline Signage (Signs & Fabrication)
+            <span className="text-center leading-tight">
+              <span className="block">Signage</span>
+              <span className="block text-[10px]">Signs &amp; fabrication</span>
+            </span>
           </button>
         </div>
       </div>
@@ -484,7 +495,7 @@ function StepTwo({
           required
           value={formData.service}
           onChange={(e) => updateField('service', e.target.value)}
-          className="appearance-none bg-transparent border-b border-[var(--border)] pb-3 text-[var(--text)] focus:border-[var(--accent)] focus:outline-none transition-colors rounded-none"
+          className="min-h-11 w-full appearance-auto rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] transition-colors focus:border-[var(--accent)] focus:outline-none"
         >
           <option value="" className="bg-[var(--bg)]">Select a {division} service</option>
           {formData.service === 'Branding products basket' && (
@@ -513,7 +524,7 @@ function StepTwo({
           name="quantity"
           value={formData.quantity}
           onChange={(e) => updateField('quantity', e.target.value)}
-          className="appearance-none bg-transparent border-b border-[var(--border)] pb-3 text-[var(--text)] focus:border-[var(--accent)] focus:outline-none transition-colors rounded-none"
+          className="min-h-11 w-full appearance-auto rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] transition-colors focus:border-[var(--accent)] focus:outline-none"
         >
           <option value="" className="bg-[var(--bg)]">Select quantity range</option>
           {QUANTITY_OPTIONS.map((opt) => (
@@ -701,7 +712,7 @@ function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Recor
 
       {/* Actions */}
       <div className="flex flex-wrap justify-center gap-4">
-        <a href="/" className="btn-secondary glass-subtle">
+        <a href={brand.id === 'signage' ? '/signage' : '/branding'} className="btn-secondary glass-subtle">
           ← Back to {brand.name}
         </a>
         <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-medium transition-colors">
@@ -749,7 +760,7 @@ function Field({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="bg-transparent border-b border-[var(--border)] pb-3 text-[var(--text)] placeholder:text-[var(--border)] focus:border-[var(--accent)] focus:outline-none transition-colors rounded-none"
+        className="min-h-11 w-full rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] placeholder:text-[var(--border)] transition-colors focus:border-[var(--accent)] focus:outline-none"
       />
     </label>
   );

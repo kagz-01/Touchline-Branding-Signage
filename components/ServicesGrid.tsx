@@ -33,7 +33,7 @@ export function ServicesGrid({ brand, limit }: { brand: BrandConfig; limit?: num
               </div>
 
               {/* Services Grid with Glass Cards */}
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {category.services.map((service, i) => (
                   <div
                     key={service.name}

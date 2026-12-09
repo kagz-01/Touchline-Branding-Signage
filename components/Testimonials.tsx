@@ -44,9 +44,12 @@ export function Testimonials({ brand }: { brand: BrandConfig }) {
 
   // Auto-advance on mobile every 5 seconds
   useEffect(() => {
+    if (testimonials.length === 0) return;
     const timer = setInterval(next, 5000);
     return () => clearInterval(timer);
   }, [next]);
+
+  if (testimonials.length === 0) return null;
 
   return (
     <section className="section-py">

@@ -212,7 +212,7 @@ export function HubHome() {
                       </h3>
 
                       <p className="text-[11px] text-amber-100/70 leading-relaxed mb-2 line-clamp-2">
-                        Screen printing, DTF, embroidery, corporate uniforms, and tender fulfillment across Kenya.
+                        Screen printing, DTF, embroidery, corporate uniforms, and tender support for projects across 14+ counties.
                       </p>
 
                       <div className="flex flex-wrap gap-1 mb-2">
@@ -632,7 +632,7 @@ export function HubHome() {
               },
               {
                 title: 'Procurement paperwork',
-                desc: 'KRA ETR invoicing and supporting documentation for tenders and bulk orders.',
+                desc: 'Itemized quotations and supporting documentation for tenders and bulk orders.',
                 color: '#9B1B5A',
               },
               {

@@ -59,13 +59,16 @@ export function SignageVehicleComparison({ vehicles }: { vehicles: VehicleWrapOp
             <span className="text-base font-bold text-[var(--text)]">{current.halfWrap}</span>
           </div>
           <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
-            <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">DAILY IMPRESSIONS</span>
+            <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">POTENTIAL DAILY IMPRESSIONS (EST.)</span>
             <span className="text-base font-semibold text-[var(--text)]">{current.impressions}</span>
           </div>
           <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
-            <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">UV LIFESPAN</span>
+            <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">EXPECTED SERVICE LIFE</span>
             <span className="text-base font-semibold text-[var(--text)]">{current.lifespan}</span>
           </div>
+          <p className="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">
+            Impression figures are estimates, not measured audience counts. Actual reach depends on route, traffic, and time in view. Vehicle coverage varies by model; vinyl service life depends on material, exposure, and care.
+          </p>
         </div>
       </div>
     </>

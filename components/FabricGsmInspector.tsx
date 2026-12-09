@@ -31,7 +31,7 @@ const FABRIC_PROFILES: FabricProfile[] = [
     bestMethod: 'Tajima High-Density Embroidery (5,000 - 8,000 stitches)',
     durabilityScore: 9.5,
     breathability: 'High (Pique waffle weave allows air circulation)',
-    washCycles: '80+ commercial washes with zero collar curling',
+    washCycles: 'Durability varies by garment, decoration, and care',
     shrinkageRisk: '< 2.5% (Pre-shrunk reactive dye finish)',
     idealFor: 'Banking staff, corporate sales teams, boardroom meetings, dealership staff',
   },

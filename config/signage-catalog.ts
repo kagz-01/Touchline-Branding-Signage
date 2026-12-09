@@ -215,7 +215,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -230,7 +230,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -245,7 +245,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -260,7 +260,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -275,7 +275,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -290,7 +290,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -305,7 +305,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -320,7 +320,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -335,7 +335,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -350,7 +350,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -365,7 +365,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -380,7 +380,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -395,7 +395,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -410,7 +410,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -425,7 +425,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -440,7 +440,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -455,7 +455,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -470,7 +470,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -485,7 +485,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -500,7 +500,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "specs": [
       "3mm Cast Acrylic Face",
       "0.8-1.2mm SS304 Returns",
-      "IP67 Samsung SMD LEDs"
+      "LED modules; ingress rating confirmed per model"
     ],
     "applications": "Corporate towers, bank branches, retail flagships",
     "turnaround": "5 - 7 Days"
@@ -963,7 +963,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "badge": "Architectural Neon",
     "image": "/images/signage/catalog/neon-01.webp",
     "specs": [
-      "IP67 UV-Stable Silicone Flex",
+      "LED flex; ingress rating confirmed per model",
       "8mm Clear Acrylic Backplate",
       "Safe 12V Dimmable Driver"
     ],
@@ -978,7 +978,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "badge": "Architectural Neon",
     "image": "/images/signage/catalog/neon-02.webp",
     "specs": [
-      "IP67 UV-Stable Silicone Flex",
+      "LED flex; ingress rating confirmed per model",
       "8mm Clear Acrylic Backplate",
       "Safe 12V Dimmable Driver"
     ],
@@ -993,7 +993,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "badge": "Architectural Neon",
     "image": "/images/signage/catalog/neon-03.webp",
     "specs": [
-      "IP67 UV-Stable Silicone Flex",
+      "LED flex; ingress rating confirmed per model",
       "8mm Clear Acrylic Backplate",
       "Safe 12V Dimmable Driver"
     ],
@@ -1008,7 +1008,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "badge": "Architectural Neon",
     "image": "/images/signage/catalog/neon-04.webp",
     "specs": [
-      "IP67 UV-Stable Silicone Flex",
+      "LED flex; ingress rating confirmed per model",
       "8mm Clear Acrylic Backplate",
       "Safe 12V Dimmable Driver"
     ],
@@ -1023,7 +1023,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "badge": "Architectural Neon",
     "image": "/images/signage/catalog/neon-05.webp",
     "specs": [
-      "IP67 UV-Stable Silicone Flex",
+      "LED flex; ingress rating confirmed per model",
       "8mm Clear Acrylic Backplate",
       "Safe 12V Dimmable Driver"
     ],
@@ -1038,7 +1038,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "badge": "Architectural Neon",
     "image": "/images/signage/catalog/neon-06.webp",
     "specs": [
-      "IP67 UV-Stable Silicone Flex",
+      "LED flex; ingress rating confirmed per model",
       "8mm Clear Acrylic Backplate",
       "Safe 12V Dimmable Driver"
     ],
@@ -1053,7 +1053,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "badge": "Architectural Neon",
     "image": "/images/signage/catalog/neon-07.webp",
     "specs": [
-      "IP67 UV-Stable Silicone Flex",
+      "LED flex; ingress rating confirmed per model",
       "8mm Clear Acrylic Backplate",
       "Safe 12V Dimmable Driver"
     ],
@@ -1068,7 +1068,7 @@ export const SIGNAGE_CATALOG_ITEMS: SignageCatalogItem[] = [
     "badge": "Architectural Neon",
     "image": "/images/signage/catalog/neon-08.webp",
     "specs": [
-      "IP67 UV-Stable Silicone Flex",
+      "LED flex; ingress rating confirmed per model",
       "8mm Clear Acrylic Backplate",
       "Safe 12V Dimmable Driver"
     ],

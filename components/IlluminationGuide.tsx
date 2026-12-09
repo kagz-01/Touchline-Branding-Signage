@@ -113,13 +113,13 @@ export function IlluminationGuide() {
   return (
     <div className="space-y-8">
       {/* Business Hours Selection */}
-      <div className="glass rounded-[var(--radius-lg)] p-8">
+      <div className="glass rounded-[var(--radius-lg)] p-5 sm:p-8">
         <h3 className="font-display text-xl mb-4 text-[var(--text)]">Illumination Guide</h3>
         <p className="text-sm text-[var(--text-muted)] mb-6">
           Your business hours determine your lighting needs. More night hours = more illumination.
         </p>
 
-        <div className="grid md:grid-cols-2 gap-3 mb-8">
+        <div className="grid keep-cols grid-cols-2 md:grid-cols-2 gap-3 mb-8">
           {BUSINESS_HOURS.map((hours, i) => (
             <button
               key={hours.id}
@@ -148,10 +148,10 @@ export function IlluminationGuide() {
       </div>
 
       {/* Illumination Options */}
-      <div className="glass rounded-[var(--radius-lg)] p-8">
+      <div className="glass rounded-[var(--radius-lg)] p-5 sm:p-8">
         <h4 className="font-display text-lg mb-6 text-[var(--text)]">Compare Illumination Types</h4>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <div className="grid keep-cols grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
           {ILLUMINATION_OPTIONS.map((option, i) => (
             <button
               key={option.name}
@@ -226,7 +226,7 @@ export function IlluminationGuide() {
           <div className="space-y-3">
             {RANKED_ILLUMINATION_OPTIONS.map((option) => (
               <div key={option.name} className="flex items-center gap-4">
-                <span className={`text-sm font-medium w-40 ${
+                <span className={`w-28 shrink-0 text-xs font-medium sm:w-40 sm:text-sm ${
                   selectedOption === ILLUMINATION_OPTIONS.indexOf(option) ? 'text-[var(--accent)]' : 'text-[var(--text)]'
                 }`}>
                   {option.name}

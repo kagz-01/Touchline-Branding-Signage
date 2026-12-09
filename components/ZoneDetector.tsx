@@ -5,8 +5,6 @@ import {
   detectClimateZone,
   getSeasonalRecommendations,
   CLIMATE_ZONES,
-  HOT_PRODUCTS_KE,
-  GLOBAL_TRENDS_2026,
   type ClimateZone,
 } from '@/config/branding-knowledge';
 
@@ -19,17 +17,16 @@ const ZONE_ICONS: Record<ClimateZone, React.ReactNode> = {
 };
 
 const ZONE_DESCRIPTIONS: Record<ClimateZone, string> = {
-  coastal: 'Hot & humid with salt air — requires marine-grade materials and UV-resistant finishes',
-  highland: 'Mild with temperature fluctuations — standard materials generally perform well',
-  lake: 'Wet & tropical with high humidity — moisture-resistant materials essential',
-  arid: 'Extreme heat with intense UV — UV-resistant coatings mandatory',
-  urban: 'High traffic with pollution — durable, cleanable surfaces recommended',
+  coastal: 'Humid, salty air and strong sun can wear down metal hardware, fabrics and printed finishes',
+  highland: 'Cool mornings, mild UV and seasonal rain suit versatile everyday textiles and decoration',
+  lake: 'Warm, humid weather and heavy rain call for quick-drying fabrics and moisture-protected stock',
+  arid: 'Strong sun, heat and dust make fade-resistant decoration and heat-tolerant products a better fit',
+  urban: 'Frequent handling and laundering put extra wear on merchandise, so favor durable fabrics and finishes',
 };
 
 export function ZoneDetector() {
   const [location, setLocation] = useState('');
   const [detectedZone, setDetectedZone] = useState<ClimateZone | null>(null);
-  const [currentMonth] = useState(() => new Date().getMonth() + 1);
   const [seasonal, setSeasonal] = useState(() => getSeasonalRecommendations(new Date().getMonth() + 1));
 
   useEffect(() => {
@@ -62,7 +59,7 @@ export function ZoneDetector() {
             type="text"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            placeholder="e.g. Mombasa, Nairobi, or Kisumu"
+            placeholder="e.g. Nairobi or Mombasa"
             className="w-full bg-transparent border-b-2 border-[var(--border)] pb-3 pr-32 text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors rounded-none text-lg"
           />
           {detectedZone && (
@@ -94,7 +91,7 @@ export function ZoneDetector() {
 
           {/* Material Recommendations */}
           <div className="glass rounded-[var(--radius-lg)] p-6">
-            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Recommended Materials</h4>
+            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Merchandise &amp; Finish Recommendations</h4>
             <ul className="space-y-2">
               {zoneData.materialRecommendations.slice(0, 5).map((mat) => (
                 <li key={mat} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
@@ -154,25 +151,6 @@ export function ZoneDetector() {
         </div>
       </div>
 
-      {/* Quick Stats */}
-      <div className="grid keep-cols grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="glass rounded-[var(--radius-md)] p-4 text-center">
-          <span className="font-display text-2xl text-[var(--accent)] block">142</span>
-          <span className="text-xs text-[var(--text-muted)]">Suppliers in Kenya</span>
-        </div>
-        <div className="glass rounded-[var(--radius-md)] p-4 text-center">
-          <span className="font-display text-2xl text-[var(--accent)] block">86.6%</span>
-          <span className="text-xs text-[var(--text-muted)]">Based in Nairobi</span>
-        </div>
-        <div className="glass rounded-[var(--radius-md)] p-4 text-center">
-          <span className="font-display text-2xl text-[var(--accent)] block">$377M</span>
-          <span className="text-xs text-[var(--text-muted)]">Licensed Merchandise</span>
-        </div>
-        <div className="glass rounded-[var(--radius-md)] p-4 text-center">
-          <span className="font-display text-2xl text-[var(--accent)] block">4.8%</span>
-          <span className="text-xs text-[var(--text-muted)]">CAGR 2026-2032</span>
-        </div>
-      </div>
     </div>
   );
 }

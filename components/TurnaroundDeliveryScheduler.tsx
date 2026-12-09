@@ -7,17 +7,16 @@ interface CountyZone {
   name: string;
   transitHours: number;
   transitLabel: string;
-  courierPartner: string;
 }
 
 const COUNTY_ZONES: CountyZone[] = [
-  { id: 'nairobi', name: 'Nairobi Metro (CBD, Westlands, Industrial Area, Karen)', transitHours: 6, transitLabel: 'Same-Day Direct Factory Dispatch', courierPartner: 'Touchline Dedicated Fleet' },
-  { id: 'central', name: 'Kiambu, Thika, Machakos & Kajiado', transitHours: 18, transitLabel: 'Next-Morning Delivery', courierPartner: 'Touchline Regional Van' },
-  { id: 'coast', name: 'Mombasa, Kilifi, Diani & Malindi', transitHours: 24, transitLabel: 'Overnight Dedicated Freight', courierPartner: 'Fargo Courier / G4S Secure' },
-  { id: 'rift', name: 'Nakuru, Naivasha & Central Rift', transitHours: 20, transitLabel: 'Next-Day Delivery', courierPartner: 'Speedaf / Fargo' },
-  { id: 'western', name: 'Kisumu, Kakamega & Lake Region', transitHours: 28, transitLabel: '24-48h Freight Schedule', courierPartner: 'G4S / Standard Courier' },
-  { id: 'north_rift', name: 'Eldoret, Kitale & North Rift', transitHours: 24, transitLabel: 'Overnight Freight', courierPartner: 'Fargo / Wells Fargo' },
-  { id: 'frontier', name: 'Garissa, Isiolo, Turkana & Frontier Counties', transitHours: 48, transitLabel: '48h Secure Regional Transit', courierPartner: 'Dedicated Bush Freight / G4S' },
+  { id: 'nairobi', name: 'Nairobi Metro (CBD, Westlands, Industrial Area, Karen)', transitHours: 6, transitLabel: 'Local transit estimate' },
+  { id: 'central', name: 'Kiambu, Thika, Machakos & Kajiado', transitHours: 18, transitLabel: 'Approx. 1 day transit' },
+  { id: 'coast', name: 'Mombasa, Kilifi, Diani & Malindi', transitHours: 24, transitLabel: 'Approx. 1 day transit' },
+  { id: 'rift', name: 'Nakuru, Naivasha & Central Rift', transitHours: 20, transitLabel: 'Approx. 1 day transit' },
+  { id: 'western', name: 'Kisumu, Kakamega & Lake Region', transitHours: 28, transitLabel: 'Approx. 1-2 days transit' },
+  { id: 'north_rift', name: 'Eldoret, Kitale & North Rift', transitHours: 24, transitLabel: 'Approx. 1 day transit' },
+  { id: 'frontier', name: 'Garissa, Isiolo, Turkana & Frontier Counties', transitHours: 48, transitLabel: 'Confirm route and timing' },
 ];
 
 export function TurnaroundDeliveryScheduler() {
@@ -55,16 +54,16 @@ export function TurnaroundDeliveryScheduler() {
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-[var(--border)]">
         <div>
           <span className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest font-bold block mb-1">
-            KENYA NATIONWIDE LOGISTICS ENGINE
+            MULTI-COUNTY DELIVERY PLANNING
           </span>
           <h3 className="font-display text-2xl md:text-3xl text-[var(--text)]">
-            Turnaround & County Delivery Scheduler
+            Turnaround & Delivery Planning Estimate
           </h3>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-500" />
           <span className="font-mono text-xs text-emerald-500 font-semibold">
-            All 47 Counties Supported
+            Projects reached 14+ counties
           </span>
         </div>
       </div>
@@ -74,7 +73,7 @@ export function TurnaroundDeliveryScheduler() {
         <div className="lg:col-span-7 space-y-6">
           <div>
             <label className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] block mb-2">
-              Step 1: Select Delivery Destination County
+              Step 1: Select an Approximate Destination Region
             </label>
             <select
               value={selectedZoneId}
@@ -95,9 +94,9 @@ export function TurnaroundDeliveryScheduler() {
             </label>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { id: 'rush', label: 'Rush Run', range: '25 - 100 pcs', desc: 'Rapid 48h turn' },
-                { id: 'standard', label: 'Standard Batch', range: '100 - 500 pcs', desc: 'Most popular' },
-                { id: 'tender', label: 'Tender Scale', range: '1,000 - 10,000+ pcs', desc: 'Staggered drops' },
+                { id: 'rush', label: 'Rush Run', range: '25 - 100 pcs', desc: 'Subject to approval' },
+                { id: 'standard', label: 'Standard Batch', range: '100 - 500 pcs', desc: 'Confirm timing in quote' },
+                { id: 'tender', label: 'Tender Scale', range: '1,000 - 10,000+ pcs', desc: 'Staggered by agreement' },
               ].map((tier) => (
                 <button
                   key={tier.id}
@@ -140,61 +139,61 @@ export function TurnaroundDeliveryScheduler() {
                   className="accent-[var(--accent)]"
                 />
                 <span className="font-semibold text-[var(--accent)]">
-                  Express VIP Priority (+20% Rush Fee)
+                  Express Priority (rush fee may apply)
                 </span>
               </label>
             </div>
           </div>
         </div>
 
-        {/* Right: Milestone Timeline & Delivery Guarantee */}
+        {/* Right: Indicative production and transit timeline */}
         <div className="lg:col-span-5 space-y-4">
           <div className="p-6 rounded-lg bg-[var(--bg-soft)] border-2 border-[var(--accent)] shadow-md">
             <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider font-bold block mb-1">
-              ESTIMATED HANDOVER DATE
+              INDICATIVE HANDOVER DATE
             </span>
             <div className="font-display text-2xl md:text-3xl font-bold text-[var(--text)] mb-2">
               {formattedTargetDate}
             </div>
-            <div className="flex items-center gap-2 text-xs text-emerald-500 font-mono mb-6">
-              <span>✓ Guaranteed On-Time or 5% Credit Note</span>
+            <div className="text-xs text-[var(--text-muted)] mb-6">
+              Planning estimate only. Confirm production and delivery dates in your quote.
             </div>
 
             {/* Milestones */}
             <div className="space-y-3 text-xs border-t border-[var(--border)] pt-4">
               <div className="flex justify-between">
-                <span className="text-[var(--text-muted)]">Digital Mockup Sign-Off:</span>
-                <span className="font-mono font-bold text-[var(--text)]">Day 1 (Within 4 hrs)</span>
+                <span className="text-[var(--text-muted)]">Digital Mockup:</span>
+                <span className="font-mono font-bold text-[var(--text)]">Timing confirmed per project</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[var(--text-muted)]">Physical Swatch / Strike-Off:</span>
-                <span className="font-mono font-bold text-[var(--text)]">Day 2 (Nairobi Workshop)</span>
+                <span className="text-[var(--text-muted)]">Physical Sample:</span>
+                <span className="font-mono font-bold text-[var(--text)]">By arrangement</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[var(--text-muted)]">Mass Production & Finishing:</span>
-                <span className="font-mono font-bold text-[var(--text)]">Days 2 to {productionDays}</span>
+                <span className="text-[var(--text-muted)]">Production & Finishing:</span>
+                <span className="font-mono font-bold text-[var(--text)]">Depends on specifications and quantity</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[var(--text-muted)]">Quality Assurance & Packaging:</span>
-                <span className="font-mono font-bold text-[var(--text)]">Day {productionDays}</span>
+                <span className="text-[var(--text-muted)]">Transit Allowance:</span>
+                <span className="font-mono font-bold text-[var(--text)]">About {transitDays} calendar day(s)</span>
               </div>
               <div className="flex justify-between text-emerald-500 font-bold">
-                <span>Final Handover ({zone.name.split('(')[0].trim()}):</span>
-                <span className="font-mono">Day {totalDays}</span>
+                <span>Planning window:</span>
+                <span className="font-mono">{totalDays} calendar day(s)</span>
               </div>
             </div>
 
             <div className="mt-6 pt-4 border-t border-[var(--border)]">
               <div className="text-[11px] text-[var(--text-muted)] mb-3">
-                Carrier: <strong className="text-[var(--text)]">{zone.courierPartner}</strong>
+                Delivery availability and method are confirmed with your quote.
               </div>
               <a
                 href={`/book?brand=branding&service=${encodeURIComponent(
-                  `Scheduled Run to ${zone.name.split('(')[0].trim()} by ${formattedTargetDate}`
+                  `Request delivery estimate for ${zone.name.split('(')[0].trim()} around ${formattedTargetDate}`
                 )}`}
                 className="btn-primary w-full text-center text-xs font-semibold py-2.5 block"
               >
-                Lock In Delivery Slot via TouchDesk <span>→</span>
+                Request This Delivery Estimate <span>→</span>
               </a>
             </div>
           </div>

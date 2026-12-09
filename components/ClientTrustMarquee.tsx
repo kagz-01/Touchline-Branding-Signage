@@ -187,7 +187,7 @@ export function ClientTrustMarquee() {
             name: 'Touchline Group',
             url: 'https://touchlineltd.co.ke',
             description:
-              'Official branding, merchandise, 3D architectural signage and award clients serviced by Touchline Group across Kenya.',
+              'Touchline Group provides branding, merchandise, architectural signage, and awards for projects across 14+ counties in Kenya.',
             hasMember: CLIENTS.map((c) => ({
               '@type': 'Organization',
               name: c.name,

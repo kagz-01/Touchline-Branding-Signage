@@ -6,9 +6,13 @@ import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 interface FastQuoteWidgetProps {
   initialBrand?: 'branding' | 'signage';
+  showDivisionSelector?: boolean;
 }
 
-export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetProps = {}) {
+export function FastQuoteWidget({
+  initialBrand = 'branding',
+  showDivisionSelector = true,
+}: FastQuoteWidgetProps = {}) {
   const [division, setDivision] = useState<'branding' | 'signage'>(initialBrand);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -57,7 +61,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
           companyName: companyName.trim(),
           phone: phone.trim(),
           service,
-          message: `Fast quote request submitted from Touchline Hub homepage.`,
+          message: `Fast quote request submitted via the Touchline ${division === 'branding' ? 'Branding' : 'Signage'} quote form.`,
           renderedAt: Date.now() - 3000,
         }),
       });
@@ -127,48 +131,49 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
           </h3>
         </div>
 
-        {/* Division Selector */}
-        <div
-          role="group"
-          aria-label="Choose a service division"
-          className="inline-flex p-1 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] gap-1"
-        >
-          <button
-            type="button"
-            aria-pressed={division === 'branding'}
-            onClick={() => {
-              setDivision('branding');
-              setService('');
-            }}
-            className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
-              division === 'branding'
-              ? 'bg-[#c8960c] text-neutral-950 shadow font-semibold'
-                : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-            }`}
+        {showDivisionSelector && (
+          <div
+            role="group"
+            aria-label="Choose a service division"
+            className="inline-flex p-1 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] gap-1"
           >
-            Branding (Merch)
-          </button>
-          <button
-            type="button"
-            aria-pressed={division === 'signage'}
-            onClick={() => {
-              setDivision('signage');
-              setService('');
-            }}
-            className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
-              division === 'signage'
-                ? 'bg-[#0070f3] text-white shadow font-semibold'
-                : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-            }`}
-          >
-            Signage (Fabrication)
-          </button>
-        </div>
+            <button
+              type="button"
+              aria-pressed={division === 'branding'}
+              onClick={() => {
+                setDivision('branding');
+                setService('');
+              }}
+              className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
+                division === 'branding'
+                  ? 'bg-[#c8960c] text-neutral-950 shadow font-semibold'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              Branding (Merch)
+            </button>
+            <button
+              type="button"
+              aria-pressed={division === 'signage'}
+              onClick={() => {
+                setDivision('signage');
+                setService('');
+              }}
+              className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
+                division === 'signage'
+                  ? 'bg-[#0070f3] text-white shadow font-semibold'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              Signage (Fabrication)
+            </button>
+          </div>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid sm:grid-cols-2 gap-4">
-          <label className="flex flex-col gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label className="flex min-w-0 flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
               Your Name <span className="text-[var(--accent)]">*</span>
             </span>
@@ -178,11 +183,11 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="e.g. Samuel Mutua"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
 
-          <label className="flex flex-col gap-2">
+          <label className="flex min-w-0 flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
               Phone / WhatsApp <span className="text-[var(--accent)]">*</span>
             </span>
@@ -192,13 +197,13 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="07XX XXX XXX"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4">
-          <label className="flex flex-col gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label className="flex min-w-0 flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
               Company / Organisation <span className="text-xs font-normal opacity-60">(Optional)</span>
             </span>
@@ -207,11 +212,11 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="e.g. Apex Logistics Ltd"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
 
-          <label className="flex flex-col gap-2">
+          <label className="flex min-w-0 flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
               Service Category <span className="text-[var(--accent)]">*</span>
             </span>
@@ -219,7 +224,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               required
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors appearance-none"
+              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors appearance-none"
             >
               <option value="">Select a service category</option>
               {services.map((s) => (

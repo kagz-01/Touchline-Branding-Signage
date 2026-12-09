@@ -21,7 +21,7 @@ export function CTASection({ brand }: { brand: BrandConfig }) {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
-            <Link href="/book" className="btn-primary glow-accent">
+            <Link href={`/book?brand=${brand.id}`} className="btn-primary glow-accent">
               Get a Quote <span>→</span>
             </Link>
             <a href={`tel:${brand.contactPhone}`} className="btn-secondary glass-subtle">

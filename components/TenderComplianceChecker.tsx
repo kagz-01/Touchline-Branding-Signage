@@ -38,11 +38,11 @@ const TENDER_CATEGORIES = [
   {
     name: 'Compliance',
     items: [
-      { id: 'local-content', label: 'Local Content Compliance (60%+)', required: true },
+      { id: 'local-content', label: 'Local content or preference requirements (if applicable)', required: false },
       { id: 'procurement-act', label: 'Public Procurement & Asset Disposal Act', required: true },
       { id: 'county-bylaws', label: 'County Signage/Branding Bylaws', required: false },
       { id: 'environmental', label: 'Environmental Compliance', required: false },
-      { id: 'osha', label: 'OSHA Compliance (safety items)', required: false },
+      { id: 'osha', label: 'Workplace safety requirements (if applicable)', required: false },
     ],
   },
 ];
@@ -64,23 +64,23 @@ export function TenderComplianceChecker() {
     cat.items.filter((item) => !item.required && checkedItems[item.id])
   ).length;
 
-  const complianceScore = Math.round((checkedRequired / totalRequired) * 100);
+  const checklistProgress = Math.round((checkedRequired / totalRequired) * 100);
 
   return (
     <div className="space-y-6">
-      {/* Compliance Score Card */}
+      {/* Checklist Progress Card */}
       <div className="card-surface rounded-2xl p-6 sm:p-8 border border-[var(--border)] shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-[var(--border)]">
           <div>
             <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--text)]">
-              Tender &amp; Statutory Compliance Evaluator
+              Tender Readiness Checklist
             </h3>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-              Verify your documentation and sample specs against Kenyan County &amp; PPRA statutory requirements.
+              A general planning aid for common tender documents and delivery details. Requirements vary by tender; confirm each item against the current tender documents.
             </p>
           </div>
           <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold w-fit">
-            PPRA Audit Protocol
+            General Checklist
           </span>
         </div>
 
@@ -88,17 +88,17 @@ export function TenderComplianceChecker() {
         <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
           <div className="card-surface p-4 rounded-xl border border-[var(--border)] text-center shadow-xs">
             <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-wider block mb-1">
-              Readiness Score
+              Checklist Progress
             </span>
             <span className="font-display text-2xl sm:text-4xl font-bold text-[var(--accent)] block">
-              {complianceScore}%
+              {checklistProgress}%
             </span>
-            <span className="text-[10px] font-mono text-[var(--text-muted)]">Mandatory Audit</span>
+            <span className="text-[10px] font-mono text-[var(--text-muted)]">Items checked</span>
           </div>
 
           <div className="card-surface p-4 rounded-xl border border-[var(--border)] text-center shadow-xs">
             <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-wider block mb-1">
-              Required Items
+              Core Items
             </span>
             <span className="font-display text-2xl sm:text-4xl font-bold text-[var(--text)] block">
               {checkedRequired}/{totalRequired}
@@ -108,12 +108,12 @@ export function TenderComplianceChecker() {
 
           <div className="card-surface p-4 rounded-xl border border-[var(--border)] text-center shadow-xs">
             <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-wider block mb-1">
-              Optional Add-ons
+              Additional Items
             </span>
             <span className="font-display text-2xl sm:text-4xl font-bold text-[var(--text-muted)] block">
               {checkedOptional}/{totalOptional}
             </span>
-            <span className="text-[10px] font-mono text-[var(--text-muted)]">Bonus Points</span>
+            <span className="text-[10px] font-mono text-[var(--text-muted)]">Items checked</span>
           </div>
         </div>
 
@@ -122,24 +122,27 @@ export function TenderComplianceChecker() {
           <div className="h-2.5 bg-[var(--bg-soft)] rounded-full overflow-hidden border border-[var(--border)]">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
-                complianceScore === 100
+                checklistProgress === 100
                   ? 'bg-emerald-500'
-                  : complianceScore >= 60
+                  : checklistProgress >= 60
                   ? 'bg-[var(--accent)]'
                   : 'bg-amber-500'
               }`}
-              style={{ width: `${complianceScore}%` }}
+              style={{ width: `${checklistProgress}%` }}
             />
           </div>
           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
             <span>
-              {complianceScore === 100
-                ? '✅ All mandatory items satisfied'
-                : `${totalRequired - checkedRequired} mandatory statutory items remaining`}
+              {checklistProgress === 100
+                ? 'All core checklist items marked'
+                : `${totalRequired - checkedRequired} core checklist items not marked`}
             </span>
-            <span className="font-bold text-[var(--accent)]">{complianceScore}% Certified</span>
+            <span className="font-bold text-[var(--accent)]">{checklistProgress}% checked</span>
           </div>
         </div>
+        <p className="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">
+          This checklist does not verify documents or certify compliance and is not legal advice. Confirm requirements with the procuring entity for each tender.
+        </p>
       </div>
 
       {/* Category Checklists (Accordion cards) */}
@@ -162,7 +165,7 @@ export function TenderComplianceChecker() {
                   <div>
                     <h4 className="font-display text-base font-bold text-[var(--text)]">{category.name}</h4>
                     <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                      {completedCount} of {category.items.length} verified
+                      {completedCount} of {category.items.length} checked
                     </span>
                   </div>
                 </div>
@@ -208,11 +211,11 @@ export function TenderComplianceChecker() {
                       </div>
                       {item.required ? (
                         <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
-                          Mandatory
+                          Core
                         </span>
                       ) : (
                         <span className="px-2 py-0.5 rounded text-[9px] font-mono text-[var(--text-muted)] uppercase shrink-0">
-                          Optional
+                          Additional
                         </span>
                       )}
                     </label>
@@ -227,16 +230,16 @@ export function TenderComplianceChecker() {
       {/* CTA Box */}
       <div className="card-surface rounded-2xl p-6 sm:p-8 border border-[var(--border)] text-center shadow-xs">
         <h4 className="font-display text-lg font-bold text-[var(--text)] mb-2">
-          Need Pre-Production Samples &amp; Official Tender Dossiers?
+          Need Pre-Production Samples &amp; Tender Documents?
         </h4>
         <p className="text-xs sm:text-sm text-[var(--text-muted)] mb-5 max-w-xl mx-auto leading-relaxed">
-          Touchline delivers sealed strike-off garment samples, verified substrate spec sheets, and KRA ETR itemized quotations for procurement evaluation committees.
+          Ask us about sealed garment samples, substrate specification sheets, and itemized quotations for procurement review.
         </p>
         <Link
           href="/book?brand=branding&service=Tender+Compliance"
           className="btn-primary text-xs font-semibold py-2.5 px-6 inline-flex items-center gap-2"
         >
-          <span>Request Official Tender Sample Pack</span>
+          <span>Request a Tender Sample Pack</span>
           <span>→</span>
         </Link>
       </div>

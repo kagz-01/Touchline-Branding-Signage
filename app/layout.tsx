@@ -68,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   if (brandId === 'hub') {
     const description =
-      'Touchline makes your brand physical — branded merchandise and signage fabrication, delivered across Kenya. One company, two specialisms.';
+      'Touchline makes your brand physical — branded merchandise and signage fabrication for projects across 14+ counties in Kenya. One company, two specialisms.';
     return {
       metadataBase: new URL('https://touchlineltd.co.ke'),
       title: 'Touchline — Branding & Signage | One Company, Two Specialisms',

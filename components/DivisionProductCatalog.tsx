@@ -143,7 +143,7 @@ export function DivisionProductCatalog({
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5 max-w-2xl leading-relaxed">
-                  Download the complete specification manual with technical blueprints, material tolerances, KRA ETR compliance, and milestone pricing tables.
+                  Download the specification manual with product details, material options, and indicative pricing for quotation.
                 </p>
               </div>
             </div>

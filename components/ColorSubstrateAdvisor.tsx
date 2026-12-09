@@ -76,7 +76,7 @@ const SUBSTRATES: Substrate[] = [
     colorShiftRisk: 'Moderate',
     fidelityNotes:
       'Standard plastisol will experience dye migration (bleed) from neon polyester. Touchline applies anti-migration carbon block base.',
-    threadMatch: 'EN ISO 20471 high-visibility certified thread',
+    threadMatch: 'High-visibility reflective thread option',
   },
   {
     id: 'matte-drinkware',

@@ -321,7 +321,7 @@ export function BulkPricingMatrix() {
           <div className="font-display text-lg font-bold text-[var(--text)] mt-1">
             {turnaroundText.split('(')[0]}
           </div>
-          <span className="text-[10px] text-[var(--text-muted)]">Nairobi dispatch or nationwide freight</span>
+          <span className="text-[10px] text-[var(--text-muted)]">Nairobi dispatch or delivery by arrangement</span>
         </div>
 
         <div className="p-5 rounded-lg bg-[var(--accent)]/10 border-2 border-[var(--accent)]">

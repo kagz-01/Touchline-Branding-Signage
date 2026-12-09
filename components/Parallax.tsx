@@ -54,7 +54,7 @@ export function Parallax({ children, speed = 0.5, className = '', direction = 'u
 
   return (
     <div ref={ref} className={`parallax-container ${className}`}>
-      <div className="parallax-slow">{children}</div>
+      <div className="parallax-content">{children}</div>
     </div>
   );
 }

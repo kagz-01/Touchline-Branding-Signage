@@ -133,7 +133,7 @@ export const SIGNAGE_TYPES: Record<string, {
     description: 'Full and partial vehicle wraps colour-matched to brand guidelines. Cast or calendar vinyl.',
     bestFor: ['Fleets', 'Delivery vehicles', 'Personal cars', 'Mobile advertising'],
     priceRange: 'KES 45,000-120,000 per vehicle',
-    lifespan: '3-5 years (cast) / 1-3 years (calendar)',
+    lifespan: 'Varies by vinyl, exposure, and care (cast vinyl typically lasts longer than calendar vinyl)',
     materials: ['vinyl'],
     outdoorRated: true,
     installationTime: '2-3 days',
@@ -153,7 +153,7 @@ export const SIGNAGE_TYPES: Record<string, {
     description: 'Large-format vinyl prints for interior and exterior walls.',
     bestFor: ['Offices', 'Retail spaces', 'Restaurants', 'Gyms', 'Schools'],
     priceRange: 'KES 3,000-10,000 per sqm',
-    lifespan: '3-5 years',
+    lifespan: 'Varies by product, exposure, and care',
     materials: ['vinyl'],
     outdoorRated: true,
     installationTime: '1-2 days',
@@ -236,14 +236,14 @@ export const SIGNAGE_TYPES: Record<string, {
     description: 'Branded fabric or vinyl coverings providing shade and signage.',
     bestFor: ['Restaurants', 'Cafes', 'Outdoor seating areas', 'Retail stores'],
     priceRange: 'KES 20,000-60,000',
-    lifespan: '3-5 years',
+    lifespan: 'Varies by product, exposure, and care',
     materials: ['fabric', 'steel-frame'],
     outdoorRated: true,
     installationTime: '1-2 days',
   },
   'safety-sign': {
     name: 'Safety & Compliance Signs',
-    description: 'OSHA-compliant safety signage for workplaces, construction sites, and public buildings.',
+    description: 'Safety signage for workplaces, construction sites, and public buildings; confirm specifications against applicable requirements.',
     bestFor: ['Construction sites', 'Factories', 'Offices', 'Hospitals', 'Schools'],
     priceRange: 'KES 500-5,000',
     lifespan: '5-7 years',
@@ -270,13 +270,13 @@ export const SIGNAGE_TYPES: Record<string, {
 
 export const HOT_PRODUCTS_KE = [
   { name: 'Illuminated Shopfront Signs', rank: 1, reason: 'Highest demand — retail expansion in Nairobi', priceRange: 'KES 35,000-120,000', type: 'fascia' as SignageType },
-  { name: 'Vehicle Wraps', rank: 2, reason: 'Mobile advertising — 70,000+ impressions/day per vehicle', priceRange: 'KES 45,000-120,000', type: 'vinyl-wrap' as SignageType },
+  { name: 'Vehicle Wraps', rank: 2, reason: 'Potential audience reach depends on vehicle, route, and traffic', priceRange: 'KES 45,000-120,000', type: 'vinyl-wrap' as SignageType },
   { name: 'Channel Letters (3D LED)', rank: 3, reason: 'Premium storefront visibility, 24/7 illumination', priceRange: 'KES 8,000-25,000/letter', type: 'channel-letters' as SignageType },
   { name: 'Wayfinding Systems', rank: 4, reason: 'Hospitals, malls, campuses — compliance-driven demand', priceRange: 'KES 5,000-25,000/sign', type: 'wayfinding' as SignageType },
   { name: 'Monument Signs', rank: 5, reason: 'Office parks, estates, shopping centres — permanent branding', priceRange: 'KES 150,000-500,000+', type: 'monument' as SignageType },
   { name: 'Window Graphics', rank: 6, reason: 'Cost-effective storefront branding for SMEs', priceRange: 'KES 2,000-8,000/sqm', type: 'window-graphic' as SignageType },
   { name: 'LED Neon Signs', rank: 7, reason: 'Instagram-worthy — cafes, bars, restaurants', priceRange: 'KES 5,000-15,000/m', type: 'led-neon' as SignageType },
-  { name: 'Safety & Compliance Signs', rank: 8, reason: 'OSHA enforcement increasing — mandatory for all workplaces', priceRange: 'KES 500-5,000', type: 'safety-sign' as SignageType },
+  { name: 'Safety & Compliance Signs', rank: 8, reason: 'Workplace safety signage; confirm requirements for each site', priceRange: 'KES 500-5,000', type: 'safety-sign' as SignageType },
   { name: 'Digital Menu Boards', rank: 9, reason: 'Quick-service restaurants adopting digital displays', priceRange: 'KES 80,000-250,000', type: 'digital-display' as SignageType },
   { name: 'Banners & Event Flags', rank: 10, reason: 'Events, trade shows, grand openings — high turnover', priceRange: 'KES 1,500-5,000/sqm', type: 'banner' as SignageType },
 ] as const;
@@ -491,9 +491,9 @@ export const INDUSTRY_GUIDES: Record<IndustrySector, {
     budgetGuide: 'Wayfinding investment pays off in reduced staff time directing visitors',
     complianceNotes: [
       'ISO 7010 standard for safety pictograms',
-      'Emergency exit signs: green letters minimum 15cm height (OSHA 2007)',
-      'Evacuation maps must be posted in prominent positions',
-      'Fire extinguisher locations must be conspicuously marked',
+      'Confirm emergency exit sign size, contrast, and placement for the site',
+      'Confirm evacuation map placement with the facility team',
+      'Confirm fire equipment marking requirements for the facility',
       'Photoluminescent material recommended for exit signs',
     ],
   },
@@ -504,7 +504,7 @@ export const INDUSTRY_GUIDES: Record<IndustrySector, {
     budgetGuide: 'Bulk campus-wide projects: KES 200,000-800,000 depending on scale',
     complianceNotes: [
       'Campus wayfinding critical for large institutions',
-      'Safety signage mandatory under OSHA 2007',
+      'Safety signage requirements vary by site and applicable rules',
       'Multilingual consideration (English + Kiswahili)',
       'Child-safe materials for primary schools',
     ],
@@ -525,13 +525,13 @@ export const INDUSTRY_GUIDES: Record<IndustrySector, {
     name: 'Manufacturing & Industrial',
     keyNeeds: ['Safety compliance', 'High durability', 'Hazard identification', 'Facility branding'],
     recommendedTypes: ['safety-sign', 'fascia', 'pylon', 'wayfinding', 'banner'],
-    budgetGuide: 'Safety signage non-negotiable — budget 5-10% of project costs for compliance',
+    budgetGuide: 'Allow for site-specific safety signage requirements in the project scope',
     complianceNotes: [
-      'OSHA 2007 mandatory safety signage',
+      'Confirm workplace safety signage requirements for the facility',
       'Hazard signs: ISO 7010 standard',
       'PPE mandatory signs at entry points',
       'Fire exit and evacuation route signage',
-      'Chemical hazard labels per OSHA 85. Labelling and marking',
+      'Confirm chemical hazard label requirements against current applicable rules',
     ],
   },
   government: {
@@ -648,8 +648,8 @@ export const VEHICLE_BRANDING_PRICING = {
   ],
   vinylTypes: {
     calendar: { name: 'Calendar Vinyl', lifespan: '1-3 years', bestFor: 'Short-term promotions, budget-conscious', priceMultiplier: 1.0 },
-    cast: { name: 'Cast Vinyl', lifespan: '3-5 years', bestFor: 'Premium wraps, curved surfaces, long-term', priceMultiplier: 1.5 },
-    reflective: { name: 'Reflective Vinyl', lifespan: '3-5 years', bestFor: 'Night visibility, safety, fleet vehicles', priceMultiplier: 2.0 },
+    cast: { name: 'Cast Vinyl', lifespan: 'Varies by vinyl, exposure, and care', bestFor: 'Premium wraps, curved surfaces, long-term', priceMultiplier: 1.5 },
+    reflective: { name: 'Reflective Vinyl', lifespan: 'Varies by vinyl, exposure, and care', bestFor: 'Night visibility, safety, fleet vehicles', priceMultiplier: 2.0 },
   },
   impressionsPerDay: {
     saloon: 30000,
@@ -660,7 +660,7 @@ export const VEHICLE_BRANDING_PRICING = {
 } as const;
 
 // ---------------------------------------------------------------------------
-// WAYFINDING STANDARDS — Kenya (ISO 7010 + OSHA 2007)
+// WAYFINDING GUIDANCE — confirm current requirements for each site
 // ---------------------------------------------------------------------------
 
 export const WAYFINDING_STANDARDS = {
@@ -676,15 +676,15 @@ export const WAYFINDING_STANDARDS = {
     ],
   },
   osha2007: {
-    name: 'OSHA 2007 (Kenya)',
+    name: 'Workplace Safety Signage Examples',
     keyRequirements: [
-      'Emergency exits: green letters minimum 15cm height',
-      'Evacuation route maps posted in prominent positions',
-      'Fire extinguisher locations conspicuously marked',
-      'No-smoking notices at every entrance (English + Kiswahili)',
-      'Assembly point identified and clearly marked outside',
-      'Direction-of-exit signs at every decision point',
-      'Floor numbers visible at every lift lobby and stairwell',
+      'Emergency exit signs: confirm size, contrast, and placement for the site',
+      'Evacuation route maps: confirm placement with the facility team',
+      'Fire equipment locations: confirm marking requirements',
+      'No-smoking notices: confirm placement and language needs',
+      'Assembly points: confirm identification and sign placement',
+      'Exit directions: confirm sign placement at decision points',
+      'Floor identification: confirm visibility at lifts and stairwells',
     ],
     penalties: 'Fine up to KES 500,000 or imprisonment up to 6 months for non-compliance',
   },

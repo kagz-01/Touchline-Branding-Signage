@@ -34,9 +34,9 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
         </div>
 
         <div className="relative z-10 max-w-content mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left: Heading, Subtext, CTAs, Metric Strip */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="min-w-0 lg:col-span-7 space-y-6">
               <Reveal>
                 <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/25">
                   <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
@@ -55,7 +55,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
 
               <Reveal delay={160}>
                 <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
-                  From CNC laser-cut 3D LED channel letters and highway pylons to retail network rollouts. Engineered with IP67 sealed illumination, marine-grade alloys, and certified wind-load calculation across 47 counties.
+                  From CNC laser-cut 3D LED channel letters and highway pylons to retail network rollouts. Touchline projects have reached 14+ counties; lighting, materials, and structural requirements are specified for each installation.
                 </p>
               </Reveal>
 
@@ -86,34 +86,34 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
 
               {/* Engineering Metrics Strip */}
               <Reveal delay={280}>
-                <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border)] max-w-xl">
+                <div className="grid grid-cols-2 keep-cols sm:grid-cols-3 gap-3 pt-4 border-t border-[var(--border)] max-w-xl">
                   <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">5-Year</span>
-                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Structural Warranty</span>
+                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">In Quote</span>
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Warranty Terms</span>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">IP67 Rated</span>
-                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Sealed Weatherproof LEDs</span>
+                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">IP-Rated</span>
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Lighting Options by System</span>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">47 Counties</span>
-                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Certified Rigging Crews</span>
+                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">14+ Counties</span>
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Touchline Project Reach</span>
                   </div>
                 </div>
               </Reveal>
             </div>
 
             {/* Right: Technical Specimen Card */}
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <Reveal delay={140}>
                 <div className="card-theme rounded-2xl border border-[var(--border)] overflow-hidden shadow-xl p-5 space-y-4 bg-[var(--surface)]">
                   {/* Spec Header */}
-                  <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 text-xs">
+                  <div className="flex flex-col items-start gap-2 border-b border-[var(--border)] pb-3 text-xs sm:flex-row sm:items-center sm:justify-between">
                     <span className="font-mono text-[11px] font-bold text-[var(--accent)] tracking-wider">
                       SYSTEM-SIG-3D // HEAVY STRUCTURAL
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 font-mono text-[10px] font-semibold">
-                      Wind Certified
+                      Wind Loads Scoped to Site
                     </span>
                   </div>
 
@@ -131,27 +131,29 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] font-semibold">
                       Laser CNC Stainless 316
                     </div>
-                    <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] font-semibold">
-                      Cast Acrylic 15mm Face
-                    </div>
-                    <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[var(--accent)] text-[var(--accent-ink)] font-mono text-[10px] font-bold">
-                      Day/Night Illuminated
+                    <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
+                      <div className="max-w-full px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] font-semibold">
+                        Cast Acrylic 15mm Face
+                      </div>
+                      <div className="max-w-full px-2.5 py-1 rounded-md bg-[var(--accent)] text-[var(--accent-ink)] font-mono text-[10px] font-bold">
+                        Day/Night Illuminated
+                      </div>
                     </div>
                   </div>
 
                   {/* Blueprint Specs */}
                   <div className="space-y-2 pt-1">
-                    <div className="flex items-center justify-between text-xs py-1 border-b border-[var(--border)]/60">
+                    <div className="flex items-start justify-between gap-2 text-xs py-1 border-b border-[var(--border)]/60">
                       <span className="text-[var(--text-muted)]">Illumination Engine</span>
-                      <span className="font-mono font-semibold text-[var(--text)]">Samsung / Mean Well IP67</span>
+                      <span className="min-w-0 text-right font-mono font-semibold text-[var(--text)] break-words">Rating confirmed per system</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs py-1 border-b border-[var(--border)]/60">
+                    <div className="flex items-start justify-between gap-2 text-xs py-1 border-b border-[var(--border)]/60">
                       <span className="text-[var(--text-muted)]">Substrate Durability</span>
-                      <span className="font-mono font-semibold text-[var(--text)]">Anti-Corrosion Anodized</span>
+                      <span className="min-w-0 text-right font-mono font-semibold text-[var(--text)] break-words">Material selected for site exposure</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs py-1">
+                    <div className="flex items-start justify-between gap-2 text-xs py-1">
                       <span className="text-[var(--text-muted)]">Climate Rating</span>
-                      <span className="font-mono font-semibold text-[var(--accent)]">Coastal Salt & Highland Frost</span>
+                      <span className="min-w-0 text-right font-mono font-semibold text-[var(--accent)] break-words">Exposure assessed per installation</span>
                     </div>
                   </div>
 
@@ -175,7 +177,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
       {/* ── 2. STICKY WAYFINDER NAV ──────────────────────────────── */}
       <nav
         aria-label="Signage Services Navigation"
-        className="sticky top-[57px] sm:top-[61px] z-30 bg-[var(--bg)]/95 backdrop-blur-xl border-b border-[var(--border)] py-2.5 px-4 sm:px-6 shadow-xs"
+        className="sticky top-[117px] sm:top-[123px] lg:top-[71px] z-30 bg-[var(--bg)]/95 backdrop-blur-xl border-b border-[var(--border)] py-2.5 px-4 sm:px-6 shadow-xs"
       >
         <div className="max-w-content mx-auto flex items-center justify-start md:justify-center gap-2 overflow-x-auto scrollbar-none py-0.5">
           {[
@@ -183,12 +185,12 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
             { href: '#climate-zones', label: 'Climate Zone Detector', accent: true },
             { href: '#sign-types', label: 'Sign Types Compared' },
             { href: '#sector-guides', label: 'Sector Guides' },
-            { href: '#osha-standards', label: 'OSHA 2007 Standards' },
+            { href: '#osha-standards', label: 'Safety Signage Guidance' },
           ].map(({ href, label, accent }) => (
             <a
               key={href}
               href={href}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs ${
+              className={`inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs ${
                 accent
                   ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:opacity-90'
                   : 'text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)]'
@@ -200,7 +202,8 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
           <Link
             href="/catalog/signage/pdf"
             target="_blank"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--accent)] bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 border border-[var(--accent)]/30 transition-all whitespace-nowrap shadow-xs flex items-center gap-1"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--accent)] bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 border border-[var(--accent)]/30 transition-all whitespace-nowrap shadow-xs gap-1"
           >
             <span>Technical Specs PDF</span>
             <span className="text-[10px]">↗</span>
@@ -209,12 +212,12 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
       </nav>
 
       {/* ── 3. ALL SERVICES GRID ─────────────────────────────────── */}
-      <section id="all-services" className="section-py section-alt scroll-section border-b border-[var(--border)]">
+      <section id="all-services" className="section-py section-alt scroll-section !scroll-mt-48 lg:!scroll-mt-36 border-b border-[var(--border)]">
         <ServicesGrid brand={brand} />
       </section>
 
       {/* ── 4. ZONE-AWARE RECOMMENDATIONS ───────────────────────── */}
-      <section id="climate-zones" className="section-py bg-[var(--bg)] scroll-section border-b border-[var(--border)]">
+      <section id="climate-zones" className="section-py bg-[var(--bg)] scroll-section !scroll-mt-48 lg:!scroll-mt-36 border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
@@ -233,7 +236,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
       </section>
 
       {/* ── 5. SIGNAGE TYPES COMPARED ───────────────────────────── */}
-      <section id="sign-types" className="section-py section-alt scroll-section border-b border-[var(--border)]">
+      <section id="sign-types" className="section-py section-alt scroll-section !scroll-mt-48 lg:!scroll-mt-36 border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
@@ -245,7 +248,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
               </p>
             </div>
           </Reveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {(['channel-letters', 'led-neon', 'lightbox', 'vinyl-wrap', 'wayfinding', 'monument'] as SignageType[]).map(
               (typeKey, i) => {
                 const type = SIGNAGE_TYPES[typeKey];
@@ -280,7 +283,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
       </section>
 
       {/* ── 6. SECTOR GUIDES ─────────────────────────────────────── */}
-      <section id="sector-guides" className="section-py bg-[var(--bg)] scroll-section border-b border-[var(--border)]">
+      <section id="sector-guides" className="section-py bg-[var(--bg)] scroll-section !scroll-mt-48 lg:!scroll-mt-36 border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
@@ -292,7 +295,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
               </p>
             </div>
           </Reveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {(['retail', 'hospitality', 'healthcare', 'corporate', 'industrial', 'government'] as IndustrySector[]).map(
               (sector, i) => {
                 const guide = INDUSTRY_GUIDES[sector];
@@ -325,19 +328,21 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
         </div>
       </section>
 
-      {/* ── 7. OSHA 2007 COMPLIANCE ──────────────────────────────── */}
-      <section id="osha-standards" className="section-py section-alt scroll-section border-b border-[var(--border)]">
+      {/* ── 7. WORKPLACE SAFETY SIGNAGE GUIDANCE ─────────────────── */}
+      <section id="osha-standards" className="section-py section-alt scroll-section !scroll-mt-48 lg:!scroll-mt-36 border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="card-theme rounded-[var(--radius-lg)] p-8 md:p-12 max-w-3xl mx-auto border border-[var(--border)]">
               <h2 className="font-display text-2xl md:text-3xl text-[var(--text)] mb-4">
-                OSHA 2007 compliant signage
+                Workplace safety signage guidance
               </h2>
               <p className="text-[var(--text-muted)] leading-relaxed max-w-xl mx-auto mb-6">
-                Kenya&apos;s Occupational Safety and Health Act 2007 requires specific signage in every workplace.
-                We design and fabricate compliant safety signs that pass DOSH inspections.
+                Safety signage requirements depend on the workplace and applicable regulations. Use this overview to discuss sign types, then confirm final specifications with the relevant safety professional or authority. Touchline does not certify compliance or guarantee inspection outcomes.
               </p>
-              <div className="grid sm:grid-cols-2 gap-4 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <p className="text-sm text-[var(--text-muted)] mb-4">
+                  These are discussion points, not a compliance determination. Confirm current requirements with the relevant safety professional or authority.
+                </p>
                 {WAYFINDING_STANDARDS.osha2007.keyRequirements.slice(0, 6).map((req) => (
                   <div key={req} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
                     <span className="text-[var(--accent)] mt-0.5">✓</span>

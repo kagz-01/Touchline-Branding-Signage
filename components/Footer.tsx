@@ -53,6 +53,10 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
     "I'd like to discuss a quote. Please advise me on the next steps.",
     effectiveBrand?.name,
   );
+  const brandQuery =
+    effectiveBrand?.id === 'branding' || effectiveBrand?.id === 'signage'
+      ? `?brand=${effectiveBrand.id}`
+      : '';
 
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--bg-soft)]">
@@ -105,9 +109,9 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
         <div className="hidden md:block">
           <p className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Company</p>
           <ul className="space-y-1 text-sm text-[var(--text-muted)]">
-            <li><Link href="/portfolio" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Portfolio</Link></li>
-            <li><Link href="/services" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Services</Link></li>
-            <li><Link href="/book" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Get a Quote</Link></li>
+            <li><Link href={`/portfolio${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Portfolio</Link></li>
+            <li><Link href={`/services${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Services</Link></li>
+            <li><Link href={`/book${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Get a Quote</Link></li>
           </ul>
         </div>
 
@@ -136,7 +140,7 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
                   <WhatsAppIcon /> WhatsApp us
                 </a>
               </li>
-              <li><Link href="/book" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">Book a site visit →</Link></li>
+              <li><Link href={`/book${brandQuery}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">Book a site visit →</Link></li>
             </ul>
           ) : (
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] md:flex-col md:gap-x-0">

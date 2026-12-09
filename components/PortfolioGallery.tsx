@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -80,7 +81,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     clientIndustry: 'Financial Services',
     division: 'branding',
     blurb:
-      'Executive branded polos and micro-stitch cardigans for a 350-member branch network across Kenya, engineered for 80+ wash cycles without fading.',
+      'Executive branded polos and micro-stitch cardigans for a multi-site branch network, with garment and care specifications confirmed for the order.',
     volume: '1,200 Units',
     deadline: '7 Working Days',
     materials: '65/35 Combed Cotton Pique with anti-pilling wash',
@@ -207,7 +208,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     image_url: '/images/branding/stationery-executive-journal.webp',
     outcome: 'Zero ink bleed-through verified with fountain pens and ballpoints alike.',
     specs: [
-      { label: 'Paper Stock', value: '100 GSM FSC-certified acid-free cream woodfree paper' },
+      { label: 'Paper Stock', value: '100 GSM acid-free cream woodfree paper' },
       { label: 'Page Count', value: '192 Ruled pages with custom watermark header' },
       { label: 'Binding', value: 'Smyth-sewn lay-flat binding for 180° flat writing' },
       { label: 'Accent Details', value: 'Color-matched elastic closure & satin bookmark' },
@@ -250,7 +251,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
       { label: 'Kit Contents', value: 'Tee + Thermal Flask + Notebook + Metal Pen + Badge' },
       { label: 'Customization', value: 'Personalized employee welcome cards with variable data' },
       { label: 'Storage & Drop', value: 'Warehoused at Touchline for on-demand new-hire dispatch' },
-      { label: 'Compliance', value: 'Fully KRA ETR itemized for statutory accounting' },
+      { label: 'Documentation', value: 'Itemized project quotation for procurement review' },
     ],
   },
   {
@@ -260,7 +261,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     clientIndustry: 'Fintech & Cloud',
     division: 'branding',
     blurb:
-      'Contemporary tech gifting bundles featuring Qi-certified wireless charging pads, braided cables, and stainless insulated tumblers.',
+      'Contemporary tech gifting bundles featuring wireless charging pads, braided cables, and stainless insulated tumblers.',
     volume: '500 Sets',
     deadline: '6 Working Days',
     materials: 'Anodized Aluminum, Tempered Glass, Food-Grade SS304',
@@ -274,7 +275,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     ],
   },
   {
-    title: 'Nationwide Telco Retail Promotional Campaign Merch',
+    title: 'Multi-County Telco Retail Promotional Campaign Merch',
     category: 'Mass Merchandise',
     sector: 'Telecommunications',
     clientIndustry: 'Consumer Tech',
@@ -305,12 +306,12 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
       '1.4-meter high face-lit and halo-lit 3D channel letters installed on a 14-story commercial tower in Upper Hill, visible from over 1.2 kilometers away.',
     volume: '1 Tower Installation',
     deadline: '12 Working Days',
-    materials: '3mm Cast Diffusing Acrylic, 1.2mm SS304 returns, IP67 LEDs',
+    materials: '3mm Cast Diffusing Acrylic, 1.2mm SS304 returns, LED modules specified per project',
     image_url: '/images/signage/3d-channel-letters.webp',
-    outcome: 'Certified structural wind-load rating up to 130 km/h with 5-year LED luminance warranty.',
+    outcome: 'Structural requirements and component warranty terms are scoped to the site and confirmed in the project quotation.',
     specs: [
       { label: 'Illumination', value: 'Samsung SMD 2835 (6500K Daylight, 160° beam lens)' },
-      { label: 'Power Modules', value: 'Mean Well HLG Series IP67 waterproof drivers' },
+      { label: 'Power Modules', value: 'Driver model and ingress rating specified per project' },
       { label: 'Mounting Rig', value: 'Hot-dip galvanized structural sub-frame with chemical anchor bolts' },
       { label: 'Permit Pack', value: 'Structural CAD drawings approved by Nairobi City County' },
     ],
@@ -392,7 +393,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
       { label: 'Extrusion Spec', value: 'Powder-coated architectural 6063-T5 aluminum' },
       { label: 'Face Sheet', value: '3mm UV-stabilized cast opal acrylic (no yellowing)' },
       { label: 'Thermal Safety', value: 'Passive rear aluminum heat-dissipating chassis' },
-      { label: 'Permit Ready', value: 'Indoor mall management fire & electrical certified' },
+      { label: 'Site Requirements', value: 'Fire and electrical requirements confirmed with site management' },
     ],
   },
   {
@@ -407,7 +408,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     deadline: '18 Working Days',
     materials: 'Galvanized Structural Steel, 4mm ACP, Polycarbonate Faces',
     image_url: '/images/signage/highway-monolith-pylon.webp',
-    outcome: 'Built to KenHA highway setback specifications with high-impact road approach visibility.',
+    outcome: 'Roadside clearances and permit requirements are assessed for the project location.',
     specs: [
       { label: 'Steel Substructure', value: 'Hot-dip galvanized I-beam chassis with reinforced cage' },
       { label: 'Concrete Footing', value: 'Engineered foundation slab rated for high gust shear loads' },
@@ -447,7 +448,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     deadline: '8 Working Days',
     materials: 'Aluminum Extrusions, Low-Iron Glass, Magnetic Composite Slats',
     image_url: '/images/signage/wayfinding-totem.webp',
-    outcome: 'Passed stringent DOSH safety inspection and simplified patient navigation by 65%.',
+    outcome: 'Wayfinding layout is planned around the facility and reviewed against site requirements.',
     specs: [
       { label: 'Directory Tech', value: 'Magnetic modular interchangeable directory slats' },
       { label: 'Accessibility', value: 'Braille grade 2 and tactile raised directional arrows' },
@@ -485,14 +486,14 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
       'Custom crafted silicone flex LED neon signs with transparent acrylic backing and dimmable power drivers for high-end hospitality venues.',
     volume: '4 Installations',
     deadline: '5 Working Days',
-    materials: 'IP67 Silicone LED Flex Tube, 8mm Cast Acrylic Backer',
+    materials: 'Silicone LED flex specified per project, 8mm Cast Acrylic Backer',
     image_url: '/images/signage/custom-flex-neon.webp',
     outcome: 'Vibrant photo-worthy ambiance generating high organic social media engagement.',
     specs: [
-      { label: 'Neon Chemistry', value: 'UV-resistant silicone extrusion (never hardens or discolors)' },
+      { label: 'Neon Chemistry', value: 'Silicone extrusion; material specification confirmed per product' },
       { label: 'Voltage', value: 'Safe 12V low-voltage operation with Mean Well transformer' },
       { label: 'Controls', value: 'RF wireless remote dimmer with multi-level luminance' },
-      { label: 'Lifespan', value: '45,000+ Operating hours with zero gas maintenance' },
+      { label: 'Service Life', value: 'Manufacturer rating varies by selected component' },
     ],
   },
 
@@ -609,6 +610,27 @@ const SECTOR_FILTERS = [
   'Recognition & Honors',
 ];
 
+const PORTFOLIO_CATALOGS = [
+  {
+    division: 'signage',
+    label: 'Signage',
+    href: '/catalog/signage/pdf',
+    accentClass: 'bg-[#0070f3] text-white hover:bg-[#0070f3]/90',
+  },
+  {
+    division: 'branding',
+    label: 'Branding',
+    href: '/catalog/branding/pdf',
+    accentClass: 'bg-[#c8960c] text-neutral-950 hover:bg-[#c8960c]/90',
+  },
+  {
+    division: 'awards',
+    label: 'Awards',
+    href: '/catalog/awards/pdf',
+    accentClass: 'bg-[#9B2345] text-white hover:bg-[#9B2345]/90',
+  },
+] as const;
+
 export function PortfolioGallery({
   brand,
   limit,
@@ -631,6 +653,7 @@ export function PortfolioGallery({
       : brand.id === 'signage'
       ? 'signage'
       : 'branding');
+  const isDivisionScoped = resolvedInitial !== 'all';
 
   const [selectedDivision, setSelectedDivision] = useState<'all' | 'branding' | 'signage' | 'awards'>(resolvedInitial);
   const [selectedSector, setSelectedSector] = useState<string>('All Sectors');
@@ -639,14 +662,31 @@ export function PortfolioGallery({
   );
   const [catalogSubcategory, setCatalogSubcategory] = useState<string>('all');
   const [catalogSearch, setCatalogSearch] = useState<string>('');
+  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   // Sync state if URL query changes
   useEffect(() => {
+    if (brandQuery === 'all') {
+      setSelectedDivision('all');
+      setSelectedSector('All Sectors');
+      setCatalogSubcategory('all');
+      return;
+    }
+
     if (brandQuery === 'branding' || brandQuery === 'signage' || brandQuery === 'awards') {
       setSelectedDivision(brandQuery);
+      setSelectedSector('All Sectors');
       setCatalogSubcategory('all');
     }
   }, [brandQuery]);
+
+  useEffect(() => {
+    if (isDivisionScoped && selectedDivision !== resolvedInitial) {
+      setSelectedDivision(resolvedInitial);
+      setCatalogSubcategory('all');
+    }
+  }, [isDivisionScoped, resolvedInitial, selectedDivision]);
+
   const [activeModalProject, setActiveModalProject] = useState<PortfolioGalleryItem | null>(null);
   const [activeCatalogModalItem, setActiveCatalogModalItem] = useState<{
     id: string;
@@ -667,6 +707,54 @@ export function PortfolioGallery({
 
   // Live Supabase Database state
   const [dbItems, setDbItems] = useState<CatalogItemDB[] | null>(null);
+  const previousModalFocus = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!activeModalProject && !activeCatalogModalItem && !isMobileFiltersOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const dialog = document.querySelector<HTMLElement>(
+      isMobileFiltersOpen ? '[data-filter-dialog]' : '[data-portfolio-dialog]'
+    );
+    previousModalFocus.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    document.body.style.overflow = 'hidden';
+    dialog?.querySelector<HTMLElement>('[data-portfolio-modal-close], [data-filter-dialog-close]')?.focus();
+
+    const handleModalKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveModalProject(null);
+        setActiveCatalogModalItem(null);
+        setIsMobileFiltersOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialog) return;
+      const focusable = [...dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )].filter((element) => element.getClientRects().length > 0);
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleModalKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleModalKeyDown);
+      previousModalFocus.current?.focus();
+      previousModalFocus.current = null;
+    };
+  }, [activeModalProject, activeCatalogModalItem, isMobileFiltersOpen]);
 
   useEffect(() => {
     try {
@@ -767,7 +855,7 @@ export function PortfolioGallery({
     return () => {
       isMounted = false;
     };
-  }, [dbItems]);
+  }, []);
 
   // 1. Featured Case Studies Filter
   const allProjects = EXTENDED_PORTFOLIO;
@@ -888,6 +976,158 @@ export function PortfolioGallery({
     return [{ slug: 'all', label: 'All Subcategories' }];
   }, [selectedDivision]);
 
+  const portfolioResultCount =
+    viewMode === 'case-studies' ? visibleCaseStudies.length : filteredCatalogItems.length;
+  const activeFilterCount = [
+    !isDivisionScoped && selectedDivision !== resolvedInitial,
+    viewMode === 'case-studies' && selectedSector !== 'All Sectors',
+    viewMode === 'catalog-archive' && catalogSubcategory !== 'all',
+    viewMode === 'catalog-archive' && catalogSearch.trim().length > 0,
+  ].filter(Boolean).length;
+  const catalogDivision = isDivisionScoped ? resolvedInitial : selectedDivision;
+  const primaryCatalog = PORTFOLIO_CATALOGS.find((catalog) => catalog.division === catalogDivision);
+  const otherCatalogs = PORTFOLIO_CATALOGS.filter(
+    (catalog) => catalog.division !== catalogDivision
+  );
+  const portfolioTitleByDivision = {
+    signage: 'Signage Projects & Installations',
+    branding: 'Branding & Merchandise Portfolio',
+    awards: 'Awards & Recognition Portfolio',
+  };
+  const portfolioTitle = primaryCatalog
+    ? portfolioTitleByDivision[primaryCatalog.division]
+    : 'Project Log & Works Showcase';
+
+  const renderFilterOptions = () => (
+    <div className="space-y-5">
+      {!isDivisionScoped && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+            Division
+          </h3>
+          <div role="group" aria-label="Filter by division" className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-pressed={selectedDivision === 'all'}
+            onClick={() => {
+              setSelectedDivision('all');
+              setCatalogSubcategory('all');
+            }}
+            className={`min-h-10 rounded-lg border px-3.5 text-xs font-medium transition-all ${
+              selectedDivision === 'all'
+                ? 'border-[var(--text)] bg-[var(--text)] font-bold text-[var(--bg)]'
+                : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+            }`}
+          >
+            All Divisions
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedDivision === 'branding'}
+            onClick={() => {
+              setSelectedDivision('branding');
+              setCatalogSubcategory('all');
+            }}
+            className={`min-h-10 rounded-lg border px-3.5 text-xs font-medium transition-all ${
+              selectedDivision === 'branding'
+                ? 'border-[#c8960c] bg-[#c8960c] font-bold text-neutral-950'
+                : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+            }`}
+          >
+            Branding &amp; Merchandise
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedDivision === 'signage'}
+            onClick={() => {
+              setSelectedDivision('signage');
+              setCatalogSubcategory('all');
+            }}
+            className={`min-h-10 rounded-lg border px-3.5 text-xs font-medium transition-all ${
+              selectedDivision === 'signage'
+                ? 'border-[#0070f3] bg-[#0070f3] font-bold text-white'
+                : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+            }`}
+          >
+            Signage &amp; Fabrication
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedDivision === 'awards'}
+            onClick={() => {
+              setSelectedDivision('awards');
+              setCatalogSubcategory('all');
+            }}
+            className={`min-h-10 rounded-lg border px-3.5 text-xs font-medium transition-all ${
+              selectedDivision === 'awards'
+                ? 'border-[#9B2345] bg-[#9B2345] font-bold text-white'
+                : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+            }`}
+          >
+            Awards &amp; Recognition
+          </button>
+          </div>
+        </div>
+      )}
+
+      {viewMode === 'case-studies' ? (
+        <div className="space-y-2 border-t border-[var(--border)] pt-4">
+          <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+            Industry sector
+          </h3>
+          <div
+            role="group"
+            aria-label="Filter case studies by industry sector"
+            className="flex flex-wrap gap-2"
+          >
+            {SECTOR_FILTERS.map((sector) => (
+              <button
+                type="button"
+                key={sector}
+                aria-pressed={selectedSector === sector}
+                onClick={() => setSelectedSector(sector)}
+                className={`min-h-10 rounded-lg border px-3 text-xs font-mono transition-all ${
+                  selectedSector === sector
+                    ? 'border-[var(--accent)] bg-[var(--accent)] font-bold text-[var(--accent-ink)]'
+                    : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                }`}
+              >
+                {sector}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-2 border-t border-[var(--border)] pt-4">
+          <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+            {primaryCatalog ? `${primaryCatalog.label} category` : 'Product category'}
+          </h3>
+          <div
+            role="group"
+            aria-label="Filter catalog by category"
+            className="flex flex-wrap gap-2"
+          >
+            {currentSubcategories.map((category) => (
+              <button
+                type="button"
+                key={category.slug}
+                aria-pressed={catalogSubcategory === category.slug}
+                onClick={() => setCatalogSubcategory(category.slug)}
+                className={`min-h-10 rounded-lg border px-3 text-xs font-mono transition-all ${
+                  catalogSubcategory === category.slug
+                    ? 'border-[var(--accent)] bg-[var(--accent)] font-bold text-[var(--accent-ink)]'
+                    : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                }`}
+              >
+                {category.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <section className="section-py border-t border-[var(--border)] bg-[var(--bg)]">
       <div className="max-w-content mx-auto px-6">
@@ -896,76 +1136,112 @@ export function PortfolioGallery({
           <div className="flex flex-wrap items-end justify-between gap-6 mb-8 pb-6 border-b border-[var(--border)]">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-mono text-xs uppercase tracking-widest mb-3">
-                Verified Kenyan Deliveries &amp; Works
+                {primaryCatalog ? `Verified ${primaryCatalog.label} Projects` : 'Verified Kenyan Deliveries & Works'}
               </div>
               <h2 className="font-display text-3xl md:text-5xl uppercase tracking-wider text-[var(--text)]">
-                Project Log &amp; Works Showcase
+                {portfolioTitle}
               </h2>
             </div>
 
-            {/* Quick Metrics */}
-            <div className="flex items-center gap-6 text-right">
-              <div>
-                <span className="font-display text-2xl md:text-3xl font-bold text-[var(--accent)] block">
-                  244+
-                </span>
-                <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase">
-                  Verified Works
-                </span>
+            {!isDivisionScoped && (
+              <div className="flex items-center gap-6 text-right">
+                <div>
+                  <span className="font-display text-2xl md:text-3xl font-bold text-[var(--accent)] block">
+                    244+
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase">
+                    Verified Works
+                  </span>
+                </div>
+                <div className="w-px h-8 bg-[var(--border)]" />
+                <div>
+                  <span className="font-display text-2xl md:text-3xl font-bold text-[var(--text)] block">
+                    14+
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase">
+                    Counties Reached
+                  </span>
+                </div>
               </div>
-              <div className="w-px h-8 bg-[var(--border)]" />
-              <div>
-                <span className="font-display text-2xl md:text-3xl font-bold text-[var(--text)] block">
-                  47
-                </span>
-                <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase">
-                  Counties Covered
-                </span>
-              </div>
-            </div>
+            )}
           </div>
         </Reveal>
 
-        {/* ── Official PDF Catalog Download Banner ─────────────────────── */}
+        {/* ── Division Catalogs ────────────────────────────────────────── */}
         {!limit && (
           <Reveal delay={40}>
-            <div className="mb-10 p-6 rounded-2xl bg-gradient-to-r from-neutral-900 via-neutral-900 to-neutral-800 text-white border border-neutral-700 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-widest bg-white/10 text-neutral-300">
-                  Official Procurement Specification Manuals
-                </div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-                  Download Full Division Catalogs (PDF)
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-400 max-w-xl">
-                  Access comprehensive specification manuals containing all 244+ verified Kenyan production standards, architectural blueprints, substrate tolerances, and turnaround schedules.
+            <div className="mb-6 flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+              <div className="min-w-0">
+                <p className="mb-1 text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+                  PDF product catalogs
                 </p>
+                <h3 className="font-display text-lg font-bold text-[var(--text)]">
+                  {primaryCatalog ? `${primaryCatalog.label} Catalog` : 'Division Catalogs'}
+                </h3>
+                <details className="mt-1 text-xs text-[var(--text-muted)]">
+                  <summary className="min-h-8 w-fit cursor-pointer py-1 underline decoration-[var(--border)] underline-offset-4 hover:text-[var(--text)]">
+                    Catalog details
+                  </summary>
+                  <p className="max-w-2xl pt-2">
+                    Browse 244+ verified portfolio works with relevant product specifications,
+                    materials, and installation details.
+                  </p>
+                </details>
               </div>
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                <Link
-                  href="/catalog/signage/pdf"
-                  target="_blank"
-                  className="px-4 py-2.5 rounded-xl bg-[#0070f3] hover:bg-[#0070f3]/90 text-white text-xs font-bold transition-all shadow-md flex items-center gap-1.5"
-                >
-                  <span>Signage Catalog PDF</span>
-                  <span>↗</span>
-                </Link>
-                <Link
-                  href="/catalog/branding/pdf"
-                  target="_blank"
-                  className="px-4 py-2.5 rounded-xl bg-[#c8960c] hover:bg-[#c8960c]/90 text-neutral-950 text-xs font-bold transition-all shadow-md flex items-center gap-1.5"
-                >
-                  <span>Branding Catalog PDF</span>
-                  <span>↗</span>
-                </Link>
-                <Link
-                  href="/catalog/awards/pdf"
-                  target="_blank"
-                  className="px-4 py-2.5 rounded-xl bg-[#9B2345] hover:bg-[#9B2345]/90 text-white text-xs font-bold transition-all shadow-md flex items-center gap-1.5"
-                >
-                  <span>Awards Catalog PDF</span>
-                  <span>↗</span>
-                </Link>
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                {primaryCatalog ? (
+                  <>
+                    <Link
+                      href={primaryCatalog.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-xs font-bold transition-colors ${primaryCatalog.accentClass}`}
+                    >
+                      Open {primaryCatalog.label} Catalog
+                      <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                        <path d="M7 13 14 6M7 6h7v7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </Link>
+                    {!isDivisionScoped && (
+                      <details className="relative">
+                        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg-soft)] [&::-webkit-details-marker]:hidden">
+                          Other catalogs
+                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                            <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </summary>
+                        <div className="absolute right-0 top-full z-20 mt-2 grid min-w-44 gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lg">
+                          {otherCatalogs.map((catalog) => (
+                            <Link
+                              key={catalog.division}
+                              href={catalog.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="min-h-10 rounded-md px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-[var(--bg-soft)]"
+                            >
+                              {catalog.label} Catalog
+                            </Link>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+                  </>
+                ) : (
+                  PORTFOLIO_CATALOGS.map((catalog) => (
+                    <Link
+                      key={catalog.division}
+                      href={catalog.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs font-bold transition-colors ${catalog.accentClass}`}
+                    >
+                      {catalog.label}
+                      <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                        <path d="M7 13 14 6M7 6h7v7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </Link>
+                  ))
+                )}
               </div>
             </div>
           </Reveal>
@@ -974,17 +1250,19 @@ export function PortfolioGallery({
         {/* ── View Switcher & Filter Bar ─────────────────────────────── */}
         {!limit && (
           <Reveal delay={80}>
-            <div className="space-y-5 mb-10 p-6 rounded-[var(--radius-lg)] bg-[var(--bg-soft)] border border-[var(--border)]">
+            <div className="mb-8 space-y-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-soft)] p-4 sm:p-6">
               {/* Primary View Toggle: Case Studies vs. Full Works Archive */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-col gap-3 pb-4 border-b border-[var(--border)] sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex w-full min-w-0 flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
                   <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mr-1">
                     Display View:
                   </span>
-                  <div className="inline-flex p-1 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                  <div role="group" aria-label="Portfolio display view" className="inline-flex w-full p-1 rounded-xl bg-[var(--bg)] border border-[var(--border)] sm:w-auto">
                     <button
+                      type="button"
+                      aria-pressed={viewMode === 'case-studies'}
                       onClick={() => setViewMode('case-studies')}
-                      className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                      className={`min-h-11 min-w-0 flex-1 px-2 py-2 text-center leading-tight rounded-lg text-xs font-semibold transition-all sm:flex-initial sm:px-4 ${
                         viewMode === 'case-studies'
                           ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs'
                           : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -993,8 +1271,10 @@ export function PortfolioGallery({
                       Verified Case Studies ({visibleCaseStudies.length})
                     </button>
                     <button
+                      type="button"
+                      aria-pressed={viewMode === 'catalog-archive'}
                       onClick={() => setViewMode('catalog-archive')}
-                      className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                      className={`min-h-11 min-w-0 flex-1 px-2 py-2 text-center leading-tight rounded-lg text-xs font-semibold transition-all sm:flex-initial sm:px-4 ${
                         viewMode === 'catalog-archive'
                           ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs'
                           : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -1032,14 +1312,55 @@ export function PortfolioGallery({
                 </div>
               </div>
 
+              <div className="space-y-3 sm:hidden">
+                {viewMode === 'catalog-archive' && (
+                  <label className="block">
+                    <span className="sr-only">Search catalog by SKU, material, or title</span>
+                    <input
+                      type="search"
+                      value={catalogSearch}
+                      onChange={(event) => setCatalogSearch(event.target.value)}
+                      placeholder="Search SKU, material, title..."
+                      className="min-h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-hidden focus:border-[var(--accent)]"
+                    />
+                  </label>
+                )}
+                <div className="flex items-center justify-between gap-3">
+                  <p role="status" aria-live="polite" className="text-xs text-[var(--text-muted)]">
+                    {portfolioResultCount} {viewMode === 'case-studies' ? 'case studies' : 'products'}
+                  </p>
+                  <button
+                    type="button"
+                    aria-expanded={isMobileFiltersOpen}
+                    aria-controls="portfolio-filter-drawer"
+                    aria-label={`Open ${isDivisionScoped && primaryCatalog ? `${primaryCatalog.label} ` : ''}filters${activeFilterCount ? `, ${activeFilterCount} active` : ''}`}
+                    onClick={() => setIsMobileFiltersOpen(true)}
+                    className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]"
+                  >
+                    <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                      <path d="M3 5h14M5.5 10h9M8 15h4" strokeLinecap="round" />
+                    </svg>
+                    Filters
+                    {activeFilterCount > 0 && (
+                      <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[10px] text-[var(--accent-ink)]">
+                        {activeFilterCount}
+                      </span>
+                    )}
+                  </button>
+                </div>
+              </div>
+
               {/* Division Selector */}
-              <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="hidden space-y-5 border-t border-[var(--border)] pt-4 sm:block">
+              {!isDivisionScoped && (
+                <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
                     Division:
                   </span>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div role="group" aria-label="Filter by division" className="flex flex-wrap gap-1.5">
                     <button
+                      aria-pressed={selectedDivision === 'all'}
                       onClick={() => {
                         setSelectedDivision('all');
                         setCatalogSubcategory('all');
@@ -1053,6 +1374,7 @@ export function PortfolioGallery({
                       All Divisions
                     </button>
                     <button
+                      aria-pressed={selectedDivision === 'branding'}
                       onClick={() => {
                         setSelectedDivision('branding');
                         setCatalogSubcategory('all');
@@ -1066,6 +1388,7 @@ export function PortfolioGallery({
                       Branding &amp; Merchandise
                     </button>
                     <button
+                      aria-pressed={selectedDivision === 'signage'}
                       onClick={() => {
                         setSelectedDivision('signage');
                         setCatalogSubcategory('all');
@@ -1079,6 +1402,7 @@ export function PortfolioGallery({
                       Signage &amp; Fabrication
                     </button>
                     <button
+                      aria-pressed={selectedDivision === 'awards'}
                       onClick={() => {
                         setSelectedDivision('awards');
                         setCatalogSubcategory('all');
@@ -1094,16 +1418,18 @@ export function PortfolioGallery({
                   </div>
                 </div>
               </div>
+              )}
 
               {/* Secondary Filter: Sector (for Case Studies) OR Subcategory & Search (for Catalog Archive) */}
               {viewMode === 'case-studies' ? (
-                <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[var(--border)]">
+                <div role="group" aria-label="Filter case studies by industry sector" className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[var(--border)]">
                   <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mr-2">
                     Industry Sector:
                   </span>
                   {SECTOR_FILTERS.map((sec) => (
                     <button
                       key={sec}
+                      aria-pressed={selectedSector === sec}
                       onClick={() => setSelectedSector(sec)}
                       className={`px-3 py-1 rounded text-[11px] font-mono transition-all ${
                         selectedSector === sec
@@ -1119,13 +1445,14 @@ export function PortfolioGallery({
                 <div className="space-y-3 pt-3 border-t border-[var(--border)]">
                   {/* Search input + Subcategory filter pills */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div role="group" aria-label="Filter catalog by category" className="flex flex-wrap items-center gap-1.5">
                       <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mr-2">
                         Category:
                       </span>
                       {currentSubcategories.map((cat) => (
                         <button
                           key={cat.slug}
+                          aria-pressed={catalogSubcategory === cat.slug}
                           onClick={() => setCatalogSubcategory(cat.slug)}
                           className={`px-3 py-1 rounded text-[11px] font-mono transition-all ${
                             catalogSubcategory === cat.slug
@@ -1138,25 +1465,96 @@ export function PortfolioGallery({
                       ))}
                     </div>
 
-                    <div className="relative w-full sm:w-64 shrink-0">
+                    <div className="relative w-full shrink-0 sm:w-64">
                       <input
                         type="text"
                         value={catalogSearch}
                         onChange={(e) => setCatalogSearch(e.target.value)}
                         placeholder="Search SKU, material, title..."
-                        className="w-full px-3 py-1.5 text-xs rounded-lg bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-hidden focus:border-[var(--accent)] font-mono"
+                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] py-1.5 pl-3 pr-10 text-xs font-mono text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-hidden focus:border-[var(--accent)]"
                       />
                       {catalogSearch && (
                         <button
+                          type="button"
                           onClick={() => setCatalogSearch('')}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
+                          aria-label="Clear catalog search"
+                          className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-soft)] hover:text-[var(--text)]"
                         >
-                          ✕
+                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                            <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+                          </svg>
                         </button>
                       )}
                     </div>
                   </div>
                 </div>
+              )}
+              </div>
+
+              {isMobileFiltersOpen && createPortal(
+                <div
+                  className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:hidden"
+                  onMouseDown={(event) => {
+                    if (event.target === event.currentTarget) setIsMobileFiltersOpen(false);
+                  }}
+                >
+                  <div
+                    id="portfolio-filter-drawer"
+                    data-filter-dialog
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="portfolio-filter-title"
+                    className="flex max-h-[85dvh] w-full flex-col rounded-t-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
+                  >
+                    <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
+                      <div>
+                        <h2 id="portfolio-filter-title" className="font-display text-lg font-bold text-[var(--text)]">
+                          {isDivisionScoped && primaryCatalog ? `${primaryCatalog.label} filters` : 'Filters'}
+                        </h2>
+                        <p className="text-xs text-[var(--text-muted)]">
+                          {portfolioResultCount} {viewMode === 'case-studies' ? 'case studies' : 'products'} found
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        data-filter-dialog-close
+                        aria-label="Close filters"
+                        onClick={() => setIsMobileFiltersOpen(false)}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-soft)] hover:text-[var(--text)]"
+                      >
+                        <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                          <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5">
+                      {renderFilterOptions()}
+                    </div>
+                    <div className="flex items-center gap-3 border-t border-[var(--border)] bg-[var(--surface)] px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                      <button
+                        type="button"
+                        disabled={activeFilterCount === 0}
+                        onClick={() => {
+                          setSelectedDivision(resolvedInitial);
+                          setSelectedSector('All Sectors');
+                          setCatalogSubcategory('all');
+                          setCatalogSearch('');
+                        }}
+                        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text)] transition-colors hover:bg-[var(--bg-soft)] disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        Clear all
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setIsMobileFiltersOpen(false)}
+                        className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-[var(--accent)] px-4 text-sm font-bold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+                      >
+                        Show {portfolioResultCount} results
+                      </button>
+                    </div>
+                  </div>
+                </div>,
+                document.body
               )}
             </div>
           </Reveal>
@@ -1164,13 +1562,32 @@ export function PortfolioGallery({
 
         {/* ── 1. CASE STUDIES GRID VIEW ───────────────────────────────── */}
         {viewMode === 'case-studies' ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {visibleCaseStudies.map((item, i) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {visibleCaseStudies.length === 0 ? (
+              <div
+                role="status"
+                className="card-surface col-span-full rounded-2xl border border-[var(--border)] px-6 py-12 text-center"
+              >
+                <p className="mb-4 text-sm text-[var(--text-muted)]">
+                  No case studies match these filters.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedDivision(resolvedInitial);
+                    setSelectedSector('All Sectors');
+                  }}
+                  className="btn-secondary inline-flex min-h-11 items-center justify-center"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : visibleCaseStudies.map((item, i) => {
               const isBranding = item.division === 'branding';
               const accentTone = isBranding ? '#c8960c' : item.division === 'awards' ? '#9B2345' : '#0070f3';
 
               return (
-                <Reveal key={item.title} delay={(i % 3) * 100}>
+                <Reveal key={item.title} delay={(i % 3) * 100} className="min-w-0">
                   <div className="card-surface group rounded-[var(--radius-lg)] p-3 border border-[var(--border)] hover:border-[var(--accent)]/40 transition-all duration-300 h-full flex flex-col justify-between shadow-md">
                     <div>
                       {/* Visual Card */}
@@ -1210,7 +1627,7 @@ export function PortfolioGallery({
 
                     {/* Card Footer: Metrics & Specs Trigger */}
                     <div className="px-2 pt-4 border-t border-[var(--border)] mt-2">
-                      <div className="grid grid-cols-2 gap-2 text-xs mb-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-4">
                         <div>
                           <span className="font-mono text-[9px] text-[var(--text-muted)] uppercase block">
                             Volume
@@ -1232,16 +1649,19 @@ export function PortfolioGallery({
                       <div className="flex items-center justify-between gap-2">
                         <button
                           onClick={() => setActiveModalProject(item)}
-                          className="text-xs font-semibold text-[var(--accent)] hover:underline flex items-center gap-1"
+                          className="inline-flex min-h-11 items-center text-xs font-semibold text-[var(--accent)] hover:underline gap-1"
                         >
-                          Technical Spec Sheet <span>→</span>
+                          Technical Spec Sheet
+                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                            <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
                         </button>
 
                         <Link
                           href={`/book?brand=${item.division || brand.id}&service=${encodeURIComponent(
                             item.title
                           )}`}
-                          className="btn-secondary text-[11px] font-mono py-1 px-3 rounded"
+                          className="btn-secondary inline-flex min-h-11 items-center text-[11px] font-mono py-1 px-3 rounded"
                         >
                           Quote This
                         </Link>
@@ -1287,9 +1707,11 @@ export function PortfolioGallery({
                       <div className="card-surface rounded-xl p-3 border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 flex flex-col justify-between h-full group shadow-xs">
                         <div>
                           {/* Image Container */}
-                          <div
+                          <button
+                            type="button"
+                            aria-label={`View ${item.title} product details`}
                             onClick={() => setActiveCatalogModalItem(item)}
-                            className="relative aspect-square w-full rounded-lg overflow-hidden bg-[var(--bg-soft)] border border-[var(--border)] mb-3 cursor-pointer group-hover:opacity-95"
+                            className="relative aspect-square w-full rounded-lg overflow-hidden bg-[var(--bg-soft)] border border-[var(--border)] mb-3 p-0 text-left cursor-pointer group-hover:opacity-95"
                           >
                             <Image
                               src={item.image}
@@ -1298,30 +1720,35 @@ export function PortfolioGallery({
                               className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
                               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                             />
-                            <div className="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-black/70 text-white backdrop-blur-xs">
+                            <span aria-hidden="true" className="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-black/70 text-white backdrop-blur-xs">
                               {item.badge}
-                            </div>
-                            <div className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                              Zoom ↗
-                            </div>
-                          </div>
+                            </span>
+                            <span aria-hidden="true" className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                              View details
+                              <svg viewBox="0 0 16 16" className="ml-1 inline h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5">
+                                <circle cx="7" cy="7" r="4.25" />
+                                <path d="m10.25 10.25 3 3" strokeLinecap="round" />
+                              </svg>
+                            </span>
+                          </button>
 
                           {/* SKU & Category */}
                           <div className="flex items-center justify-between gap-1 mb-1">
                             <span className="font-mono text-[10px] font-bold text-[var(--text-muted)]">
                               {item.sku}
                             </span>
-                            <span
-                              className="font-mono text-[9px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded"
-                              style={{ color: divColor, backgroundColor: `${divColor}15` }}
-                            >
-                              {item.division}
-                            </span>
+                            {!isDivisionScoped && (
+                              <span
+                                className="font-mono text-[9px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded"
+                                style={{ color: divColor, backgroundColor: `${divColor}15` }}
+                              >
+                                {item.division}
+                              </span>
+                            )}
                           </div>
 
                           <h4
-                            onClick={() => setActiveCatalogModalItem(item)}
-                            className="font-display text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2 cursor-pointer mb-2 leading-snug"
+                            className="font-display text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2 mb-2 leading-snug"
                           >
                             {item.title}
                           </h4>
@@ -1330,7 +1757,8 @@ export function PortfolioGallery({
                           <ul className="space-y-1 mb-3 text-[10px] text-[var(--text-muted)] font-mono">
                             {item.specs.slice(0, 2).map((sp, sIdx) => (
                               <li key={sIdx} className="truncate">
-                                ▪ {sp}
+                                <span aria-hidden="true" className="mr-1.5 inline-block h-1 w-1 rounded-full bg-current align-middle" />
+                                {sp}
                               </li>
                             ))}
                           </ul>
@@ -1358,7 +1786,7 @@ export function PortfolioGallery({
                               <button
                                 type="button"
                                 onClick={() => addBrandingProductToCart(item)}
-                                className="min-h-10 rounded-lg border border-[var(--border)] px-2 text-[11px] font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
+                                className="min-h-11 rounded-lg border border-[var(--border)] px-2 text-[11px] font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
                               >
                                 Add to cart
                               </button>
@@ -1371,18 +1799,24 @@ export function PortfolioGallery({
                                 )}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex min-h-10 items-center justify-center rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
+                                className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
                                 style={{ backgroundColor: divColor }}
                               >
-                                Get a quote ↗
+                                Get a quote
+                                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                                  <path d="M6 3h7v7m0-7L5 11" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
                               </a>
                             ) : (
                               <Link
                                 href={quoteHref}
-                                className="flex min-h-10 items-center justify-center rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
+                                className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
                                 style={{ backgroundColor: divColor }}
                               >
-                                Get a quote →
+                                Get a quote
+                                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                                  <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
                               </Link>
                             )}
                           </div>
@@ -1399,7 +1833,13 @@ export function PortfolioGallery({
         {/* ── Detailed Modal Spec Sheet (Case Studies) ─────────────────── */}
         {activeModalProject && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-            <div className="bg-[var(--surface)] border-2 border-[var(--accent)] rounded-[var(--radius-lg)] max-w-2xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative">
+            <div
+              data-portfolio-dialog
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-details-title"
+              className="bg-[var(--surface)] border-2 border-[var(--accent)] rounded-[var(--radius-lg)] max-w-2xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative"
+            >
               <div className="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-[var(--border)]">
                 <div>
                   <span
@@ -1415,15 +1855,20 @@ export function PortfolioGallery({
                   >
                     {activeModalProject.category} · {activeModalProject.sector}
                   </span>
-                  <h3 className="font-display text-2xl text-[var(--text)] font-bold">
+                  <h3 id="project-details-title" className="font-display text-2xl text-[var(--text)] font-bold">
                     {activeModalProject.title}
                   </h3>
                 </div>
                 <button
                   onClick={() => setActiveModalProject(null)}
-                  className="p-2 rounded-lg bg-[var(--bg-soft)] text-[var(--text)] hover:bg-[var(--border)] text-sm font-bold"
+                  type="button"
+                  aria-label="Close project details"
+                  data-portfolio-modal-close
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-[var(--bg-soft)] text-[var(--text)] hover:bg-[var(--border)]"
                 >
-                  ✕
+                  <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+                  </svg>
                 </button>
               </div>
 
@@ -1452,7 +1897,7 @@ export function PortfolioGallery({
                     <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] mb-3">
                       Engineering &amp; Material Specifications
                     </h4>
-                    <div className="grid sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {activeModalProject.specs.map((sp) => (
                         <div
                           key={sp.label}
@@ -1468,7 +1913,7 @@ export function PortfolioGallery({
                   </div>
                 )}
 
-                <div className="grid grid-cols-3 gap-3 p-4 rounded-lg bg-[var(--bg-soft)] border border-[var(--border)] text-xs font-mono">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-lg bg-[var(--bg-soft)] border border-[var(--border)] text-xs font-mono">
                   <div>
                     <span className="text-[10px] text-[var(--text-muted)] block">Total Units</span>
                     <strong className="text-[var(--text)]">{activeModalProject.volume}</strong>
@@ -1497,9 +1942,12 @@ export function PortfolioGallery({
                     href={`/book?brand=${activeModalProject.division || brand.id}&service=${encodeURIComponent(
                       activeModalProject.title
                     )}`}
-                    className="btn-primary text-xs font-semibold py-2.5 px-6"
+                    className="btn-primary inline-flex items-center gap-2 text-xs font-semibold py-2.5 px-6"
                   >
-                    Configure Similar Order in TouchDesk <span>→</span>
+                    Configure Similar Order in TouchDesk
+                    <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </Link>
                 </div>
               </div>
@@ -1510,25 +1958,36 @@ export function PortfolioGallery({
         {/* ── Catalog Item Zoom Modal ───────────────────────────────── */}
         {activeCatalogModalItem && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-            <div className="bg-[var(--surface)] border-2 border-[var(--border)] rounded-2xl max-w-2xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative">
+            <div
+              data-portfolio-dialog
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="catalog-item-title"
+              className="bg-[var(--surface)] border-2 border-[var(--border)] rounded-2xl max-w-2xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative"
+            >
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
                   <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-bold block mb-1">
                     {activeCatalogModalItem.sku} · {activeCatalogModalItem.category}
                   </span>
-                  <h3 className="font-display text-2xl text-[var(--text)] font-bold">
+                  <h3 id="catalog-item-title" className="font-display text-2xl text-[var(--text)] font-bold">
                     {activeCatalogModalItem.title}
                   </h3>
                 </div>
                 <button
                   onClick={() => setActiveCatalogModalItem(null)}
-                  className="p-2 rounded-lg bg-[var(--bg-soft)] text-[var(--text)] hover:bg-[var(--border)] text-sm font-bold"
+                  type="button"
+                  aria-label="Close catalog item details"
+                  data-portfolio-modal-close
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-[var(--bg-soft)] text-[var(--text)] hover:bg-[var(--border)]"
                 >
-                  ✕
+                  <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+                  </svg>
                 </button>
               </div>
 
-              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-black/40 border border-[var(--border)] mb-5">
+              <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-black/40 border border-[var(--border)] mb-5">
                 <Image
                   src={activeCatalogModalItem.image}
                   alt={activeCatalogModalItem.title}
@@ -1595,14 +2054,20 @@ export function PortfolioGallery({
                         rel="noopener noreferrer"
                         className="btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-semibold"
                       >
-                        Get a quote ↗
+                        Get a quote
+                        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                          <path d="M6 3h7v7m0-7L5 11" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                       </a>
                     ) : (
                       <Link
                         href={`/book?brand=${activeCatalogModalItem.division}&service=${encodeURIComponent(`${activeCatalogModalItem.title} (SKU: ${activeCatalogModalItem.sku})`)}`}
                         className="btn-primary flex items-center gap-2 px-6 py-2.5 text-xs font-semibold"
                       >
-                        Get a quote →
+                        Get a quote
+                        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                          <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                       </Link>
                     )}
                   </div>
@@ -1630,7 +2095,10 @@ export function PortfolioGallery({
             </Reveal>
 
             <Reveal delay={100}>
-              <FastQuoteWidget initialBrand={brand.id === 'signage' ? 'signage' : 'branding'} />
+              <FastQuoteWidget
+                initialBrand={brand.id === 'signage' ? 'signage' : 'branding'}
+                showDivisionSelector={false}
+              />
             </Reveal>
           </div>
         )}

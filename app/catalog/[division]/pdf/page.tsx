@@ -146,12 +146,12 @@ export default function DivisionCatalogPdfPage() {
   return (
     <div className="min-h-screen bg-white text-neutral-900 font-sans antialiased selection:bg-neutral-200 print:bg-white print:text-black">
       {/* ── TOP ACTION BAR (Hidden when printing) ───────────────── */}
-      <div className="print:hidden sticky top-0 z-50 bg-neutral-950 text-white px-4 sm:px-8 py-3 shadow-lg border-b border-neutral-800">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+      <div className="print:hidden lg:sticky lg:top-[71px] z-40 bg-neutral-950 text-white px-4 sm:px-8 py-2 sm:py-3 shadow-lg border-b border-neutral-800">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:gap-4">
+          <div className="order-1 flex items-center gap-3">
             <Link
               href={division === 'signage' ? '/signage' : division === 'branding' ? '/branding' : '/portfolio'}
-              className="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs text-neutral-300 transition-colors"
+              className="inline-flex min-h-11 items-center rounded-lg bg-neutral-800 px-3 text-xs text-neutral-300 transition-colors hover:bg-neutral-700"
             >
               ← Back to Platform
             </Link>
@@ -161,12 +161,17 @@ export default function DivisionCatalogPdfPage() {
           </div>
 
           {/* Category Filter Pills (Screen view only) */}
-          <div className="hidden lg:flex items-center gap-1 overflow-x-auto text-xs py-1">
+          <div
+            role="group"
+            aria-label="Filter catalog by category"
+            className="order-3 flex w-full min-w-0 items-center gap-1 overflow-x-auto py-1 text-xs scrollbar-none lg:order-none lg:w-auto lg:flex-1"
+          >
             {meta.categories.map((cat) => (
               <button
                 key={cat.slug}
                 onClick={() => setActiveCategory(cat.slug)}
-                className={`px-3 py-1 rounded-full font-mono transition-colors ${
+                aria-pressed={activeCategory === cat.slug}
+                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-3 font-mono transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                   activeCategory === cat.slug
                     ? 'bg-white text-black font-semibold'
                     : 'bg-neutral-900 text-neutral-400 hover:text-white'
@@ -177,19 +182,19 @@ export default function DivisionCatalogPdfPage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="order-2 flex items-center gap-2">
             <a
               href={whatsappQuoteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-emerald-500"
             >
               <span>Request Custom RFQ</span>
               <span>↗</span>
             </a>
             <button
               onClick={handlePrint}
-              className="px-5 py-2 rounded-lg bg-white text-black hover:bg-neutral-200 text-xs font-bold flex items-center gap-2 transition-colors shadow-md"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-5 text-xs font-bold text-black shadow-md transition-colors hover:bg-neutral-200"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -225,7 +230,7 @@ export default function DivisionCatalogPdfPage() {
             <div className="text-left sm:text-right font-mono text-xs text-neutral-600 border-l sm:border-l-0 sm:border-r-0 pl-4 sm:pl-0 border-neutral-300">
               <div className="font-bold text-neutral-950">{meta.refCode}</div>
               <div>Issue Date: November 2026</div>
-              <div>KRA ETR Compliant · Certificate of Origin</div>
+              <div>Specifications and pricing are confirmed by quotation</div>
               <div className="text-[11px] text-neutral-500">Park Towers, Utalii St / Enterprise Rd Workshop, Nairobi</div>
             </div>
           </div>
@@ -233,31 +238,31 @@ export default function DivisionCatalogPdfPage() {
           {/* Credential Indicators */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-4 border-t border-neutral-200 text-xs font-mono">
             <div>
-              <span className="text-neutral-500 block text-[10px] uppercase">Direct Sourcing</span>
-              <span className="font-semibold text-neutral-900">100% In-House Nairobi Fabrication</span>
+              <span className="text-neutral-500 block text-[10px] uppercase">Product Details</span>
+              <span className="font-semibold text-neutral-900">Confirmed per selected item</span>
             </div>
             <div>
               <span className="text-neutral-500 block text-[10px] uppercase">Compliance</span>
-              <span className="font-semibold text-neutral-900">DOSH / KenHA / County Approved</span>
+              <span className="font-semibold text-neutral-900">Requirements assessed per project</span>
             </div>
             <div>
-              <span className="text-neutral-500 block text-[10px] uppercase">Catalog Volume</span>
-              <span className="font-semibold text-neutral-900">{meta.items.length} Production Standards</span>
+              <span className="text-neutral-500 block text-[10px] uppercase">Catalog Items</span>
+              <span className="font-semibold text-neutral-900">{meta.items.length} Listed Items</span>
             </div>
             <div>
               <span className="text-neutral-500 block text-[10px] uppercase">Fulfillment</span>
-              <span className="font-semibold text-neutral-900">47 Counties &amp; East Africa</span>
+              <span className="font-semibold text-neutral-900">14+ Counties in Kenya</span>
             </div>
           </div>
         </header>
 
         {/* Catalog Items Grid */}
         <section>
-          <div className="flex items-center justify-between mb-6 pb-2 border-b border-neutral-300">
-            <h2 className="text-base font-bold uppercase tracking-wider text-neutral-900 font-mono">
+          <div className="mb-6 flex flex-col items-start gap-2 border-b border-neutral-300 pb-2 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="font-mono text-sm font-bold uppercase tracking-wider text-neutral-900 sm:text-base">
               // Product &amp; Installation Index ({filteredItems.length} Items Listed)
             </h2>
-            <span className="text-xs text-neutral-500 font-mono">
+            <span className="font-mono text-xs text-neutral-500 sm:text-right">
               * Indicative baseline rates · Volume discounts apply on orders above 50 units
             </span>
           </div>
@@ -333,7 +338,7 @@ export default function DivisionCatalogPdfPage() {
             <div>Branding · Signage · Awards · Corporate Gifting</div>
           </div>
           <div className="text-left sm:text-right text-[11px]">
-            <div>Tenders &amp; Inquiries: info@touchlineltd.co.ke | +254 700 000 000</div>
+            <div>Tenders &amp; Inquiries: info@touchlineltd.co.ke | +254 700 485400</div>
             <div>Official Quotations Valid for 30 Days from Issue</div>
           </div>
         </footer>

@@ -28,6 +28,51 @@ export default function BookPage({ searchParams }: { searchParams?: { brand?: st
       : 'branding';
 
   const brand = getBrand(effectiveBrandId);
+  const isSignage = brand.id === 'signage';
+
+  const trustItems = [
+    {
+      label: 'Response within 24h',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      ),
+    },
+    {
+      label: isSignage ? 'Free site visit' : 'Product guidance',
+      icon: isSignage ? (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z" />
+          <path d="M3.5 12 12 16.5l8.5-4.5M3.5 16.5 12 21l8.5-4.5" />
+        </svg>
+      ),
+    },
+    {
+      label: 'Detailed quotation',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
+          <path d="M14 3.5V8h4M9 12h6M9 16h6" />
+        </svg>
+      ),
+    },
+    {
+      label: 'No obligation',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <path d="m12 3 7 3v5c0 4.5-2.9 7.8-7 10-4.1-2.2-7-5.5-7-10V6l7-3Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      ),
+    },
+  ];
 
   return (
     <section className="relative min-h-screen overflow-hidden">
@@ -43,33 +88,39 @@ export default function BookPage({ searchParams }: { searchParams?: { brand?: st
           <div className="mb-16 max-w-3xl">
             <div className="flex items-center gap-3 mb-6">
               <span className="line-accent" />
+              <span className="text-mono-label text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
+                {isSignage ? 'Signage enquiry' : 'Branding enquiry'}
+              </span>
             </div>
 
             <h1 className="text-display text-4xl md:text-6xl mb-6 text-balance">
-              Let&apos;s build something <span className="accent-word">together.</span>
+              Plan your <span className="accent-word">{isSignage ? 'signage' : 'branding'}</span> project.
             </h1>
 
             <p className="text-editorial-lg max-w-2xl">
-              Tell us what you need — whether it&apos;s 50 branded tote bags or a 12-site signage rollout.
-              We&apos;ll review your specs and get back to you within one working day.
+              {isSignage
+                ? 'Share the site, sign type and installation scope. Our team will review your brief and get back to you within 24 hours.'
+                : 'Share the products, quantities and branding requirements. Our team will review your brief and get back to you within 24 hours.'}
             </p>
           </div>
         </Parallax>
 
         {/* Trust strip */}
-        <div className="flex flex-wrap gap-8 mb-16 pb-8 border-b border-[var(--border)]">
-          {[
-            { icon: '⚡', label: 'Response within 24h' },
-            { icon: '🎯', label: 'Free site visit' },
-            { icon: '📋', label: 'Detailed quotation' },
-            { icon: '🔒', label: 'No obligation' },
-          ].map((item) => (
-            <div key={item.label} className="flex items-center gap-2">
-              <span className="text-lg">{item.icon}</span>
-              <span className="text-mono-label text-[9px]">{item.label}</span>
-            </div>
+        <ul
+          aria-label="What to expect"
+          className="mb-16 grid grid-cols-2 gap-x-4 gap-y-4 border-b border-[var(--border)] pb-8 sm:flex sm:flex-wrap sm:gap-x-8"
+        >
+          {trustItems.map((item) => (
+            <li key={item.label} className="flex min-w-0 items-center gap-3">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/5 text-[var(--accent)]">
+                {item.icon}
+              </span>
+              <span className="text-mono-label text-[10px] font-medium tracking-wide sm:text-[11px]">
+                {item.label}
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
 
         {/* Form */}
         <BookingFormWrapper brand={brand} />

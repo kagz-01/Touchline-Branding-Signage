@@ -68,7 +68,7 @@ export const BRANDS: Record<'branding' | 'signage', BrandConfig> = {
     heroSub:
       "From tote bags to tender-scale rollouts — we source, brand and deliver the merchandise that gets your name into people's hands. And keeps it there.",
     about:
-      'Touchline Branding sources and brands promotional products — bags, apparel, drinkware, stationery, tech accessories and more — for companies, campaigns and tenders across Kenya. We manage the sourcing, the branding process and the delivery, so you get one finished product instead of a dozen loose ends.',
+        'Touchline Branding sources and brands promotional products — bags, apparel, drinkware, stationery, tech accessories and more — for companies, campaigns and tenders across 14+ counties in Kenya. We manage the sourcing, the branding process and the delivery, so you get one finished product instead of a dozen loose ends.',
     serviceCategories: [
       {
         name: 'Apparel & Textiles',
@@ -108,9 +108,9 @@ export const BRANDS: Record<'branding' | 'signage', BrandConfig> = {
       },
       {
         name: 'Tender-Scale Sourcing',
-        description: 'Bulk sourcing and fulfilment for county, corporate and NGO tenders — tracked from quote to delivery.',
+        description: 'Bulk sourcing and delivery planning for county, corporate and NGO tenders — scoped from quote to handover.',
         services: [
-          { name: 'County & Government Tenders', description: 'Full tender fulfilment with documentation, compliance, and deadline management.', bestFor: 'County governments, public institutions' },
+          { name: 'County & Government Tenders', description: 'Tender support, sourcing, documentation, and delivery planning for public institutions.', bestFor: 'County governments, public institutions' },
           { name: 'Corporate Bulk Orders', description: 'Large-scale branded merchandise for corporate events, launches, and staff programs.', bestFor: 'Corporates, banks, telcos' },
           { name: 'NGO & Donor Programmes', description: 'Branded items for field programs, awareness campaigns, and distribution.', bestFor: 'NGOs, UN agencies, donor-funded projects' },
         ]
@@ -154,10 +154,7 @@ export const BRANDS: Record<'branding' | 'signage', BrandConfig> = {
         image_url: '/images/branding/branding-hero.webp',
       },
     ],
-    testimonials: [
-      { quote: 'They handled everything from sourcing to delivery ahead of a tight tender deadline. We never had to chase a single vendor ourselves.', name: 'James Mwangi', role: 'Procurement Lead, County Government' },
-      { quote: 'Consistent quality across every reorder, which matters when your staff wear the brand every single day.', name: 'Amina Hassan', role: 'Operations Manager, Logistics Company' }
-    ],
+    testimonials: [],
     crossSell: {
       headline: 'Need signage too?',
       body: 'Vehicle branding, signboards, wayfinding and fabrication — Touchline Signage handles the physical, built side of your brand.',
@@ -280,10 +277,7 @@ export const BRANDS: Record<'branding' | 'signage', BrandConfig> = {
         image_url: '/images/signage/signage-hero.webp',
       },
     ],
-    testimonials: [
-      { quote: 'The fascia signs across all our branches finally look like one company. Installation was tidy and on schedule at every site.', name: 'Peter Odhiambo', role: 'Facilities Manager, Retail Chain' },
-      { quote: 'They came out for the site visit, measured everything properly, and the fit was exact on install day.', name: 'Grace Wanjiru', role: 'Office Manager, Corporate Client' }
-    ],
+    testimonials: [],
     crossSell: {
       headline: 'Need branded merchandise too?',
       body: 'Apparel, bags, drinkware and promo items — Touchline Branding handles the wearable, giveable side of your brand.',

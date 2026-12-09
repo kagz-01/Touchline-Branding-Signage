@@ -129,7 +129,7 @@ export function SignageViewingCalculator() {
           <label className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-widest block mb-3">
             Viewing Scenario
           </label>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid keep-cols grid-cols-2 md:grid-cols-4 gap-3">
             {VIEWING_SCENARIOS.map((scenario, i) => (
               <button
                 key={scenario.name}
@@ -265,7 +265,7 @@ export function SignageViewingCalculator() {
       <Reveal>
         <div className="glass rounded-[var(--radius-lg)] p-6">
           <h4 className="font-display text-lg mb-4 text-[var(--text)]">Quick Reference</h4>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid keep-cols grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { distance: '5-10m', height: '5-10cm', use: 'Shopfront' },
               { distance: '10-30m', height: '10-20cm', use: 'Mall entrance' },

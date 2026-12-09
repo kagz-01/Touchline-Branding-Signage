@@ -730,7 +730,7 @@ body {
   overflow: hidden;
 }
 
-.parallax-slow {
+.parallax-content {
   will-change: transform;
   transition: transform 0.1s linear;
 }
@@ -1156,5 +1156,19 @@ h2.font-display,
 
   .client-marquee-clone {
     display: none !important;
+  }
+}
+
+@media print {
+  .glass-nav,
+  .gradient-bg,
+  .noise-overlay,
+  .fab-whatsapp,
+  nav[aria-label="Primary mobile navigation"] {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0 !important;
   }
 }

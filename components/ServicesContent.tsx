@@ -59,7 +59,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
 
               <Reveal delay={160}>
                 <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
-                  From precision Tajima embroidery on 240 GSM pique polos to industrial safety PPE and nationwide tender merchandise rollouts. Explore our technical capabilities, test fabrics in our lab specifier, and calculate bulk factory pricing.
+                  From precision Tajima embroidery on 240 GSM pique polos to industrial safety PPE and multi-county tender merchandise rollouts. Explore our technical capabilities, test fabrics in our lab specifier, and calculate bulk factory pricing.
                 </p>
               </Reveal>
 
@@ -86,16 +86,16 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
               <Reveal delay={280}>
                 <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border)] max-w-xl">
                   <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">100K+</span>
-                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Monthly Unit Throughput</span>
+                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">Bulk Runs</span>
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Capacity Scoped to Order</span>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">47 Counties</span>
-                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Scheduled Drop Logistics</span>
+                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">14+ Counties</span>
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Touchline Projects Reached</span>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">KRA / DOSH</span>
-                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Full Tender Compliant</span>
+                    <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--text)]">Tender Support</span>
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium leading-tight block">Bid-Specific Documentation</span>
                   </div>
                 </div>
               </Reveal>
@@ -135,7 +135,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                       Tajima 12-Needle Embroidery
                     </div>
                     <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[var(--accent)] text-[var(--accent-ink)] font-mono text-[10px] font-bold">
-                      80+ Wash Endurance
+                      Wash Durability Varies by Method
                     </div>
                   </div>
 
@@ -271,7 +271,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                 <div className="flex flex-wrap gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
                   <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Tajima Embroidery</span>
                   <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Pre-Shrunk</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">80+ Wash Lifespan</span>
+                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Care and wash guidance by method</span>
                 </div>
               </div>
             </div>
@@ -286,7 +286,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
               />
               <div className="pt-2">
                 <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider block mb-1">
-                  DOSH / OSHA Compliant
+                  Reflective Safety Apparel
                 </span>
                 <h3 className="font-display text-xl text-[var(--text)] font-semibold mb-2">
                   Heavy Industrial Workwear & Reflective PPE
@@ -338,18 +338,18 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
               />
               <div className="pt-2">
                 <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider block mb-1">
-                  100k+ Units Scale
+                  Bulk-Order Projects
                 </span>
                 <h3 className="font-display text-xl text-[var(--text)] font-semibold mb-2">
                   Promotional Event Kits & Tender Merchandise
                 </h3>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
-                  Full delegate kits, satin woven lanyards, heavy canvas shopper totes, water-resistant umbrellas, and mass distribution marketing collateral across 47 counties.
+                  Full delegate kits, satin woven lanyards, heavy canvas shopper totes, water-resistant umbrellas, and marketing collateral for projects across 14+ counties.
                 </p>
                 <div className="flex flex-wrap gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
                   <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">High-Speed Automated Screen</span>
                   <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Staggered Delivery</span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">KRA ETR Compliant</span>
+                  <span className="px-2 py-0.5 rounded bg-[var(--bg-soft)]">Itemized Quotations</span>
                 </div>
               </div>
             </div>
@@ -435,13 +435,13 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
           <Reveal>
             <div className="text-center mb-12">
               <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
-                Nationwide Logistics Engine
+                Multi-county Delivery Planning
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
                 Turnaround & <span className="grad-text">County Delivery Scheduler</span>
               </h2>
               <p className="text-lead max-w-2xl mx-auto">
-                Select your county and production batch to calculate guaranteed delivery dates and pre-production sample milestones.
+                Select a destination region and batch size for an indicative production and transit timeline. Confirm availability and dates with your quote.
               </p>
             </div>
           </Reveal>
@@ -611,7 +611,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
           </Reveal>
 
           <Reveal delay={100}>
-            <FastQuoteWidget initialBrand="branding" />
+            <FastQuoteWidget initialBrand="branding" showDivisionSelector={false} />
           </Reveal>
         </div>
       </section>

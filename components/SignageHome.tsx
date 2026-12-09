@@ -4,7 +4,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
-import { getBrand } from '@/config/brands';
 import {
   HOT_PRODUCTS_KE,
   GLOBAL_TRENDS_2026,
@@ -27,13 +26,13 @@ const SIGNAGE_HERO_SLIDES: HeroSlide[] = [
     category: 'Commercial Facade Architecture',
     badge: 'Flagship Commercial',
     specs: '0.8-1.2mm SS304 Returns · 3mm Diffusing Acrylic Face',
-    floatingChipTop: { text: 'IP67 Samsung SMD LEDs (6,500K)' },
+    floatingChipTop: { text: 'LED module options specified per project' },
     floatingCardBottom: {
       tag: 'CNC FIBER LASER CUTTING',
       headline: 'Architectural Channel Letters',
-      detail: 'KenHA & County Structural Permit Approved',
+      detail: 'Site permit requirements assessed per project',
     },
-    statPill: '50,000h Lifespan',
+    statPill: 'Component ratings confirmed per specification',
   },
   {
     image: '/images/signage/architectural-fabric-lightbox.webp',
@@ -47,7 +46,7 @@ const SIGNAGE_HERO_SLIDES: HeroSlide[] = [
       headline: 'Ultra-Slim LED Lightbox Fascia',
       detail: 'Quick-Access Modular Front Face System',
     },
-    statPill: 'Zero Hotspots',
+    statPill: 'Lighting options by specification',
   },
   {
     image: '/images/signage/highway-monolith-pylon.webp',
@@ -55,11 +54,11 @@ const SIGNAGE_HERO_SLIDES: HeroSlide[] = [
     category: 'Structural Landmark',
     badge: 'High-Rise Highway',
     specs: 'Galvanized Structural Steel Chassis · 4mm ACP Cladding',
-    floatingChipTop: { text: '120 km/h Gust Certified' },
+    floatingChipTop: { text: 'Wind-load design scoped to site' },
     floatingCardBottom: {
       tag: 'STRUCTURAL STEEL CHASSIS',
       headline: 'Freestanding Entry Monolith',
-      detail: 'Visible from 250+ Meters Road Approach',
+      detail: 'Viewing distance assessed for each location',
     },
     statPill: 'Engineered Base',
   },
@@ -69,13 +68,13 @@ const SIGNAGE_HERO_SLIDES: HeroSlide[] = [
     category: 'Transit Media at Scale',
     badge: 'Logistics Fleet',
     specs: 'Premium Cast PVC with Micro Air-Release · UV Overlaminate',
-    floatingChipTop: { text: '3-5 Year Kenya UV Warranty' },
+    floatingChipTop: { text: 'Vinyl options and care by product' },
     floatingCardBottom: {
-      tag: '100% KNIFELESS TAPE',
+      tag: 'VEHICLE FINISH ASSESSMENT',
       headline: 'Commercial Fleet Rebrand',
-      detail: 'Zero OEM Clearcoat or Paint Damage',
+      detail: 'Finish suitability assessed before application',
     },
-    statPill: 'Clean Removal',
+    statPill: 'Removal depends on finish and application',
   },
 ];
 
@@ -103,8 +102,6 @@ const IlluminationGuide = dynamic(
   }
 );
 
-const brand = getBrand('signage');
-
 /* ------------------------------------------------------------------ */
 /* Data Definitions                                                   */
 /* ------------------------------------------------------------------ */
@@ -127,13 +124,13 @@ const SIGN_SYSTEMS: SignSystemCategory[] = [
     badge: 'Flagship Commercial',
     subtitle: 'High-Impact Brand Identity',
     description:
-      'Individually fabricated 3D letters with stainless steel or aluminum returns and acrylic faces. Powered by high-efficiency IP67 Samsung LED modules for brilliant, uniform illumination day and night.',
+      'Individually fabricated 3D letters with stainless steel or aluminum returns and acrylic faces. LED module models and ingress ratings are specified for each project.',
     photoSrc: '/images/signage/3d-channel-letters.webp',
     specs: [
       { label: 'Face Material', value: '3mm Cast Acrylic (Diffusing)' },
       { label: 'Returns / Housing', value: '0.8-1.2mm SS304 or Powdered AL' },
-      { label: 'Illumination', value: 'IP67 Samsung SMD 2835 LEDs (6500K / RGB)' },
-      { label: 'Lifespan', value: '50,000+ Operating Hours (5+ Yrs)' },
+      { label: 'Illumination', value: 'LED module and ingress rating confirmed per project' },
+      { label: 'Service Life', value: 'Manufacturer rating varies by selected component' },
     ],
     applications: ['Corporate Headquarters', 'Bank Branches', 'Retail Flagships', 'Hospital Entrances'],
   },
@@ -143,7 +140,7 @@ const SIGN_SYSTEMS: SignSystemCategory[] = [
     badge: 'Seamless Illumination',
     subtitle: 'Modern Clean Geometry',
     description:
-      'Engineered aluminum sign cabinets featuring edge-lit or backlit LED arrays with vibrant tension fabric or UV-stable poly fronts. Precision-cut and sealed against dust, rain, and insects.',
+      'Aluminum sign cabinets featuring edge-lit or backlit LED arrays with tension fabric or poly fronts. Enclosure and weather-sealing specifications are selected for the installation environment.',
     photoSrc: '/images/signage/architectural-fabric-lightbox.webp',
     specs: [
       { label: 'Frame Extrusion', value: 'Heavy-Gauge Anodized Aluminum' },
@@ -159,7 +156,7 @@ const SIGN_SYSTEMS: SignSystemCategory[] = [
     badge: 'Flagship Retail & Corporate',
     subtitle: 'High-Impact Street Visibility',
     description:
-      'Engineered architectural building facades combining fire-rated aluminum composite panel cladding, precision-fabricated 3D acrylic lettering, and waterproof perimeter LED wash.',
+      'Architectural building facades combining aluminum composite panel cladding, 3D acrylic lettering, and perimeter LED lighting specified for the installation.',
     photoSrc: '/images/signage/3d-acrylic-facade.webp',
     specs: [
       { label: 'Cladding Material', value: 'Fire-Retardant 4mm PVDF Aluminum Composite' },
@@ -175,13 +172,13 @@ const SIGN_SYSTEMS: SignSystemCategory[] = [
     badge: 'Structural Landmark',
     subtitle: 'Visible from 150+ Meters',
     description:
-      'Freestanding multi-tenant pylon signs and corporate entry monuments anchored with reinforced concrete footings. Engineered to KenHA clearance standards and coastal/rift valley wind gust specifications.',
+      'Freestanding multi-tenant pylon signs and corporate entry monuments. Structural design, clearances, and permit requirements are assessed for each site.',
     photoSrc: '/images/signage/highway-monolith-pylon.webp',
     specs: [
       { label: 'Chassis Structure', value: 'Hot-Dip Galvanized Structural Steel' },
       { label: 'Cladding Material', value: 'Aluminum Composite Panel (ACP) 4mm' },
-      { label: 'Wind Load Rating', value: 'Engineered for up to 120 km/h gusts' },
-      { label: 'Permit Readiness', value: 'KenHA & County Structural CAD Drawings' },
+      { label: 'Wind Loads', value: 'Assessed for the project site' },
+      { label: 'Permits', value: 'Requirements confirmed for the location' },
     ],
     applications: ['Petrol Stations', 'Commercial Business Parks', 'Hotel Entrances', 'Industrial Complexes'],
   },
@@ -197,20 +194,20 @@ const SIGNAGE_STEPS = [
   {
     num: '02',
     title: 'Structural CAD & Engineering',
-    desc: 'We generate production-accurate CAD drawings, wind-load calculations, electrical schematics, and county permit approval packs.',
-    tech: 'SolidWorks / AutoCAD · KenHA Specs',
+    desc: 'Project drawings, structural calculations, and electrical plans are scoped to the site and applicable approval requirements.',
+    tech: 'Project-specific drawings and specifications',
   },
   {
     num: '03',
     title: 'CNC Precision Fabrication',
-    desc: 'Fabricated in our Nairobi workshop using fiber laser cutting, automated channel letter bending, and 48-hour continuous LED burn-in testing.',
-    tech: 'Fiber Laser · 48H LED Burn-In',
+    desc: 'Fabrication methods, component checks, and finishing are confirmed against the approved project specification.',
+    tech: 'Fabrication and checks by project scope',
   },
   {
     num: '04',
-    title: 'Certified Rigging & Install',
-    desc: 'Safe installation by certified riggers using boom lifts and scaffold rigs. Complete wiring, sealing, and safety sign-off.',
-    tech: 'DOSH Safety · 3-Year Guarantee',
+    title: 'Rigging & Installation',
+    desc: 'Installation method, access equipment, wiring, and safety requirements are confirmed for each site.',
+    tech: 'Installation and warranty terms confirmed per project',
   },
 ];
 
@@ -220,8 +217,8 @@ const VEHICLE_COMPARISON = [
     fullWrap: 'KES 45,000 - 70,000',
     halfWrap: 'KES 25,000 - 35,000',
     impressions: '35,000 / day',
-    lifespan: '3-5 years',
-    bestFor: 'Corporate sales fleets, Uber/taxi branding, executive vehicles',
+    lifespan: 'Varies by vinyl, exposure, and care',
+    bestFor: 'Corporate sales fleets, taxi branding, executive vehicles',
     coverage: '~14 - 18 m²',
   },
   {
@@ -229,7 +226,7 @@ const VEHICLE_COMPARISON = [
     fullWrap: 'KES 65,000 - 95,000',
     halfWrap: 'KES 35,000 - 48,000',
     impressions: '50,000 / day',
-    lifespan: '3-5 years',
+    lifespan: 'Varies by vinyl, exposure, and care',
     bestFor: 'Field engineering teams, agro-chemical & telecom support vehicles',
     coverage: '~20 - 26 m²',
   },
@@ -238,7 +235,7 @@ const VEHICLE_COMPARISON = [
     fullWrap: 'KES 75,000 - 110,000',
     halfWrap: 'KES 40,000 - 55,000',
     impressions: '65,000 / day',
-    lifespan: '3-5 years',
+    lifespan: 'Varies by vinyl, exposure, and care',
     bestFor: 'Express courier services, bakery & FMCG distribution, catering vans',
     coverage: '~24 - 32 m²',
   },
@@ -247,8 +244,8 @@ const VEHICLE_COMPARISON = [
     fullWrap: 'KES 95,000 - 160,000',
     halfWrap: 'KES 50,000 - 75,000',
     impressions: '80,000 / day',
-    lifespan: '3-5 years',
-    bestFor: 'Manufacturing logistics, beverage distribution, nationwide routes',
+    lifespan: 'Varies by vinyl, exposure, and care',
+    bestFor: 'Manufacturing logistics, beverage distribution, multi-region routes',
     coverage: '~35 - 50 m²',
   },
   {
@@ -256,13 +253,11 @@ const VEHICLE_COMPARISON = [
     fullWrap: 'KES 140,000 - 240,000',
     halfWrap: 'KES 75,000 - 110,000',
     impressions: '100,000+ / day',
-    lifespan: '3-5 years',
-    bestFor: 'National transport saccos, corporate shuttles, school bus branding',
+    lifespan: 'Varies by vinyl, exposure, and care',
+    bestFor: 'Public transport operators, corporate shuttles, school bus branding',
     coverage: '~60 - 85 m²',
   },
 ];
-
-const TESTIMONIALS = brand.testimonials;
 
 /* ------------------------------------------------------------------ */
 /* SignageHome Component                                               */
@@ -323,7 +318,7 @@ export function SignageHome() {
 
               <Reveal delay={120}>
                 <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-4 sm:mb-6 max-w-xl text-balance">
-                  From high-rise 3D illuminated channel letters in Nairobi&apos;s CBD to highway pylon signs and corporate vehicle fleet wraps across Kenya. Fabricated in-house, engineered to KenHA & OSHA standards.
+                From high-rise 3D illuminated channel letters in Nairobi&apos;s CBD to highway pylon signs and corporate vehicle fleet wraps. Touchline projects have reached 14+ counties; specifications are scoped to each site and installation.
                 </p>
               </Reveal>
 
@@ -344,31 +339,31 @@ export function SignageHome() {
                 </div>
               </Reveal>
 
-              {/* Verified Trust Metrics */}
+              {/* Service details */}
               <Reveal delay={280} className="w-full">
                 <div className="grid keep-cols grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-white/10 w-full max-w-lg">
                   <div>
-                    <div className="font-display text-2xl lg:text-3xl font-bold text-white">500+</div>
+                    <div className="font-display text-2xl lg:text-3xl font-bold text-white">14+</div>
                     <div className="font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-wider">
-                      Sites Installed
+                      Counties Reached
                     </div>
                   </div>
                   <div>
-                    <div className="font-display text-2xl lg:text-3xl font-bold text-[#38bdf8]">100%</div>
+                    <div className="font-display text-2xl lg:text-3xl font-bold text-[#38bdf8]">Site-Specific</div>
                     <div className="font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-wider">
-                      In-House Fab
+                      Design Scope
                     </div>
                   </div>
                   <div>
-                    <div className="font-display text-2xl lg:text-3xl font-bold text-white">IP67</div>
+                    <div className="font-display text-2xl lg:text-3xl font-bold text-white">By System</div>
                     <div className="font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-wider">
-                      Weatherproof
+                      Component Specs
                     </div>
                   </div>
                   <div>
-                    <div className="font-display text-2xl lg:text-3xl font-bold text-[#38bdf8]">3-5 Yrs</div>
+                    <div className="font-display text-2xl lg:text-3xl font-bold text-[#38bdf8]">In Quote</div>
                     <div className="font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-wider">
-                      Warranty
+                      Warranty Terms
                     </div>
                   </div>
                 </div>
@@ -443,7 +438,7 @@ export function SignageHome() {
                 </h2>
               </div>
               <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl md:justify-self-end">
-                Fabricated in our Nairobi workshop with CNC fiber lasers, automated channel bending, and structural KenHA &amp; DOSH safety compliance.
+                Fabrication methods and structural requirements are scoped to each project and installation site.
               </p>
             </div>
           </Reveal>
@@ -498,7 +493,7 @@ export function SignageHome() {
             <div className="p-8 rounded-2xl bg-gradient-to-r from-neutral-900 via-neutral-900 to-neutral-800 text-white border border-[#0070f3]/30 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0070f3]/20 text-[#38bdf8] font-mono text-xs uppercase tracking-widest font-semibold mb-3">
-                  83 Verified Signage Systems
+                  Signage Project Gallery
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
                   Explore the Signage Portfolio
@@ -545,7 +540,7 @@ export function SignageHome() {
                 </h2>
               </div>
               <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
-                From laser site measurements to structural rigging by certified DOSH technicians.
+                From site measurements to installation planning based on project requirements.
               </p>
             </div>
           </Reveal>
@@ -591,13 +586,18 @@ export function SignageHome() {
           </Reveal>
 
           {/* Vehicle selector tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div
+            role="group"
+            aria-label="Select vehicle type for wrap estimates"
+            className="grid keep-cols grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center gap-2 mb-10"
+          >
             {VEHICLE_COMPARISON.map((v, idx) => (
               <button
                 key={v.type}
+                type="button"
                 onClick={() => setActiveVehicle(idx)}
                 aria-pressed={activeVehicle === idx}
-                className={`inline-flex min-h-11 items-center justify-center px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all ${
+                className={`inline-flex min-h-11 w-full min-w-0 items-center justify-center px-3 py-2 rounded-full text-center text-xs leading-tight font-mono tracking-wider uppercase transition-all lg:w-auto lg:px-4 ${
                   activeVehicle === idx
                     ? 'bg-[#0070f3] text-white font-bold shadow-md'
                     : 'bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[#0070f3]'
@@ -698,7 +698,7 @@ export function SignageHome() {
             </div>
           </Reveal>
           <div className="max-w-3xl mx-auto">
-            <FastQuoteWidget initialBrand="signage" />
+            <FastQuoteWidget initialBrand="signage" showDivisionSelector={false} />
           </div>
         </div>
       </section>

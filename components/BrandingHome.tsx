@@ -15,7 +15,7 @@ import { ZoneDetector } from './ZoneDetector';
 import { BrandingROICalculator } from './BrandingROICalculator';
 import { TenderComplianceChecker } from './TenderComplianceChecker';
 import { FastQuoteWidget } from './FastQuoteWidget';
-import type { HeroSlide } from './DivisionHeroShowcase';
+import { DivisionHeroShowcase, type HeroSlide } from './DivisionHeroShowcase';
 
 const brand = getBrand('branding');
 
@@ -30,7 +30,7 @@ const BRANDING_HERO_SLIDES: HeroSlide[] = [
     floatingCardBottom: {
       tag: 'HIGH-DENSITY EMBROIDERY',
       headline: '20,000-Stitch Precision Crest',
-      detail: '80+ Industrial Laundry Wash Cycles',
+      detail: 'Wash durability depends on garment and care',
     },
     statPill: 'Zero Collar Curling',
   },
@@ -46,7 +46,7 @@ const BRANDING_HERO_SLIDES: HeroSlide[] = [
       headline: 'Mirror Chrome Stainless Inscription',
       detail: 'Custom High-Density Foam Cutout Inlay',
     },
-    statPill: '3-5 Days Turnaround',
+    statPill: 'Lead time confirmed per order',
   },
   {
     image: '/images/branding/gift-tech-hydration-set.webp',
@@ -58,7 +58,7 @@ const BRANDING_HERO_SLIDES: HeroSlide[] = [
     floatingCardBottom: {
       tag: 'MATTE POWDER COATING',
       headline: 'Laser-Etched Minimalist Branding',
-      detail: 'CE / RoHS Certified Wireless Base',
+      detail: 'Wireless base specifications confirmed per product',
     },
     statPill: 'Zero Scratch-Off',
   },
@@ -66,15 +66,15 @@ const BRANDING_HERO_SLIDES: HeroSlide[] = [
     image: '/images/branding/apparel-staff-uniform.webp',
     title: 'Tender-Scale Staff & Industrial Apparel',
     category: 'Institutional Procurement',
-    badge: 'DOSH / OSHA Compliant',
-    specs: '280-340 GSM Cotton Twill + EN471 Class 2 Reflective Band',
-    floatingChipTop: { text: '100% KRA Tax Compliant' },
+    badge: 'High-Visibility Workwear',
+    specs: 'Cotton twill and reflective band options; specifications confirmed per order',
+    floatingChipTop: { text: 'Tender documentation scoped per bid' },
     floatingCardBottom: {
       tag: 'TENDER FULFILLMENT',
-      headline: 'Up to 50,000 Units Staggered Supply',
-      detail: 'County & NGO Certified Batch Testing',
+      headline: 'Bulk Orders & Staggered Delivery',
+      detail: 'Quality checks and delivery plans scoped per project',
     },
-    statPill: 'Milestone Dispatch',
+    statPill: 'Delivery plan confirmed per order',
   },
 ];
 
@@ -86,7 +86,7 @@ const BRANDING_STEPS = [
   {
     num: '01',
     title: 'Raw Material Selection',
-    desc: 'Commercial-grade cotton, durable poly-blends, and certified double-wall drinkware. No flimsy stock.',
+    desc: 'Commercial-grade cotton, durable poly-blends, and double-wall drinkware options. Product specifications are confirmed per order.',
   },
   {
     num: '02',
@@ -109,7 +109,7 @@ const COMPARISON_DATA = [
   {
     method: 'Screen Printing',
     bestFor: 'T-shirts, tote bags, and flat textiles in large batches',
-    durability: '★★★★☆ (High — 50+ washes with proper cure)',
+    durability: 'Depends on fabric, ink, and care; request a sample test',
     cost: 'Most economical for 50+ units',
     turnaround: '3 - 5 business days',
     minQty: '50 units minimum',
@@ -119,7 +119,7 @@ const COMPARISON_DATA = [
   {
     method: 'Computerized Embroidery',
     bestFor: 'Executive polos, caps, corporate fleece jackets, and uniform crests',
-    durability: '★★★★★ (Permanent — outlasts the garment itself)',
+    durability: 'Depends on thread, garment, and care',
     cost: 'Medium (priced per 1,000 stitches)',
     turnaround: '4 - 7 business days',
     minQty: '10 units minimum',
@@ -129,7 +129,7 @@ const COMPARISON_DATA = [
   {
     method: 'Direct-to-Film (DTF)',
     bestFor: 'Full-color photographic graphics, complex gradients, and dark fabrics',
-    durability: '★★★★☆ (High stretch elasticity, wash-fast)',
+    durability: 'Depends on transfer, fabric, and care',
     cost: 'Medium (no screen setup fees)',
     turnaround: '2 - 3 business days',
     minQty: '1 unit (ideal for samples & short runs)',
@@ -139,7 +139,7 @@ const COMPARISON_DATA = [
   {
     method: 'Dye Sublimation',
     bestFor: 'Sportswear, cycling jerseys, performance dri-fit, and flags',
-    durability: '★★★★★ (Permanent — zero feel, never peels or cracks)',
+    durability: 'Depends on fabric blend and care',
     cost: 'Medium',
     turnaround: '5 - 7 business days',
     minQty: '10 units minimum',
@@ -154,8 +154,27 @@ export function BrandingHome() {
   const [activeToolTab, setActiveToolTab] = useState<'roi' | 'tender'>('roi');
 
   useEffect(() => {
-    const t = setInterval(() => setHeroIdx((i) => (i + 1) % BRANDING_HERO_SLIDES.length), 4500);
-    return () => clearInterval(t);
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    const syncSlideTimer = () => {
+      if (desktopQuery.matches && timer === null) {
+        timer = setInterval(
+          () => setHeroIdx((index) => (index + 1) % BRANDING_HERO_SLIDES.length),
+          4500
+        );
+      } else if (!desktopQuery.matches && timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    syncSlideTimer();
+    desktopQuery.addEventListener('change', syncSlideTimer);
+    return () => {
+      if (timer !== null) clearInterval(timer);
+      desktopQuery.removeEventListener('change', syncSlideTimer);
+    };
   }, []);
 
   return (
@@ -195,7 +214,7 @@ export function BrandingHome() {
                 Bidhaa zinazobeba jina lako kwa uzuri.
               </p>
               <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-8 max-w-md">
-                Executive embroidered uniforms, corporate gift kits, and tender-scale apparel rollouts — sourced, branded, inspected, and delivered across all 47 counties. Zero middlemen.
+                Executive embroidered uniforms, corporate gift kits, and tender-scale apparel rollouts — sourced, branded, inspected, and delivered to projects in 14+ counties. One team from sourcing through delivery.
               </p>
             </Reveal>
 
@@ -216,19 +235,28 @@ export function BrandingHome() {
               </div>
             </Reveal>
 
+            <Reveal delay={240} className="w-full lg:hidden">
+              <DivisionHeroShowcase
+                division="branding"
+                accentColor="#c8960c"
+                glowColor="#e6af2e"
+                slides={BRANDING_HERO_SLIDES}
+              />
+            </Reveal>
+
             <Reveal delay={260}>
               <div className="grid keep-cols grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 pt-6 border-t border-white/10">
+                <div>
+                  <div className="font-display text-2xl sm:text-3xl text-[#d4a017] font-bold">14+</div>
+                  <div className="text-[10px] text-neutral-500 font-mono uppercase tracking-wider mt-0.5">Counties Reached</div>
+                </div>
                 <div>
                   <div className="font-display text-2xl sm:text-3xl text-[#d4a017] font-bold">500+</div>
                   <div className="text-[10px] text-neutral-500 font-mono uppercase tracking-wider mt-0.5">Items Sourced</div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl sm:text-3xl text-[#d4a017] font-bold">4-Day</div>
-                  <div className="text-[10px] text-neutral-500 font-mono uppercase tracking-wider mt-0.5">Avg Turnaround</div>
-                </div>
-                <div>
-                  <div className="font-display text-2xl sm:text-3xl text-[#d4a017] font-bold">47</div>
-                  <div className="text-[10px] text-neutral-500 font-mono uppercase tracking-wider mt-0.5">Counties Served</div>
+                  <div className="font-display text-2xl sm:text-3xl text-[#d4a017] font-bold">Quoted</div>
+                  <div className="text-[10px] text-neutral-500 font-mono uppercase tracking-wider mt-0.5">Project Lead Times</div>
                 </div>
               </div>
             </Reveal>
@@ -288,7 +316,7 @@ export function BrandingHome() {
               { href: '#services', label: 'Sourcing Domains' },
               { href: '#pipeline', label: 'Production Pipeline' },
               { href: '#methods', label: 'Print Methods' },
-              { href: '#roi-calculator', label: 'ROI Calculator', accent: true },
+              { href: '#roi-calculator', label: 'Reach Estimator', accent: true },
               {
                 href: '#roi-calculator',
                 label: 'Tender Checker',
@@ -339,7 +367,7 @@ export function BrandingHome() {
                 </h2>
               </div>
               <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl md:justify-self-end">
-                Everything is manufactured and quality-checked under direct supervision in Kenya. Zero subcontracting ambiguity.
+                Product sourcing, branding, quality checks, and delivery are scoped to each order.
               </p>
             </div>
           </Reveal>
@@ -456,10 +484,10 @@ export function BrandingHome() {
                   </div>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Tender-Scale Procurement</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-                    Large-scale uniform and supply rollouts for County Governments, NGOs, financial institutions, and nationwide campaigns.
+                    Large-scale uniform and supply rollouts for County Governments, NGOs, financial institutions, and multi-county campaigns.
                   </p>
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {['100% KRA Tax Compliant', 'Certificate of Origin', 'Quality Batch Testing', 'Milestone Delivery'].map((spec) => (
+                    {['Tender-specific documentation', 'Product specifications', 'Quality checks by order', 'Delivery plan by order'].map((spec) => (
                       <span key={spec} className="text-xs font-mono px-2.5 py-1 rounded bg-[var(--bg-soft)] text-[var(--text)] border border-[var(--border)]">
                         {spec}
                       </span>
@@ -558,19 +586,24 @@ export function BrandingHome() {
                 </h2>
               </div>
               <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
-                Direct comparison of durability, minimum orders, turnaround, and best use cases for Kenya&apos;s commercial market.
+                Compare minimum orders, typical costs and turnaround, durability, and the best use for each method.
               </p>
             </div>
           </Reveal>
 
           {/* Method selector tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div
+            role="group"
+            aria-label="Select a branding method"
+            className="flex flex-wrap justify-center gap-2 mb-10"
+          >
             {COMPARISON_DATA.map((item, idx) => (
               <button
                 key={item.method}
+                type="button"
                 onClick={() => setActiveComparison(idx)}
                 aria-pressed={activeComparison === idx}
-                className={`inline-flex min-h-11 items-center justify-center px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all ${
+                className={`inline-flex min-h-11 items-center justify-center px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                   activeComparison === idx
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold shadow-md'
                     : 'bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--accent)]'
@@ -592,16 +625,21 @@ export function BrandingHome() {
                   {COMPARISON_DATA[activeComparison].method}
                 </h3>
               </div>
-              <span className="font-mono text-xs text-[var(--text-muted)] bg-[var(--bg-soft)] px-3 py-1.5 rounded-full border border-[var(--border)]">
-                {COMPARISON_DATA[activeComparison].minQty}
-              </span>
+              <div className="flex flex-wrap gap-2 md:justify-end">
+                <span className="font-mono text-xs text-[var(--text-muted)] bg-[var(--bg-soft)] px-3 py-1.5 rounded-full border border-[var(--border)]">
+                  {COMPARISON_DATA[activeComparison].minQty}
+                </span>
+                <span className="font-mono text-xs text-[var(--text-muted)] bg-[var(--bg-soft)] px-3 py-1.5 rounded-full border border-[var(--border)]">
+                  {COMPARISON_DATA[activeComparison].cost}
+                </span>
+              </div>
             </div>
 
             <p className="text-base text-[var(--text)] leading-relaxed mb-8">
               {COMPARISON_DATA[activeComparison].technique}
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
                 <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">BEST APPLICATION</span>
                 <span className="text-sm font-semibold text-[var(--text)]">
@@ -627,6 +665,9 @@ export function BrandingHome() {
                 </span>
               </div>
             </div>
+            <p className="mt-6 text-xs text-[var(--text-muted)]">
+              Minimums, cost guidance, and turnaround are indicative; confirm them against your artwork and order details.
+            </p>
           </div>
         </div>
       </section>
@@ -666,7 +707,7 @@ export function BrandingHome() {
                     : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[#c8960c]/50 hover:text-[var(--text)]'
                 }`}
               >
-                Merchandise ROI &amp; Reach
+                Reach &amp; Cost Estimate
               </button>
               <button
                 onClick={() => setActiveToolTab('tender')}
@@ -695,6 +736,17 @@ export function BrandingHome() {
       {/* ── 7. KENYA CLIMATE ZONE SELECTOR ────────────────────────── */}
       <section id="climate-zones" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
+          <div className="mb-8 max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] block mb-2 font-semibold">
+              Climate-aware merchandise
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl text-[var(--text)] text-balance mb-3">
+              Choose products built for local conditions
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+              See how heat, humidity, rain, and everyday wear can affect branded apparel, gifts, and finishes.
+            </p>
+          </div>
           <ZoneDetector />
         </div>
       </section>
@@ -718,7 +770,7 @@ export function BrandingHome() {
             </div>
           </Reveal>
           <div className="max-w-3xl mx-auto">
-            <FastQuoteWidget initialBrand="branding" />
+            <FastQuoteWidget initialBrand="branding" showDivisionSelector={false} />
           </div>
         </div>
       </section>
