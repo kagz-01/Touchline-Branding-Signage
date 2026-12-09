@@ -89,8 +89,8 @@ export function BrandingCartDrawer({
             <ul className="flex-1 space-y-3 overflow-y-auto p-4">
               {items.map((item) => (
                 <li key={item.id} className="flex gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[var(--bg-soft)]">
-                    <Image src={item.image} alt={item.title} fill sizes="80px" className="object-cover" />
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-white">
+                    <Image src={item.image} alt={item.title} fill sizes="80px" className="object-contain p-1" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-2 text-sm font-semibold text-[var(--text)]">{item.title}</p>

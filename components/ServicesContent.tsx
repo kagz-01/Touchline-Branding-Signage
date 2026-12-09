@@ -186,13 +186,18 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                   </div>
 
                   {/* High Res Product Specimen with Technical Badges */}
-                  <div className="relative rounded-xl overflow-hidden border border-[var(--border)] group">
+                  <button
+                    type="button"
+                    aria-label={`View ${BRANDING_CAPABILITIES[0].title} details`}
+                    onClick={() => setActiveCapability(BRANDING_CAPABILITIES[0])}
+                    className="relative block w-full rounded-xl overflow-hidden border border-[var(--border)] bg-white p-0 text-left group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                  >
                     <Image
                       src="/images/branding/apparel-executive-polo.webp"
                       alt="Touchline Executive Corporate Polo Specimen"
                       width={600}
                       height={420}
-                      className="w-full h-64 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-64 sm:h-72 object-contain"
                       priority
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
@@ -207,7 +212,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                     <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[var(--accent)] text-[var(--accent-ink)] font-mono text-[10px] font-bold">
                       Wash Durability Varies by Method
                     </div>
-                  </div>
+                  </button>
 
                   {/* Production Blueprint Specs Breakdown */}
                   <div className="space-y-2 pt-1">
