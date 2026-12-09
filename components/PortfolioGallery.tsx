@@ -1520,7 +1520,7 @@ export function PortfolioGallery({
                         data-filter-dialog-close
                         aria-label="Close filters"
                         onClick={() => setIsMobileFiltersOpen(false)}
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-soft)] hover:text-[var(--text)]"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full p-0 text-[var(--text-muted)] hover:bg-[var(--bg-soft)] hover:text-[var(--text)]"
                       >
                         <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                           <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
