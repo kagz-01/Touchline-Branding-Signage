@@ -22,29 +22,29 @@ const brand = getBrand('branding');
 const BRANDING_HERO_SLIDES: HeroSlide[] = [
   {
     image: '/images/branding/apparel-executive-polo.webp',
-    title: 'Executive Heavyweight Pique Polo',
+    title: 'Executive Piqué Polo',
     category: 'Corporate Staff Uniform',
-    badge: '240 GSM Combed Cotton',
-    specs: 'Pre-Shrunk Heavy Pique Knit · Anti-Curl Ribbed Collar',
-    floatingChipTop: { text: 'Tajima 12-Needle Embroidery' },
+    badge: 'Fabric weight confirmed per style',
+    specs: 'Piqué knit; garment construction confirmed per style',
+    floatingChipTop: { text: 'Computerized Embroidery' },
     floatingCardBottom: {
-      tag: 'HIGH-DENSITY EMBROIDERY',
-      headline: '20,000-Stitch Precision Crest',
-      detail: 'Wash durability depends on garment and care',
+      tag: 'EMBROIDERY OPTIONS',
+      headline: 'Custom Crest Branding',
+      detail: 'Finish depends on garment, thread, and care',
     },
-    statPill: 'Zero Collar Curling',
+    statPill: 'Garment details confirmed per style',
   },
   {
     image: '/images/branding/gift-executive-vip-set.webp',
     title: 'Executive VIP Onboarding Set',
     category: 'VIP Corporate Gifting',
     badge: 'Boardroom Collection',
-    specs: 'Blind-Debossed PU Journal + Thermal Vacuum Flask + Metal Pen',
-    floatingChipTop: { text: 'Bespoke Hardbox Presentation' },
+    specs: 'Journal, drinkware, and pen options selected to brief',
+    floatingChipTop: { text: 'Presentation options available' },
     floatingCardBottom: {
-      tag: 'FIBER LASER DEEP ANNEALING',
-      headline: 'Mirror Chrome Stainless Inscription',
-      detail: 'Custom High-Density Foam Cutout Inlay',
+      tag: 'CUSTOM BRANDING OPTIONS',
+      headline: 'Engraved or Debossed Marks',
+      detail: 'Materials and finishes confirmed per product',
     },
     statPill: 'Lead time confirmed per order',
   },
@@ -52,22 +52,22 @@ const BRANDING_HERO_SLIDES: HeroSlide[] = [
     image: '/images/branding/gift-tech-hydration-set.webp',
     title: 'Modern Tech & Hydration Kit',
     category: 'Executive Lifestyle & Desk',
-    badge: '18/8 Double-Wall Steel',
-    specs: 'BPA-Free Vacuum Core + Wireless Fast Charging Station',
-    floatingChipTop: { text: '12h Hot / 24h Cold Retention' },
+    badge: 'Product specifications confirmed per item',
+    specs: 'Drinkware and tech gift options selected to brief',
+    floatingChipTop: { text: 'Options matched to your brief' },
     floatingCardBottom: {
-      tag: 'MATTE POWDER COATING',
-      headline: 'Laser-Etched Minimalist Branding',
-      detail: 'Wireless base specifications confirmed per product',
+      tag: 'PERSONALIZED FINISH OPTIONS',
+      headline: 'Branding method matched to product',
+      detail: 'Material and performance specifications confirmed per item',
     },
-    statPill: 'Zero Scratch-Off',
+    statPill: 'Specifications confirmed per product',
   },
   {
     image: '/images/branding/apparel-staff-uniform.webp',
     title: 'Tender-Scale Staff & Industrial Apparel',
     category: 'Institutional Procurement',
-    badge: 'High-Visibility Workwear',
-    specs: 'Cotton twill and reflective band options; specifications confirmed per order',
+    badge: 'Workwear options',
+    specs: 'Fabric and visibility details confirmed per order',
     floatingChipTop: { text: 'Tender documentation scoped per bid' },
     floatingCardBottom: {
       tag: 'TENDER FULFILLMENT',
@@ -86,22 +86,22 @@ const BRANDING_STEPS = [
   {
     num: '01',
     title: 'Raw Material Selection',
-    desc: 'Commercial-grade cotton, durable poly-blends, and double-wall drinkware options. Product specifications are confirmed per order.',
+    desc: 'Materials and product specifications are selected for the intended use and confirmed per order.',
   },
   {
     num: '02',
-    title: 'In-House Digitization',
-    desc: 'Your vector artwork is digitized for embroidery stitch density or separated for screen color channels.',
+    title: 'Artwork Preparation',
+    desc: 'Artwork is prepared for the selected method; digitization and color separation needs depend on the design.',
   },
   {
     num: '03',
     title: 'Precision Production',
-    desc: 'Automated embroidery machines and high-temperature DTF heat presses ensure sharp, crack-resistant finishes.',
+    desc: 'Embroidery, screen printing, and transfer options are matched to the selected garment and artwork.',
   },
   {
     num: '04',
     title: 'Final Quality Check',
-    desc: 'Counted, batch-inspected, and delivered with digital dispatch notes and sign-off confirmation.',
+    desc: 'Inspection and dispatch documentation are agreed as part of the order scope.',
   },
 ];
 
@@ -110,41 +110,41 @@ const COMPARISON_DATA = [
     method: 'Screen Printing',
     bestFor: 'T-shirts, tote bags, and flat textiles in large batches',
     durability: 'Depends on fabric, ink, and care; request a sample test',
-    cost: 'Most economical for 50+ units',
-    turnaround: '3 - 5 business days',
-    minQty: '50 units minimum',
-    colorLimit: 'Up to 6 solid Pantone colors',
-    technique: 'Plastisol or water-based inks pushed through fine tensioned mesh screens directly into fabric fibers.',
+    cost: 'Quoted by garment, artwork, and quantity',
+    turnaround: 'Confirmed per order',
+    minQty: 'Minimum confirmed per product',
+    colorLimit: 'Color capacity confirmed with artwork',
+    technique: 'A screen transfers ink onto suitable fabric; ink and color setup are confirmed for the artwork.',
   },
   {
     method: 'Computerized Embroidery',
     bestFor: 'Executive polos, caps, corporate fleece jackets, and uniform crests',
     durability: 'Depends on thread, garment, and care',
-    cost: 'Medium (priced per 1,000 stitches)',
-    turnaround: '4 - 7 business days',
-    minQty: '10 units minimum',
-    colorLimit: 'Up to 15 thread colors per design',
-    technique: 'High-density rayon and polyester threads stitched directly into heavyweight garments for a rich tactile finish.',
+    cost: 'Quoted by garment, artwork, and stitch detail',
+    turnaround: 'Confirmed per order',
+    minQty: 'Minimum confirmed per product',
+    colorLimit: 'Thread palette confirmed per design',
+    technique: 'Decorative stitching is applied to suitable garments; stitch density and thread choices depend on the design.',
   },
   {
     method: 'Direct-to-Film (DTF)',
     bestFor: 'Full-color photographic graphics, complex gradients, and dark fabrics',
     durability: 'Depends on transfer, fabric, and care',
-    cost: 'Medium (no screen setup fees)',
-    turnaround: '2 - 3 business days',
-    minQty: '1 unit (ideal for samples & short runs)',
-    colorLimit: 'Full CMYK + White ink backing',
-    technique: 'Pigment inks printed on PET film, powdered with hot-melt adhesive, and heat-fused at 160°C.',
+    cost: 'Quoted by garment, artwork, and quantity',
+    turnaround: 'Confirmed per order',
+    minQty: 'Minimum confirmed per product',
+    colorLimit: 'Full-color options confirmed from artwork',
+    technique: 'A printed transfer is heat-applied to compatible garments; suitability is confirmed per product.',
   },
   {
     method: 'Dye Sublimation',
     bestFor: 'Sportswear, cycling jerseys, performance dri-fit, and flags',
     durability: 'Depends on fabric blend and care',
-    cost: 'Medium',
-    turnaround: '5 - 7 business days',
-    minQty: '10 units minimum',
-    colorLimit: 'Unlimited edge-to-edge full color',
-    technique: 'Heat-activated dyes turn into gas under pressure, bonding molecularly with 100% polyester fibers.',
+    cost: 'Quoted by garment, artwork, and quantity',
+    turnaround: 'Confirmed per order',
+    minQty: 'Minimum confirmed per product',
+    colorLimit: 'Coverage and color confirmed per fabric',
+    technique: 'Best suited to polyester-rich textiles; fabric suitability is confirmed per garment.',
   },
 ];
 
@@ -316,21 +316,17 @@ export function BrandingHome() {
               { href: '#services', label: 'Sourcing Domains' },
               { href: '#pipeline', label: 'Production Pipeline' },
               { href: '#methods', label: 'Print Methods' },
-              { href: '#roi-calculator', label: 'Reach Estimator', accent: true },
+              { href: '#roi-calculator', label: 'Reach Estimator' },
               {
                 href: '#roi-calculator',
                 label: 'Tender Checker',
               },
-            ].map(({ href, label, accent }) => (
+            ].map(({ href, label }) => (
               <a
                 key={label}
                 href={href}
                 onClick={label === 'Tender Checker' ? () => setActiveToolTab('tender') : undefined}
-                className={`inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs ${
-                  accent
-                    ? 'bg-[#c8960c] text-[#090b0e] font-semibold hover:opacity-90'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)]'
-                }`}
+                className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)]"
               >
                 {label}
               </a>
@@ -391,10 +387,10 @@ export function BrandingHome() {
                   </div>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Apparel &amp; Uniforms</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-                    Executive polos, staff overalls, heavy cotton tees, and hoodies designed for heavy daily wear and commercial laundering.
+                    Executive polos, staff overalls, cotton tees, and hoodies. Fabric, fit, and care guidance vary by style.
                   </p>
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {['Screen Printing (1-6 colours)', 'Computerized Embroidery', 'Direct-to-Film (DTF)', 'All-Over Sublimation'].map((spec) => (
+                    {['Screen Printing', 'Computerized Embroidery', 'Direct-to-Film (DTF)', 'All-Over Sublimation'].map((spec) => (
                       <span key={spec} className="text-xs font-mono px-2.5 py-1 rounded bg-[var(--bg-soft)] text-[var(--text)] border border-[var(--border)]">
                         {spec}
                       </span>
@@ -422,7 +418,7 @@ export function BrandingHome() {
                   </div>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Executive Gifts &amp; Drinkware</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-                    Double-walled thermal flasks, matte executive notebooks, engraved metal pens, and tech accessories for VIP gifting.
+                    Drinkware, notebooks, engraved pens, and tech accessories. Available materials and specifications vary by item.
                   </p>
                   <div className="flex flex-wrap gap-2 mb-6">
                     {['UV Full-Color Print', 'Precision Laser Engraving', 'Pad Printing', 'Debossed Leatherette'].map((spec) => (
@@ -453,10 +449,10 @@ export function BrandingHome() {
                   </div>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Delegate Bags &amp; Totes</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-                    Heavy-duty natural canvas bags, executive document folders, and conference backpacks with reinforced cross-stitching.
+                    Canvas totes, document folders, and conference backpacks. Material, construction, and capacity are confirmed per product.
                   </p>
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {['320 GSM Cotton Canvas', 'Reinforced Webbing Handles', 'Zero-PVC Water-Based Print', '15kg Load Rating'].map((spec) => (
+                    {['Canvas options by order', 'Handle and reinforcement options', 'Print finish confirmed per design'].map((spec) => (
                       <span key={spec} className="text-xs font-mono px-2.5 py-1 rounded bg-[var(--bg-soft)] text-[var(--text)] border border-[var(--border)]">
                         {spec}
                       </span>
@@ -484,7 +480,7 @@ export function BrandingHome() {
                   </div>
                   <h3 className="font-display text-2xl text-[var(--text)] mb-3">Tender-Scale Procurement</h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-                    Large-scale uniform and supply rollouts for County Governments, NGOs, financial institutions, and multi-county campaigns.
+                    Uniform and supply requests for County Governments, NGOs, financial institutions, and multi-county campaigns; quantities and delivery plans are scoped per bid.
                   </p>
                   <div className="flex flex-wrap gap-2 mb-6">
                     {['Tender-specific documentation', 'Product specifications', 'Quality checks by order', 'Delivery plan by order'].map((spec) => (
