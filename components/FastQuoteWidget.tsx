@@ -84,7 +84,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
           </svg>
         </div>
         <h3 className="font-display text-2xl text-[var(--text)] mb-2">
-          Request Logged with TouchDesk
+          Quote request received
         </h3>
         <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto mb-6">
           Thank you, <span className="font-medium text-[var(--text)]">{fullName}</span>. Our team will review your brief and follow up by phone or WhatsApp to discuss scope and pricing.
@@ -120,24 +120,29 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent)] block mb-1">
-            Quote request // TouchDesk Direct
+            Project details
           </span>
           <h3 className="font-display text-2xl sm:text-3xl text-[var(--text)]">
-            Get an Initial Estimate
+            Tell us about your project
           </h3>
         </div>
 
         {/* Division Selector */}
-        <div className="inline-flex p-1 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] gap-1">
+        <div
+          role="group"
+          aria-label="Choose a service division"
+          className="inline-flex p-1 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] gap-1"
+        >
           <button
             type="button"
+            aria-pressed={division === 'branding'}
             onClick={() => {
               setDivision('branding');
               setService('');
             }}
             className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all ${
               division === 'branding'
-                ? 'bg-[#c8960c] text-white shadow font-semibold'
+              ? 'bg-[#c8960c] text-neutral-950 shadow font-semibold'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'
             }`}
           >
@@ -145,6 +150,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
           </button>
           <button
             type="button"
+            aria-pressed={division === 'signage'}
             onClick={() => {
               setDivision('signage');
               setService('');
@@ -172,7 +178,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="e.g. Samuel Mutua"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
 
@@ -186,7 +192,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="07XX XXX XXX"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
         </div>
@@ -201,7 +207,7 @@ export function FastQuoteWidget({ initialBrand = 'branding' }: FastQuoteWidgetPr
               placeholder="e.g. Apex Logistics Ltd"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
             />
           </label>
 

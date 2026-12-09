@@ -254,13 +254,16 @@ export function EcosystemInteractiveShowcase() {
       <div className="max-w-content mx-auto px-6">
         {/* Section Header */}
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div className="mb-8 grid gap-5 sm:mb-10 md:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] md:items-end md:gap-10">
             <div>
+              <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                Four divisions · one group
+              </p>
               <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)]">
                 Explore The Physical Brand Ecosystem
               </h2>
             </div>
-            <p className="text-sm text-[var(--text-muted)] max-w-md">
+            <p className="max-w-lg text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
               Explore what each team makes, how it is produced, and examples of finished work.
             </p>
           </div>
@@ -448,40 +451,40 @@ export function EcosystemInteractiveShowcase() {
             tabIndex={0}
           >
             <div className="relative mb-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:mb-10 sm:p-8">
-              <div>
-                <div>
-                  <div className="mb-2 flex items-center gap-2">
+              <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
+                <div className="min-w-0">
+                  <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span
-                      className="font-mono text-[11px] font-semibold uppercase tracking-wider"
+                      className="font-mono text-[10px] font-semibold uppercase tracking-wider sm:text-[11px]"
                       style={{ color: current.accentColor }}
                     >
                       {current.subtitle}
                     </span>
-                    <span className="text-[var(--text-muted)]">·</span>
-                    <span className="font-mono text-[11px] text-[var(--text-muted)]">{current.domain}</span>
+                    <span className="hidden text-[var(--text-muted)] sm:inline">·</span>
+                    <span className="font-mono text-[10px] text-[var(--text-muted)]">{current.domain}</span>
                   </div>
                   {activeTab === 'giftshop' ? (
-                    <div className="mb-3"><Logo brand="giftshop" className="h-10 w-auto sm:h-12" /></div>
+                    <div className="mb-3"><Logo brand="giftshop" className="h-9 w-auto sm:h-11" /></div>
                   ) : activeTab === 'awards' ? (
-                    <div className="mb-3"><Logo brand="awards" className="h-8 w-auto sm:h-10" /></div>
+                    <div className="mb-3"><Logo brand="awards" className="h-8 w-auto sm:h-9" /></div>
                   ) : (
-                    <h3 className="mb-3 font-display text-2xl text-[var(--text)] sm:text-3xl">{current.title}</h3>
+                    <h3 className="mb-3 font-display text-2xl leading-tight text-[var(--text)] sm:text-3xl">{current.title}</h3>
                   )}
-                  <p className="mb-6 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">{current.tagline}</p>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={current.url}
-                      target={current.url.startsWith('http') ? '_blank' : undefined}
-                      rel={current.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="flex min-h-11 items-center gap-1.5 rounded-xl px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-neutral-950 shadow-md transition-all hover:scale-105"
-                      style={{ backgroundColor: current.accentColor }}
-                    >
-                      Launch {current.title} <span>↗</span>
-                    </a>
-                    <span className="font-mono text-xs text-[var(--text-muted)]">Direct Division Portal</span>
-                  </div>
+                  <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">{current.tagline}</p>
                 </div>
 
+                <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-5 md:min-w-[17rem] md:flex-col md:items-end md:border-l md:border-t-0 md:pl-8 md:pt-0">
+                  <a
+                    href={current.url}
+                    target={current.url.startsWith('http') ? '_blank' : undefined}
+                    rel={current.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="flex min-h-11 items-center gap-1.5 rounded-xl px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-neutral-950 shadow-md transition-all hover:scale-105"
+                    style={{ backgroundColor: current.accentColor }}
+                  >
+                    Launch {current.title} <span>↗</span>
+                  </a>
+                  <span className="font-mono text-xs text-[var(--text-muted)]">Direct Division Portal</span>
+                </div>
               </div>
             </div>
 

@@ -133,10 +133,12 @@ export function SignageViewingCalculator() {
             {VIEWING_SCENARIOS.map((scenario, i) => (
               <button
                 key={scenario.name}
+                type="button"
                 onClick={() => {
                   setSelectedScenario(i);
                   setDistance(scenario.distance);
                 }}
+                aria-pressed={selectedScenario === i}
                 className={`p-4 rounded-[var(--radius-md)] text-left transition-all duration-300 ${
                   selectedScenario === i
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
@@ -153,11 +155,12 @@ export function SignageViewingCalculator() {
 
         {/* Distance Slider */}
         <div className="mb-8">
-          <label className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-widest block mb-3">
+          <label htmlFor="signage-viewing-distance" className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-widest block mb-3">
             Viewing Distance (meters)
           </label>
           <div className="flex items-center gap-4">
             <input
+              id="signage-viewing-distance"
               type="range"
               min="5"
               max="150"
@@ -184,8 +187,10 @@ export function SignageViewingCalculator() {
             {SIGN_TYPES.map((type, i) => (
               <button
                 key={type.name}
+                type="button"
                 onClick={() => setSelectedSignType(i)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                aria-pressed={selectedSignType === i}
+                className={`inline-flex min-h-11 items-center px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                   selectedSignType === i
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-soft)] text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--border)]'

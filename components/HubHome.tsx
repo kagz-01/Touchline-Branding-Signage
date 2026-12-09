@@ -431,16 +431,24 @@ export function HubHome() {
       {/* ── 2. PHILOSOPHY: THE PHYSICAL REALITY ───────────────────── */}
       <section className="section-py bg-[var(--bg)] border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
-          <div className="max-w-3xl">
-            <Reveal>
-              <h2 className="font-display text-3xl leading-tight text-[var(--text)] sm:text-5xl">
-                Most brands have a logo in a deck. Few command a <span className="grad-text">real presence.</span>
-              </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:mt-5 sm:text-base">
-                Your brand is shaped by the things people wear, use, and see every day. We translate your visual identity into physical touchpoints designed for everyday use.
-              </p>
-            </Reveal>
-          </div>
+          <Reveal>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:items-center lg:gap-14">
+              <div>
+                <p className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                  Brand beyond the screen
+                </p>
+                <h2 className="font-display text-3xl leading-tight text-[var(--text)] sm:text-5xl">
+                  Most brands have a logo in a deck. Few command a <span className="grad-text">real presence.</span>
+                </h2>
+              </div>
+              <div className="lg:border-l lg:border-[var(--border)] lg:pl-8 xl:pl-10">
+                <p className="text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+                  Your brand is shaped by the things people wear, use, and see every day. We translate your visual identity into physical touchpoints designed for everyday use.
+                </p>
+                <div className="mt-6 h-1 w-12 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -448,16 +456,16 @@ export function HubHome() {
       <section id="the-two-pillars" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="mb-8 flex flex-col gap-3 sm:mb-10">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                Two specialist teams
-              </span>
+            <div className="mb-8 grid gap-5 sm:mb-10 md:grid-cols-[minmax(0,1.15fr)_minmax(17rem,0.85fr)] md:items-end md:gap-10">
               <div>
+                <span className="mb-3 block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                  Two specialist teams
+                </span>
                 <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)]">
                   Explore our services
                 </h2>
               </div>
-              <p className="text-sm text-[var(--text-muted)] max-w-md">
+              <p className="max-w-lg text-sm leading-relaxed text-[var(--text-muted)] sm:text-base md:justify-self-end">
                 Browse a few real offerings from each team. Choose a division to find the services that fit your project.
               </p>
             </div>
@@ -494,7 +502,7 @@ export function HubHome() {
                     document.getElementById(`hub-service-${nextPillar}-tab`)?.focus();
                   }}
                   tabIndex={isActive ? 0 : -1}
-                  className={`min-h-11 flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`min-h-12 flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors sm:text-base ${
                     isActive ? 'text-neutral-950 shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                   }`}
                   style={isActive ? { backgroundColor: tab.color } : undefined}
@@ -537,7 +545,7 @@ export function HubHome() {
                     >
                       <div className="mb-5 flex items-center justify-between gap-2">
                         <span
-                          className="rounded-full px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-wider"
+                          className="rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
                           style={{
                             backgroundColor: `${activePillar === 'branding' ? '#c8960c' : '#0070f3'}15`,
                             color: activePillar === 'branding' ? '#c8960c' : '#0070f3',
@@ -552,11 +560,11 @@ export function HubHome() {
                       <h3 className="font-display text-lg font-semibold leading-snug text-[var(--text)]">
                         {service.name}
                       </h3>
-                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                      <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[var(--text-muted)] sm:text-sm">
                         {service.description}
                       </p>
                       {service.bestFor && (
-                        <p className="mt-auto pt-4 text-[10px] leading-relaxed text-[var(--text-muted)]">
+                        <p className="mt-auto pt-4 text-xs leading-relaxed text-[var(--text-muted)]">
                           <span className="font-semibold text-[var(--text)]">Best for: </span>
                           {service.bestFor}
                         </p>
@@ -566,7 +574,7 @@ export function HubHome() {
                 </div>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-sm text-[var(--text-muted)]">
                     Looking for something specific? Explore the full service list and details.
                   </p>
                   <Link
@@ -592,7 +600,7 @@ export function HubHome() {
       <HowItWorks />
 
       {/* ── 4.5 THE SINGLE-SOURCE PROCUREMENT ADVANTAGE (Enterprise HCI) ─ */}
-      <section className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] relative overflow-hidden">
+      <section className="section-py relative overflow-hidden border-y border-[var(--border)] bg-[var(--bg-soft)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="mb-8 flex flex-col gap-3 sm:mb-10 md:flex-row md:items-end md:justify-between md:gap-6">
@@ -604,8 +612,8 @@ export function HubHome() {
                   Built for complex rollouts
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
-                Coordinate apparel, signage, gifting, and awards while keeping specifications, procurement documents, and site handovers aligned.
+              <p className="max-w-md text-sm leading-relaxed text-[var(--text-muted)] md:text-base">
+                For procurement teams coordinating orders across product lines and departments.
               </p>
             </div>
           </Reveal>
@@ -614,12 +622,12 @@ export function HubHome() {
             {[
               {
                 title: 'Coordinated sourcing',
-                desc: 'Manage branding, signage, gifting, and awards through one procurement contact.',
+                desc: 'Source branding, signage, gifts, and awards through one procurement contact.',
                 color: '#c8960c',
               },
               {
                 title: 'Consistent brand specifications',
-                desc: 'Align approved colors, artwork, and finish requirements across products and locations.',
+                desc: 'Keep approved colors, artwork, and finishes consistent across products and sites.',
                 color: '#0070f3',
               },
               {
@@ -629,7 +637,7 @@ export function HubHome() {
               },
               {
                 title: 'Multi-site delivery planning',
-                desc: 'Plan phased deliveries and installation handovers across locations.',
+                desc: 'Coordinate phased deliveries and installation handovers across locations.',
                 color: '#9B2345',
               },
             ].map((adv) => (
@@ -647,7 +655,7 @@ export function HubHome() {
                     {adv.title}
                   </h3>
                 </div>
-                <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                <p className="text-sm leading-relaxed text-[var(--text-muted)]">
                   {adv.desc}
                 </p>
               </div>
@@ -660,12 +668,17 @@ export function HubHome() {
       <section className="section-py bg-[var(--bg)] border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                Sectors We Support
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                Branding, signage, apparel, and merchandise for teams across corporate, public-sector, retail, and logistics settings.
+            <div className="mb-8 grid gap-5 sm:mb-10 md:grid-cols-[minmax(0,1.15fr)_minmax(17rem,0.85fr)] md:items-end md:gap-10">
+              <div>
+                <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                  Who we serve
+                </p>
+                <h2 className="font-display text-3xl text-[var(--text)] sm:text-5xl">
+                  Sectors We Support
+                </h2>
+              </div>
+              <p className="max-w-lg text-sm leading-relaxed text-[var(--text-muted)] sm:text-base md:justify-self-end">
+                We match branded merchandise, signage, and delivery planning to the needs of each team.
               </p>
             </div>
           </Reveal>
@@ -674,8 +687,8 @@ export function HubHome() {
             {CLIENT_SECTORS.map((sector) => (
               <Reveal key={sector.name}>
                 <div className="h-full rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] p-4 sm:p-5">
-                  <h3 className="font-display text-base sm:text-xl text-[var(--text)] mb-2">{sector.name}</h3>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">{sector.desc}</p>
+                  <h3 className="mb-2 font-display text-base text-[var(--text)] sm:text-lg lg:text-xl">{sector.name}</h3>
+                  <p className="text-sm leading-relaxed text-[var(--text-muted)] lg:text-base">{sector.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -684,15 +697,18 @@ export function HubHome() {
       </section>
 
       {/* ── 6. QUOTE REQUEST ──────────────────────────────────────── */}
-      <section id="fast-quote" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
+      <section id="fast-quote" className="section-py !scroll-mt-32 scroll-section border-b border-[var(--border)] bg-[var(--bg-soft)] md:!scroll-mt-16">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+              <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                Start a project
+              </p>
               <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
                 Request a Quote
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                Choose Branding or Signage, select the type of work, and send your details. Our team will follow up to discuss scope and pricing.
+                Share the essentials. Our team will follow up to confirm scope, timing, and pricing.
               </p>
             </div>
           </Reveal>
@@ -703,30 +719,40 @@ export function HubHome() {
         </div>
       </section>
 
-      {/* ── 7. CLOSING CTA ────────────────────────────────────────── */}
-      <section className="section-py bg-[var(--bg)] relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] rounded-full bg-[var(--accent)] opacity-[0.04] blur-[180px]" />
-        </div>
-
-        <div className="relative z-10 max-w-content mx-auto px-6 text-center">
+      {/* ── 7. DETAILED PROJECT CTA ────────────────────────────────── */}
+      <section className="bg-[var(--bg)] py-10 sm:py-14">
+        <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <h2 className="font-display text-4xl sm:text-6xl text-[var(--text)] mb-6 max-w-3xl mx-auto leading-tight">
-              Have a tailored project in mind?
-            </h2>
-            <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-xl mx-auto mb-10">
-              For custom briefs or site requirements, share the details with our team and plan the right next step.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/book" className="btn-primary px-8 py-4 text-base font-semibold shadow-xl shadow-[var(--accent)]/15">
-                Share a Detailed Brief <span>→</span>
-              </Link>
-              <a
-                href="tel:+254700485400"
-                className="btn-secondary px-8 py-4 text-base font-semibold"
-              >
-                Call Touchline
-              </a>
+            <div className="relative grid gap-6 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+              <div
+                className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[var(--accent)] opacity-[0.06] blur-3xl"
+                aria-hidden="true"
+              />
+              <div className="relative z-10">
+                <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                  Detailed quote
+                </p>
+                <h2 className="mb-3 font-display text-2xl leading-tight text-[var(--text)] sm:text-3xl">
+                  Planning a complex rollout?
+                </h2>
+                <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+                  For tenders, installations, and multi-site work, share quantities, timelines, and site requirements in a detailed brief.
+                </p>
+              </div>
+              <div className="relative z-10 flex flex-col gap-3 sm:flex-row lg:justify-end">
+                <Link
+                  href="/book"
+                  className="btn-primary inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold shadow-lg shadow-[var(--accent)]/15"
+                >
+                  Send a Detailed Brief <span>→</span>
+                </Link>
+                <a
+                  href="tel:+254700485400"
+                  className="btn-secondary inline-flex min-h-11 items-center justify-center px-5 py-3 text-sm font-semibold"
+                >
+                  Call Touchline
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>

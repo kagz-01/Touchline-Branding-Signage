@@ -92,6 +92,10 @@ const ILLUMINATION_OPTIONS: IlluminationOption[] = [
   },
 ];
 
+const RANKED_ILLUMINATION_OPTIONS = [...ILLUMINATION_OPTIONS].sort(
+  (a, b) => b.nightScore - a.nightScore,
+);
+
 export function IlluminationGuide() {
   const [selectedHours, setSelectedHours] = useState(1);
   const [selectedOption, setSelectedOption] = useState(0);
@@ -119,7 +123,9 @@ export function IlluminationGuide() {
           {BUSINESS_HOURS.map((hours, i) => (
             <button
               key={hours.id}
+              type="button"
               onClick={() => setSelectedHours(i)}
+              aria-pressed={selectedHours === i}
               className={`p-4 rounded-[var(--radius-md)] text-left transition-all duration-300 ${
                 selectedHours === i
                   ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
@@ -149,7 +155,9 @@ export function IlluminationGuide() {
           {ILLUMINATION_OPTIONS.map((option, i) => (
             <button
               key={option.name}
+              type="button"
               onClick={() => setSelectedOption(i)}
+              aria-pressed={selectedOption === i}
               className={`p-4 rounded-[var(--radius-md)] text-left transition-all duration-300 ${
                 selectedOption === i
                   ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
@@ -216,7 +224,7 @@ export function IlluminationGuide() {
         <div className="glass rounded-[var(--radius-lg)] p-6">
           <h4 className="font-display text-lg mb-4 text-[var(--text)]">Night Visibility Score</h4>
           <div className="space-y-3">
-            {ILLUMINATION_OPTIONS.sort((a, b) => b.nightScore - a.nightScore).map((option) => (
+            {RANKED_ILLUMINATION_OPTIONS.map((option) => (
               <div key={option.name} className="flex items-center gap-4">
                 <span className={`text-sm font-medium w-40 ${
                   selectedOption === ILLUMINATION_OPTIONS.indexOf(option) ? 'text-[var(--accent)]' : 'text-[var(--text)]'

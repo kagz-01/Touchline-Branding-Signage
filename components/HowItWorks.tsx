@@ -56,11 +56,11 @@ export function HowItWorks({
 
         <div className="relative">
           <div
-            className="absolute bottom-[22px] left-[21px] top-[22px] w-px bg-[var(--border)] md:hidden"
+            className="absolute bottom-[22px] left-[21px] top-[22px] w-px bg-[var(--accent)] opacity-20 md:hidden"
             aria-hidden="true"
           />
           <div
-            className="absolute left-[16.67%] right-[16.67%] top-8 hidden h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent md:block"
+            className="absolute left-[16.67%] right-[16.67%] top-8 hidden h-px bg-[var(--accent)] opacity-20 md:block"
             aria-hidden="true"
           />
 
@@ -70,16 +70,16 @@ export function HowItWorks({
               <Reveal delay={i * 120}>
                 <div className="relative flex items-start gap-4 text-left md:block md:text-center">
                   <div className="relative z-10 mb-0 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[var(--accent)] bg-[var(--surface)] md:mx-auto md:mb-6 md:h-16 md:w-16">
-                    <span className="font-mono text-sm font-bold text-[var(--accent)]">
+                    <span className="font-mono text-sm font-bold text-[var(--accent)] md:text-base">
                       {step.number}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="mb-1 font-display text-base text-[var(--text)] md:mb-3 md:text-lg">
+                    <h3 className="mb-1 font-display text-base text-[var(--text)] md:mb-3 md:text-xl">
                       {step.title}
                     </h3>
-                    <p className="max-w-[280px] text-sm leading-relaxed text-[var(--text-muted)] md:mx-auto">
+                    <p className="max-w-[320px] text-sm leading-relaxed text-[var(--text-muted)] md:mx-auto md:text-base">
                       {step.description}
                     </p>
                   </div>

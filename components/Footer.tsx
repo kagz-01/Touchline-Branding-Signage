@@ -56,7 +56,7 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
 
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--bg-soft)]">
-      <div className="max-w-content mx-auto grid grid-cols-2 gap-6 px-6 py-10 sm:gap-10 sm:py-16 md:grid-cols-4">
+      <div className="max-w-content mx-auto grid grid-cols-2 gap-x-6 gap-y-8 px-6 py-8 sm:gap-10 sm:py-12 md:grid-cols-4 md:py-16">
         {/* Brand */}
         <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
           <div className="inline-flex self-start items-center px-3.5 py-1.5 rounded-xl bg-[#0b0e14] border border-white/10 shadow-sm">
@@ -68,16 +68,7 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
               : 'One hub for branding, signage, corporate gifts, and awards.'}
           </p>
           {/* Social links */}
-          <div className="mt-2 flex items-center gap-3">
-            <a
-              href={buildWhatsAppUrl(whatsappMsg, whatsappNumber)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              <WhatsAppIcon />
-            </a>
+          <div className="mt-1 flex items-center gap-3">
             <a
               href="https://instagram.com/touchlinekenya"
               target="_blank"
@@ -100,18 +91,18 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
         </div>
 
         {/* Services */}
-        <div>
-          <p className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Services</p>
-          <ul className="space-y-1 text-sm text-[var(--text-muted)]">
-            <li><a href={brandingUrl} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Branding — Merchandise &amp; apparel</a></li>
-            <li><a href={signageUrl} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Signage — Fabrication &amp; LED</a></li>
-            <li><a href="https://touchgiftshop.co.ke" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors" target="_blank" rel="noopener noreferrer">TouchGiftShop — Sister company, corporate gifting</a></li>
-            <li><a href={awardsUrl} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors" target="_blank" rel="noopener noreferrer">Touchline Awards — Trophies &amp; crystal plaques</a></li>
+        <div className="col-span-2 md:col-span-1">
+          <p className="mb-2 font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">Explore</p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] md:flex-col md:gap-x-0">
+            <li><a href={brandingUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">Branding &amp; apparel</a></li>
+            <li><a href={signageUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">Signage &amp; fabrication</a></li>
+            <li><a href="https://touchgiftshop.co.ke" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]" target="_blank" rel="noopener noreferrer">Corporate gifts</a></li>
+            <li><a href={awardsUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]" target="_blank" rel="noopener noreferrer">Awards &amp; trophies</a></li>
           </ul>
         </div>
 
         {/* Company */}
-        <div>
+        <div className="hidden md:block">
           <p className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Company</p>
           <ul className="space-y-1 text-sm text-[var(--text-muted)]">
             <li><Link href="/portfolio" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Portfolio</Link></li>
@@ -122,16 +113,16 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
 
         {/* Contact */}
         <div className="col-span-2 md:col-span-1">
-          <p className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Get in touch</p>
+          <p className="mb-2 font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">Get in touch</p>
           {effectiveBrand ? (
-            <ul className="space-y-1 text-sm text-[var(--text-muted)]">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] md:flex-col md:gap-x-0">
               <li>
-                <a href={`tel:${effectiveBrand.contactPhone}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">
+                <a href={`tel:${effectiveBrand.contactPhone}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">
                   {effectiveBrand.contactPhone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${effectiveBrand.contactEmail}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">
+                <a href={`mailto:${effectiveBrand.contactEmail}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">
                   {effectiveBrand.contactEmail}
                 </a>
               </li>
@@ -140,23 +131,23 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
                   href={buildWhatsAppUrl(whatsappMsg, whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 hover:text-[var(--accent)] transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-[var(--accent)]"
                 >
                   <WhatsAppIcon /> WhatsApp us
                 </a>
               </li>
-              <li><Link href="/book" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Book a site visit →</Link></li>
+              <li><Link href="/book" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">Book a site visit →</Link></li>
             </ul>
           ) : (
-            <ul className="space-y-1 text-sm text-[var(--text-muted)]">
-              <li><a href="tel:+254700485400" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">+254 700 485400</a></li>
-              <li><a href="mailto:info@touchlineltd.co.ke" className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">info@touchlineltd.co.ke</a></li>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] md:flex-col md:gap-x-0">
+              <li><a href="tel:+254700485400" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">+254 700 485400</a></li>
+              <li><a href="mailto:info@touchlineltd.co.ke" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">info@touchlineltd.co.ke</a></li>
               <li>
                 <a
                   href={buildWhatsAppUrl(whatsappMsg, whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 hover:text-[var(--accent)] transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-[var(--accent)]"
                 >
                   <WhatsAppIcon /> WhatsApp us
                 </a>

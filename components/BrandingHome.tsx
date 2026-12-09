@@ -100,7 +100,7 @@ const BRANDING_STEPS = [
   },
   {
     num: '04',
-    title: 'TouchDesk Verification',
+    title: 'Final Quality Check',
     desc: 'Counted, batch-inspected, and delivered with digital dispatch notes and sign-off confirmation.',
   },
 ];
@@ -161,7 +161,7 @@ export function BrandingHome() {
   return (
     <div className="relative">
       {/* ── 1. BRANDING HERO — Awards-style full-bleed split ── */}
-      <section className="relative h-[calc(100vh-57px)] min-h-[600px] max-h-[900px] flex overflow-hidden border-b border-white/10">
+      <section className="relative h-auto min-h-[600px] max-h-[900px] lg:h-[calc(100vh-71px)] flex overflow-hidden border-b border-white/10">
         {/* LEFT PANEL — Dark text, Amber glow, left-justified copy */}
         <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 bg-[#090b0e] px-8 sm:px-14 lg:px-16 xl:px-20 py-10 shrink-0">
           {/* Ambient amber glow */}
@@ -194,7 +194,7 @@ export function BrandingHome() {
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-2 max-w-md">
                 Bidhaa zinazobeba jina lako kwa uzuri.
               </p>
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-8 max-w-md">
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-8 max-w-md">
                 Executive embroidered uniforms, corporate gift kits, and tender-scale apparel rollouts — sourced, branded, inspected, and delivered across all 47 counties. Zero middlemen.
               </p>
             </Reveal>
@@ -203,13 +203,13 @@ export function BrandingHome() {
               <div className="flex flex-wrap gap-3 mb-10">
                 <Link
                   href="/book?brand=branding"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-[#090b0e] bg-[#c8960c] hover:bg-[#d4a017] shadow-lg shadow-[#c8960c]/30 transition-all"
+                  className="inline-flex min-h-11 items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-[#090b0e] bg-[#c8960c] hover:bg-[#d4a017] shadow-lg shadow-[#c8960c]/30 transition-all"
                 >
                   Request Branding Quote
                 </Link>
                 <a
                   href="#methods"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium bg-transparent text-white border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all"
+                  className="inline-flex min-h-11 items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium bg-transparent text-white border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all"
                 >
                   Compare Print Methods
                 </a>
@@ -217,7 +217,7 @@ export function BrandingHome() {
             </Reveal>
 
             <Reveal delay={260}>
-              <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+              <div className="grid keep-cols grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 pt-6 border-t border-white/10">
                 <div>
                   <div className="font-display text-2xl sm:text-3xl text-[#d4a017] font-bold">500+</div>
                   <div className="text-[10px] text-neutral-500 font-mono uppercase tracking-wider mt-0.5">Items Sourced</div>
@@ -240,6 +240,7 @@ export function BrandingHome() {
           {BRANDING_HERO_SLIDES.map((slide, idx) => (
             <div
               key={slide.image}
+              aria-hidden={idx !== heroIdx}
               className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${idx === heroIdx ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
             >
               <Image src={slide.image} alt={slide.title} fill className="object-cover" sizes="50vw" priority={idx === 0} />
@@ -262,16 +263,25 @@ export function BrandingHome() {
               <button
                 key={idx}
                 onClick={() => setHeroIdx(idx)}
-                className={`w-1.5 rounded-full transition-all duration-300 ${idx === heroIdx ? 'h-6 bg-[#c8960c]' : 'h-1.5 bg-white/30 hover:bg-white/60'}`}
                 aria-label={`Show slide ${idx + 1}`}
-              />
+                aria-pressed={idx === heroIdx}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block w-1.5 rounded-full transition-all duration-300 ${idx === heroIdx ? 'h-6 bg-[#c8960c]' : 'h-1.5 bg-white/30 hover:bg-white/60'}`}
+                />
+              </button>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── 2. QUICK TOOLBAR WAYFINDER (Modern Pill Rail) ───────── */}
-      <section className="bg-[var(--bg)]/95 border-b border-[var(--border)] py-2.5 sticky top-[57px] sm:top-[61px] z-30 backdrop-blur-xl shadow-xs">
+      <nav
+        aria-label="Branding section navigation"
+        className="bg-[var(--bg)]/95 border-b border-[var(--border)] py-2.5 sticky top-[117px] lg:top-[71px] z-30 backdrop-blur-xl shadow-xs"
+      >
         <div className="max-w-content mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-0.5">
             {[
@@ -279,12 +289,16 @@ export function BrandingHome() {
               { href: '#pipeline', label: 'Production Pipeline' },
               { href: '#methods', label: 'Print Methods' },
               { href: '#roi-calculator', label: 'ROI Calculator', accent: true },
-              { href: '#tender-checker', label: 'Tender Checker' },
+              {
+                href: '#roi-calculator',
+                label: 'Tender Checker',
+              },
             ].map(({ href, label, accent }) => (
               <a
-                key={href}
+                key={label}
                 href={href}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs ${
+                onClick={label === 'Tender Checker' ? () => setActiveToolTab('tender') : undefined}
+                className={`inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs ${
                   accent
                     ? 'bg-[#c8960c] text-[#090b0e] font-semibold hover:opacity-90'
                     : 'text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)]'
@@ -296,33 +310,35 @@ export function BrandingHome() {
             <Link
               href="/catalog/branding/pdf"
               target="_blank"
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#c8960c] bg-[#c8960c]/10 hover:bg-[#c8960c]/20 border border-[#c8960c]/30 transition-all whitespace-nowrap shadow-xs flex items-center gap-1 ml-auto"
+              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#c8960c] bg-[#c8960c]/10 hover:bg-[#c8960c]/20 border border-[#c8960c]/30 transition-all whitespace-nowrap shadow-xs flex items-center gap-1 ml-auto"
             >
               <span>Full Catalog PDF</span>
               <span className="text-[10px]">↗</span>
             </Link>
             <Link
-              href="/book?brand=branding"
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#c8960c] hover:bg-[#c8960c]/10 border border-[#c8960c]/20 transition-colors whitespace-nowrap"
+              href="#fast-quote"
+              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#c8960c] hover:bg-[#c8960c]/10 border border-[#c8960c]/20 transition-colors whitespace-nowrap"
             >
-              Instant Quote ↗
+              Quick Quote
             </Link>
           </div>
         </div>
-      </section>
+      </nav>
 
       {/* ── 3. FOUR CORE SOURCING DOMAINS & WORK TAB GATEWAY ──────── */}
-      <section id="services" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section">
+      <section id="services" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] block mb-2 font-semibold">
-                // Sourcing &amp; Manufacturing Domains
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                What We Source &amp; Brand
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] block mb-2 font-semibold">
+                  Sourcing &amp; Manufacturing
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
+                  What We Source &amp; Brand
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl md:justify-self-end">
                 Everything is manufactured and quality-checked under direct supervision in Kenya. Zero subcontracting ambiguity.
               </p>
             </div>
@@ -357,12 +373,6 @@ export function BrandingHome() {
                     ))}
                   </div>
                 </div>
-                <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
-                  <Link href="/portfolio?brand=branding" className="text-sm font-semibold text-[#c8960c] hover:underline flex items-center gap-1">
-                    View in Work Tab <span>→</span>
-                  </Link>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">Verified Production</span>
-                </div>
               </div>
             </Reveal>
 
@@ -393,12 +403,6 @@ export function BrandingHome() {
                       </span>
                     ))}
                   </div>
-                </div>
-                <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
-                  <Link href="/portfolio?brand=branding" className="text-sm font-semibold text-[#c8960c] hover:underline flex items-center gap-1">
-                    View in Work Tab <span>→</span>
-                  </Link>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">Verified Production</span>
                 </div>
               </div>
             </Reveal>
@@ -431,12 +435,6 @@ export function BrandingHome() {
                     ))}
                   </div>
                 </div>
-                <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
-                  <Link href="/portfolio?brand=branding" className="text-sm font-semibold text-[#c8960c] hover:underline flex items-center gap-1">
-                    View in Work Tab <span>→</span>
-                  </Link>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">Verified Production</span>
-                </div>
               </div>
             </Reveal>
 
@@ -468,12 +466,6 @@ export function BrandingHome() {
                     ))}
                   </div>
                 </div>
-                <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
-                  <Link href="/portfolio?brand=branding" className="text-sm font-semibold text-[#c8960c] hover:underline flex items-center gap-1">
-                    View in Work Tab <span>→</span>
-                  </Link>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">Verified Production</span>
-                </div>
               </div>
             </Reveal>
           </div>
@@ -486,7 +478,7 @@ export function BrandingHome() {
                   71 Verified Merchandise Items in Work Tab
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-                  Explore Full Product Catalog &amp; Real Deliveries
+                  Browse Merchandise &amp; Past Work
                 </h3>
                 <p className="text-sm text-neutral-300 max-w-2xl leading-relaxed">
                   Browse our complete merchandise archive with live SKU search, category filters, and high-resolution photo plates inside the dedicated Work tab.
@@ -498,7 +490,7 @@ export function BrandingHome() {
                   href="/portfolio?brand=branding"
                   className="px-6 py-3 rounded-xl bg-[#c8960c] hover:bg-[#d4a017] text-neutral-950 font-bold text-sm shadow-md transition-all flex items-center gap-2"
                 >
-                  <span>Explore Catalog in Work Tab</span>
+                  <span>Browse Products &amp; Work</span>
                   <span>→</span>
                 </Link>
                 <Link
@@ -516,18 +508,20 @@ export function BrandingHome() {
       </section>
 
       {/* ── 4. PRODUCTION PIPELINE STEPS ──────────────────────────── */}
-      <section id="pipeline" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
+      <section id="pipeline" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
-                // Industrial Production Standard
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                How We Manufacture
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                From raw textile inspection to the TouchDesk delivery note sign-off.
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
+                  Production Process
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
+                  How We Manufacture
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
+                From material checks and artwork preparation through production and final quality review.
               </p>
             </div>
           </Reveal>
@@ -543,9 +537,6 @@ export function BrandingHome() {
                     <h3 className="font-display text-xl text-[var(--text)] mb-3">{step.title}</h3>
                     <p className="text-sm text-[var(--text-muted)] leading-relaxed">{step.desc}</p>
                   </div>
-                  <div className="pt-6 mt-6 border-t border-[var(--border)]">
-                    <span className="text-[11px] font-mono text-[var(--accent)]">Step {step.num} of 04</span>
-                  </div>
                 </div>
               </Reveal>
             ))}
@@ -554,17 +545,19 @@ export function BrandingHome() {
       </section>
 
       {/* ── 5. PRINT & EMBROIDERY METHODS COMPARISON ──────────────── */}
-      <section id="methods" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section">
+      <section id="methods" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
-                // Technical Guide
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                Select Your Method
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
+                  Print &amp; Embroidery Guide
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
+                  Select Your Method
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
                 Direct comparison of durability, minimum orders, turnaround, and best use cases for Kenya&apos;s commercial market.
               </p>
             </div>
@@ -576,7 +569,8 @@ export function BrandingHome() {
               <button
                 key={item.method}
                 onClick={() => setActiveComparison(idx)}
-                className={`px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all ${
+                aria-pressed={activeComparison === idx}
+                className={`inline-flex min-h-11 items-center justify-center px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all ${
                   activeComparison === idx
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold shadow-md'
                     : 'bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--accent)]'
@@ -638,45 +632,52 @@ export function BrandingHome() {
       </section>
 
       {/* ── 6. INTERACTIVE TOOLS: ROI & TENDER (Dedicated Tabbed Suite) ───────── */}
-      <section id="roi-calculator" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
+      <section id="roi-calculator" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] block mb-2 font-semibold">
-                // Procurement Intelligence Suite
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl text-[var(--text)] mb-3 font-bold">
-                Interactive Decision Tools
-              </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                Calculate brand exposure ROI or audit tender statutory compliance before submitting bids.
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] block mb-2 font-semibold">
+                  Procurement Tools
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] font-bold text-balance">
+                  Interactive Decision Tools
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
+                Estimate merchandise reach or check tender requirements before submitting a bid.
               </p>
             </div>
           </Reveal>
 
           {/* Tool Switcher Tabs */}
           <div className="flex justify-center mb-8">
-            <div className="inline-flex p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
+            <div
+              role="group"
+              aria-label="Choose a procurement tool"
+              className="grid w-full max-w-xl grid-cols-1 gap-2 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs sm:inline-grid sm:grid-cols-2 sm:w-auto"
+            >
               <button
                 onClick={() => setActiveToolTab('roi')}
-                className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                aria-pressed={activeToolTab === 'roi'}
+                className={`inline-flex min-h-11 items-center justify-center px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-center transition-all ${
                   activeToolTab === 'roi'
-                    ? 'bg-[#c8960c] text-neutral-950 font-bold shadow-md'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                    ? 'border border-[#c8960c] bg-[#c8960c] text-neutral-950 font-bold shadow-md'
+                    : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[#c8960c]/50 hover:text-[var(--text)]'
                 }`}
               >
-                Merchandise ROI &amp; Reach Simulator
+                Merchandise ROI &amp; Reach
               </button>
               <button
-                id="tender-checker"
                 onClick={() => setActiveToolTab('tender')}
-                className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                aria-pressed={activeToolTab === 'tender'}
+                className={`inline-flex min-h-11 items-center justify-center px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-center transition-all ${
                   activeToolTab === 'tender'
-                    ? 'bg-[#c8960c] text-neutral-950 font-bold shadow-md'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                    ? 'border border-[#c8960c] bg-[#c8960c] text-neutral-950 font-bold shadow-md'
+                    : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[#c8960c]/50 hover:text-[var(--text)]'
                 }`}
               >
-                Tender Compliance Auditor
+                Tender Compliance Checklist
               </button>
             </div>
           </div>
@@ -692,25 +693,27 @@ export function BrandingHome() {
       </section>
 
       {/* ── 7. KENYA CLIMATE ZONE SELECTOR ────────────────────────── */}
-      <section id="climate-zones" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section">
+      <section id="climate-zones" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <ZoneDetector />
         </div>
       </section>
 
       {/* ── 8. FAST QUOTE WIDGET ──────────────────────────────────── */}
-      <section className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)]">
+      <section id="fast-quote" className="section-py !scroll-mt-44 lg:!scroll-mt-32 bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
-                // Instant Quotation
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                FastQuote Estimator
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                Calculate real volume pricing for branded apparel and promotional merchandise.
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
+                  Quick Quote Request
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
+                  Tell Us What You Need
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
+                Share a few project details and our team will follow up to confirm the right branding method and pricing.
               </p>
             </div>
           </Reveal>

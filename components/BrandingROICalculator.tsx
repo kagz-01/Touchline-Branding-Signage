@@ -44,11 +44,17 @@ export function BrandingROICalculator() {
         </div>
 
         {/* Product selector grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-8">
+        <div
+          role="group"
+          aria-label="Select a merchandise product"
+          className="grid keep-cols grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-8"
+        >
           {PRODUCTS.map((p, i) => (
             <button
               key={p.name}
+              type="button"
               onClick={() => setSelectedProduct(i)}
+              aria-pressed={selectedProduct === i}
               className={`p-3.5 rounded-xl text-left transition-all duration-200 border flex flex-col justify-between min-h-[88px] ${
                 selectedProduct === i
                   ? 'bg-[var(--accent)] text-neutral-950 font-bold border-[var(--accent)] shadow-md shadow-[var(--accent)]/20 scale-[1.02]'
@@ -66,9 +72,9 @@ export function BrandingROICalculator() {
         {/* Controls: Quantity & Staff Multiplier */}
         <div className="grid sm:grid-cols-2 gap-6 pt-6 border-t border-[var(--border)]">
           {/* Quantity */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider font-semibold">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-2">
+              <label htmlFor="branding-order-quantity" className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider font-semibold">
                 Order Quantity
               </label>
               <div className="font-mono text-sm font-bold text-[var(--accent)] bg-[var(--bg-soft)] px-2.5 py-0.5 rounded border border-[var(--border)]">
@@ -80,11 +86,12 @@ export function BrandingROICalculator() {
               min="20"
               max="2000"
               step="20"
+              id="branding-order-quantity"
               value={quantity}
               onChange={(e) => setQuantity(Number(e.target.value))}
               className="w-full h-2 rounded-lg bg-[var(--border)] appearance-none cursor-pointer accent-[var(--accent)]"
             />
-            <div className="flex justify-between text-[10px] font-mono text-[var(--text-muted)] mt-1.5">
+            <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-[10px] font-mono text-[var(--text-muted)] mt-1.5">
               <button onClick={() => setQuantity(50)} className="hover:text-[var(--text)]">50</button>
               <button onClick={() => setQuantity(100)} className="hover:text-[var(--text)]">100</button>
               <button onClick={() => setQuantity(250)} className="hover:text-[var(--text)]">250</button>
@@ -95,9 +102,9 @@ export function BrandingROICalculator() {
           </div>
 
           {/* Visibility Multiplier */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider font-semibold">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-2">
+              <label htmlFor="branding-field-visibility" className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider font-semibold">
                 Daily Field Visibility
               </label>
               <div className="font-mono text-sm font-bold text-[var(--accent)] bg-[var(--bg-soft)] px-2.5 py-0.5 rounded border border-[var(--border)]">
@@ -109,11 +116,12 @@ export function BrandingROICalculator() {
               min="1"
               max="10"
               step="1"
+              id="branding-field-visibility"
               value={impressionsMultiplier}
               onChange={(e) => setImpressionsMultiplier(Number(e.target.value))}
               className="w-full h-2 rounded-lg bg-[var(--border)] appearance-none cursor-pointer accent-[var(--accent)]"
             />
-            <div className="flex justify-between text-[10px] font-mono text-[var(--text-muted)] mt-1.5">
+            <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-[10px] font-mono text-[var(--text-muted)] mt-1.5">
               <span>Standard (1x)</span>
               <span>High Traffic (5x)</span>
               <span>Regional Campaign (10x)</span>

@@ -30,9 +30,12 @@ export function SignageZoneDetector() {
   const [seasonal, setSeasonal] = useState(() => getSeasonalRecommendations(new Date().getMonth() + 1));
 
   useEffect(() => {
-    if (location.length > 2) {
-      const zone = detectClimateZone(location);
+    const trimmedLocation = location.trim();
+    if (trimmedLocation.length > 2) {
+      const zone = detectClimateZone(trimmedLocation);
       setDetectedZone(zone);
+    } else {
+      setDetectedZone(null);
     }
   }, [location]);
 
@@ -48,12 +51,16 @@ export function SignageZoneDetector() {
         </p>
 
         <div className="relative">
+          <label htmlFor="signage-location" className="sr-only">
+            Town or county
+          </label>
           <input
+            id="signage-location"
             type="text"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            placeholder="e.g. Mombasa, Nairobi, Kisumu..."
-            className="w-full bg-transparent border-b-2 border-[var(--border)] pb-3 text-[var(--text)] placeholder:text-[var(--border)] focus:border-[var(--accent)] focus:outline-none transition-colors rounded-none text-lg"
+            placeholder="e.g. Mombasa, Nairobi, or Kisumu"
+            className="w-full bg-transparent border-b-2 border-[var(--border)] pb-3 pr-32 text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors rounded-none text-lg"
           />
           {detectedZone && (
             <div className="absolute right-0 top-0 flex items-center gap-2">
@@ -124,12 +131,12 @@ export function SignageZoneDetector() {
 
       {/* Seasonal Recommendations */}
       <div className="glass rounded-[var(--radius-lg)] p-8">
-        <div className="flex items-center justify-between mb-6">
-          <h4 className="font-display text-lg text-[var(--text)]">Seasonal Demand — {seasonal.reason}</h4>
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
+          <h4 className="min-w-0 font-display text-lg text-[var(--text)]">Seasonal Demand — {seasonal.reason}</h4>
           <span className={`px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest ${
-            seasonal.demand === 'peak' ? 'bg-red-500/20 text-red-400' :
-            seasonal.demand === 'very-high' ? 'bg-orange-500/20 text-orange-400' :
-            seasonal.demand === 'high' ? 'bg-yellow-500/20 text-yellow-400' :
+            seasonal.demand === 'peak' ? 'bg-red-500/20 text-red-700 dark:text-red-400' :
+            seasonal.demand === 'very-high' ? 'bg-orange-500/20 text-orange-700 dark:text-orange-400' :
+            seasonal.demand === 'high' ? 'bg-yellow-500/20 text-yellow-800 dark:text-yellow-400' :
             'bg-[var(--accent)]/20 text-[var(--accent)]'
           }`}>
             {seasonal.demand} demand
@@ -145,7 +152,7 @@ export function SignageZoneDetector() {
       </div>
 
       {/* Quick Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid keep-cols grid-cols-2 md:grid-cols-4 gap-4">
         <div className="glass rounded-[var(--radius-md)] p-4 text-center">
           <span className="font-display text-2xl text-[var(--accent)] block">142</span>
           <span className="text-xs text-[var(--text-muted)]">Suppliers in Kenya</span>

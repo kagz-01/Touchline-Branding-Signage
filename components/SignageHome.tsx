@@ -322,7 +322,7 @@ export function SignageHome() {
               </Reveal>
 
               <Reveal delay={120}>
-                <p className="text-xs sm:text-base text-neutral-300 leading-relaxed mb-4 sm:mb-6 max-w-xl text-balance">
+                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-4 sm:mb-6 max-w-xl text-balance">
                   From high-rise 3D illuminated channel letters in Nairobi&apos;s CBD to highway pylon signs and corporate vehicle fleet wraps across Kenya. Fabricated in-house, engineered to KenHA & OSHA standards.
                 </p>
               </Reveal>
@@ -331,9 +331,9 @@ export function SignageHome() {
                 <div className="flex flex-wrap items-center gap-3 mb-6 sm:mb-8">
                   <a
                     href="#fast-quote"
-                    className="btn-primary btn-magnetic glow-accent px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold rounded-xl"
+                    className="btn-primary btn-magnetic glow-accent inline-flex min-h-11 items-center px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold rounded-xl"
                   >
-                    Instant Quote Configurator <span>→</span>
+                    Request a Quote <span>→</span>
                   </a>
                   <a
                     href="#sign-systems"
@@ -345,8 +345,8 @@ export function SignageHome() {
               </Reveal>
 
               {/* Verified Trust Metrics */}
-              <Reveal delay={280}>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-white/10 w-full max-w-lg">
+              <Reveal delay={280} className="w-full">
+                <div className="grid keep-cols grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-white/10 w-full max-w-lg">
                   <div>
                     <div className="font-display text-2xl lg:text-3xl font-bold text-white">500+</div>
                     <div className="font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-wider">
@@ -381,66 +381,68 @@ export function SignageHome() {
       {/* ── 2. STICKY QUICK WAYFINDER ─────────────────────────────── */}
       <nav
         aria-label="Signage Section Navigation"
-        className="sticky top-[57px] sm:top-[61px] z-30 bg-[var(--bg)]/90 backdrop-blur-xl border-b border-[var(--border)] py-2 px-4 sm:px-6 overflow-x-auto scrollbar-none"
+        className="sticky top-[117px] lg:top-[71px] z-30 bg-[var(--bg)]/90 backdrop-blur-xl border-b border-[var(--border)] py-2 px-4 sm:px-6 overflow-x-auto scrollbar-none"
       >
         <div className="max-w-content mx-auto flex items-center justify-start md:justify-center gap-1.5 p-1 rounded-full bg-[var(--surface)] border border-[var(--border)] w-fit text-xs whitespace-nowrap shadow-xs">
           <a
             href="#sign-systems"
-            className="px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
+            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
           >
             Core Systems
           </a>
           <a
             href="#fast-quote"
-            className="px-3 py-1 rounded-full bg-[#0070f3]/10 text-[#0070f3] font-semibold border border-[#0070f3]/20 hover:bg-[#0070f3]/20 transition-colors"
+            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full bg-[#0070f3]/10 text-[#0070f3] font-semibold border border-[#0070f3]/20 hover:bg-[#0070f3]/20 transition-colors"
           >
-            Live Fast Quote
+            Quick Quote
           </a>
           <a
             href="#viewing-distance"
-            className="px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
+            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
           >
             Viewing Distance Calc
           </a>
           <a
             href="#illumination"
-            className="px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
+            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
           >
             Illumination Guide
           </a>
           <a
             href="#vehicle-wraps"
-            className="px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
+            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
           >
             Fleet Wraps
           </a>
           <a
             href="#climate-zones"
-            className="px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
+            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
           >
             Climate Zones
           </a>
           <a
-            href="#compliance"
-            className="px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
+            href="#pipeline"
+            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)] transition-colors font-medium"
           >
-            OSHA & KenHA
+            Installation Steps
           </a>
         </div>
       </nav>
 
       {/* ── 3. SIGN SYSTEMS & REAL WORKS GATEWAY ──────────────── */}
-      <section id="sign-systems" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section">
+      <section id="sign-systems" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
-                // Architectural Sign Systems
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                Engineered Signage Standards
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
+                  Architectural Sign Systems
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
+                  Engineered Signage Standards
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl md:justify-self-end">
                 Fabricated in our Nairobi workshop with CNC fiber lasers, automated channel bending, and structural KenHA &amp; DOSH safety compliance.
               </p>
             </div>
@@ -468,57 +470,57 @@ export function SignageHome() {
                     <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">{system.description}</p>
                     
                     {/* Technical Specs */}
-                    <div className="grid grid-cols-2 gap-2 mb-6 text-xs font-mono">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6 text-xs font-mono">
                       {system.specs.map((sp) => (
                         <div key={sp.label} className="p-2 rounded bg-[var(--bg-soft)] border border-[var(--border)]">
                           <span className="text-[10px] text-[var(--text-muted)] block uppercase">{sp.label}</span>
-                          <span className="font-medium text-[var(--text)] text-[11px] truncate block">{sp.value}</span>
+                          <span className="font-medium text-[var(--text)] text-[11px] break-words block">{sp.value}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
-                    <Link
-                      href="/portfolio?brand=signage"
-                      className="text-sm font-semibold text-[#0070f3] hover:underline flex items-center gap-1"
-                    >
-                      View in Work Tab <span>→</span>
-                    </Link>
-                    <span className="text-xs font-mono text-[var(--text-muted)]">KenHA &amp; DOSH Approved</span>
+                  <div className="pt-4 border-t border-[var(--border)]">
+                    <span className="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider block mb-1">
+                      Typical applications
+                    </span>
+                    <p className="text-sm text-[var(--text)] leading-relaxed">
+                      {system.applications.join(', ')}
+                    </p>
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
 
-          {/* ── High-Impact Gateway to Work Tab & Catalog PDF ───────────── */}
+          {/* ── High-Impact Gateway to the Portfolio & Catalog PDF ──────── */}
           <Reveal delay={200}>
             <div className="p-8 rounded-2xl bg-gradient-to-r from-neutral-900 via-neutral-900 to-neutral-800 text-white border border-[#0070f3]/30 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0070f3]/20 text-[#38bdf8] font-mono text-xs uppercase tracking-widest font-semibold mb-3">
-                  83 Verified Signage Systems in Work Tab
+                  83 Verified Signage Systems
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-                  Explore Full Signage Catalog &amp; Installed Sites
+                  Explore the Signage Portfolio
                 </h3>
                 <p className="text-sm text-neutral-300 max-w-2xl leading-relaxed">
-                  Browse all 83 architectural systems: 3D channel letters, freestanding highway monoliths, SEG lightboxes, neon, and campus directional totems inside the dedicated Work tab.
+                  See architectural signs including 3D channel letters, freestanding highway monoliths, SEG lightboxes, neon, and campus directional totems.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href="/portfolio?brand=signage"
-                  className="px-6 py-3 rounded-xl bg-[#0070f3] hover:bg-[#0070f3]/90 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2"
+                  className="inline-flex min-h-11 items-center px-6 py-3 rounded-xl bg-[#0070f3] hover:bg-[#0070f3]/90 text-white font-bold text-sm shadow-md transition-all gap-2"
                 >
-                  <span>Explore Catalog in Work Tab</span>
+                  <span>View Signage Portfolio</span>
                   <span>→</span>
                 </Link>
                 <Link
                   href="/catalog/signage/pdf"
                   target="_blank"
-                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/20 transition-all flex items-center gap-2"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/20 transition-all gap-2"
                 >
                   <span>Download Architectural PDF</span>
                   <span>↗</span>
@@ -530,17 +532,19 @@ export function SignageHome() {
       </section>
 
       {/* ── 4. PRODUCTION PIPELINE STEPS ──────────────────────────── */}
-      <section id="pipeline" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
+      <section id="pipeline" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
-                // Engineering &amp; Installation Pipeline
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                How We Fabricate &amp; Install
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
+                  Engineering &amp; Installation
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
+                  How We Fabricate &amp; Install
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
                 From laser site measurements to structural rigging by certified DOSH technicians.
               </p>
             </div>
@@ -568,17 +572,19 @@ export function SignageHome() {
       </section>
 
       {/* ── 5. VEHICLE FLEET BRANDING COMPARISON ───────────────────── */}
-      <section id="vehicle-wraps" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section">
+      <section id="vehicle-wraps" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
-                // Transit Advertising
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                Vehicle Fleet Wraps
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
+                  Transit Advertising
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
+                  Vehicle Fleet Wraps
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
                 High-durability cast vinyl wraps engineered for Kenya&apos;s highways, sun, and fleet washing schedules.
               </p>
             </div>
@@ -590,7 +596,8 @@ export function SignageHome() {
               <button
                 key={v.type}
                 onClick={() => setActiveVehicle(idx)}
-                className={`px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all ${
+                aria-pressed={activeVehicle === idx}
+                className={`inline-flex min-h-11 items-center justify-center px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all ${
                   activeVehicle === idx
                     ? 'bg-[#0070f3] text-white font-bold shadow-md'
                     : 'bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[#0070f3]'
@@ -652,39 +659,41 @@ export function SignageHome() {
       </section>
 
       {/* ── 6. VIEWING DISTANCE CALCULATOR ────────────────────────── */}
-      <section id="viewing-distance" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
+      <section id="viewing-distance" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <SignageViewingCalculator />
         </div>
       </section>
 
       {/* ── 7. ILLUMINATION GUIDE ─────────────────────────────────── */}
-      <section id="illumination" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section">
+      <section id="illumination" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <IlluminationGuide />
         </div>
       </section>
 
       {/* ── 8. CLIMATE ZONES ──────────────────────────────────────── */}
-      <section id="climate-zones" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section">
+      <section id="climate-zones" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <SignageZoneDetector />
         </div>
       </section>
 
       {/* ── 9. FAST QUOTE WIDGET ──────────────────────────────────── */}
-      <section id="fast-quote" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section">
+      <section id="fast-quote" className="section-py !scroll-mt-44 lg:!scroll-mt-32 bg-[var(--bg)] border-b border-[var(--border)] scroll-section">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
-                // Instant Quotation
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
-                FastQuote Estimator
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                Configure dimensional signage, lightboxes, and vehicle fleet branding with instant budget estimations.
+            <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
+                  Quick Quote Request
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
+                  Tell Us About Your Signage
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
+                Share what you need and our team will follow up to confirm specifications, site requirements, and pricing.
               </p>
             </div>
           </Reveal>
