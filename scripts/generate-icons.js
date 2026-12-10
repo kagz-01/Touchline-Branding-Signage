@@ -11,7 +11,11 @@ const brands = [
   {
     name: "icon",
     logo: path.join(LOGOS_DIR, "touchline-dark.png"),
-    bg: "#0d0c0a",
+    bg: "#f6f2e8",
+    padding: 0.16,
+    crop: { left: 194, top: 35, width: 291, height: 291 },
+    goldOnly: true,
+    badgeColor: "#0d0c0a",
   },
   {
     name: "branding",
@@ -25,17 +29,49 @@ const brands = [
   },
 ];
 
-async function generateIcon(logoPath, bgColor, size, padding = 0.2) {
+async function generateIcon(logoPath, bgColor, size, padding = 0.2, options = {}) {
   const innerSize = Math.round(size * (1 - padding * 2));
 
-  const resizedLogo = await sharp(logoPath)
+  const logo = sharp(logoPath);
+  if (options.crop) {
+    logo.extract(options.crop);
+  }
+  let markSource = logo;
+  if (options.goldOnly) {
+    const { data, info } = await logo.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (let i = 0; i < data.length; i += 4) {
+      const [red, green, blue] = data.subarray(i, i + 3);
+      if (!(red > green * 1.2 && green > blue * 1.5)) {
+        data[i + 3] = 0;
+      }
+    }
+    markSource = sharp(data, {
+      raw: { width: info.width, height: info.height, channels: info.channels },
+    });
+  }
+  const resizedLogo = await markSource
     .resize(innerSize, innerSize, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
     .toBuffer();
 
   const bgHex = bgColor.replace("#", "");
   const r = parseInt(bgHex.slice(0, 2), 16);
   const g = parseInt(bgHex.slice(2, 4), 16);
   const b = parseInt(bgHex.slice(4, 6), 16);
+
+  const composites = [];
+  if (options.badgeColor) {
+    const badgeRadius = Math.round(size * 0.38);
+    const badge = Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${badgeRadius}" fill="${options.badgeColor}"/></svg>`
+    );
+    composites.push({ input: badge, top: 0, left: 0 });
+  }
+  composites.push({
+    input: resizedLogo,
+    top: Math.round(size * padding),
+    left: Math.round(size * padding),
+  });
 
   const icon = await sharp({
     create: {
@@ -45,11 +81,7 @@ async function generateIcon(logoPath, bgColor, size, padding = 0.2) {
       background: { r, g, b, alpha: 255 },
     },
   })
-    .composite([{
-      input: resizedLogo,
-      top: Math.round(size * padding),
-      left: Math.round(size * padding),
-    }])
+    .composite(composites)
     .png()
     .toBuffer();
 
@@ -80,22 +112,25 @@ async function pngToIco(pngBuffer) {
 
 async function main() {
   for (const brand of brands) {
+    const iconOptions = { crop: brand.crop, goldOnly: brand.goldOnly, badgeColor: brand.badgeColor };
+    const iconPadding = brand.padding ?? 0.2;
+
     // PWA icons: 192x192, 512x512
     for (const size of [192, 512]) {
-      const icon = await generateIcon(brand.logo, brand.bg, size);
+      const icon = await generateIcon(brand.logo, brand.bg, size, iconPadding, iconOptions);
       const file = path.join(OUT_DIR, `${brand.name}-${size}.png`);
       fs.writeFileSync(file, icon);
       console.log("wrote", file);
     }
 
     // Apple touch icon (180x180)
-    const appleIcon = await generateIcon(brand.logo, brand.bg, 180);
+    const appleIcon = await generateIcon(brand.logo, brand.bg, 180, iconPadding, iconOptions);
     const appleFile = path.join(OUT_DIR, `${brand.name}-apple-touch.png`);
     fs.writeFileSync(appleFile, appleIcon);
     console.log("wrote", appleFile);
 
     // Favicons: 32x32 PNG + ICO
-    const faviconPng = await generateIcon(brand.logo, brand.bg, 32, 0.15);
+    const faviconPng = await generateIcon(brand.logo, brand.bg, 32, 0.15, iconOptions);
     const suffix = brand.name === "icon" ? "" : `${brand.name}-`;
 
     const pngFile = path.join(OUT_DIR, `${suffix}favicon-32.png`);

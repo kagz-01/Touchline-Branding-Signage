@@ -59,9 +59,15 @@ const playfair = localFont({
   fallback: ['Georgia', 'Times New Roman', 'serif'],
 });
 
-export const viewport: Viewport = {
-  themeColor: '#17141f'
-};
+export function generateViewport(): Viewport {
+  const brandId = getBrandFromHeaders();
+
+  if (brandId === 'hub') {
+    return { themeColor: '#f6f2e8' };
+  }
+
+  return { themeColor: '#17141f' };
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const brandId = getBrandFromHeaders();
