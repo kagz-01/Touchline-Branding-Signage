@@ -41,8 +41,10 @@ conversion improvements until tested with users.
 
 ## 5. Verify public-facing promises
 
-- [ ] Confirm whether the 24-hour response promise is operationally reliable.
-- [ ] Verify the portfolio's 24-hour strike-off and flask insulation claims.
+- [x] Confirm the response SLA is within one business day and align the public
+  quote and account copy.
+- [ ] Review the portfolio's strike-off and flask insulation claims against the
+  supporting records the user will provide.
 - [ ] Keep, qualify, or remove each claim according to evidence; do not imply
   guarantees that the team cannot consistently meet.
 

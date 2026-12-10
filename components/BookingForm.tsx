@@ -321,7 +321,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
               <div className="absolute left-[11px] top-4 bottom-4 w-px bg-[var(--border)]" />
               {[
                 { step: 1, title: 'Specs received', desc: 'We review your requirements immediately.' },
-                { step: 2, title: 'Site visit or call', desc: 'Our team reaches out within 24 hours.' },
+                { step: 2, title: 'Site visit or call', desc: 'Our team reaches out within one business day.' },
                 { step: 3, title: 'Quote delivered', desc: 'Detailed pricing with timeline and materials.' },
               ].map((item) => (
                 <div key={item.step} className="relative flex items-start gap-4">
@@ -739,7 +739,7 @@ function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Recor
       </h2>
 
       <p className="text-editorial-lg max-w-lg mx-auto mb-12">
-        Our team has your specs. We&apos;ll be in touch within 24 hours to schedule a site visit or call.
+        Our team has your specs. We&apos;ll be in touch within one business day to schedule a site visit or call.
       </p>
 
       {/* Timeline */}
@@ -761,7 +761,7 @@ function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Recor
               title: 'Site visit or call',
               desc: `We'll reach out to schedule a convenient time.`,
               status: 'current',
-              time: 'Within 24h',
+              time: 'Within one business day',
             },
             {
               step: 3,

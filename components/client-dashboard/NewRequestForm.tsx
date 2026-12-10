@@ -57,7 +57,7 @@ export default function NewRequestForm() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-[var(--text)]">New Request</h1>
-        <p className="text-sm text-[var(--text-muted)] mt-1">We'll review and get back to you within 24 hours.</p>
+        <p className="text-sm text-[var(--text-muted)] mt-1">We'll review and get back to you within one business day.</p>
       </div>
 
       {/* Step indicator */}

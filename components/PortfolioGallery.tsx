@@ -74,7 +74,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     specs: [
       { label: 'Yarn Weight', value: '240 GSM Heavy Pique & 280 GSM Cotton Drill' },
       { label: 'Branding Method', value: 'Tajima 8-Head High-Density Left Chest Embroidery' },
-      { label: 'Quality Certification', value: 'Pre-production strike-off approved in 24 hours' },
+      { label: 'Strike-off approval', value: 'Pre-production strike-off approved in 24 hours' },
       { label: 'Packaging', value: 'Individual polybagging with barcode department labels' },
     ],
   },

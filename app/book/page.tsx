@@ -34,7 +34,7 @@ export default function BookPage({ searchParams }: { searchParams?: { brand?: st
 
   const trustItems = [
     {
-      label: 'Response within 24h',
+      label: 'Response within one business day',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
@@ -101,8 +101,8 @@ export default function BookPage({ searchParams }: { searchParams?: { brand?: st
 
             <p className="text-editorial-lg max-w-2xl">
               {isSignage
-                ? 'Share the site, sign type and installation scope. Our team will review your brief and get back to you within 24 hours.'
-                : 'Share the products, quantities and branding requirements. Our team will review your brief and get back to you within 24 hours.'}
+                ? 'Share the site, sign type and installation scope. Our team will review your brief and get back to you within one business day.'
+                : 'Share the products, quantities and branding requirements. Our team will review your brief and get back to you within one business day.'}
             </p>
           </div>
         </Parallax>
