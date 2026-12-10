@@ -90,7 +90,7 @@ export default function AccountHome({
     <div className="mx-auto max-w-5xl space-y-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">Customer account</p>
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent-text)]">Customer account</p>
           <h1 className="mt-2 text-3xl font-bold text-[var(--text)]">Hello, {firstName}</h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
             Your quotations, requests and project documents in one place.
@@ -115,7 +115,7 @@ export default function AccountHome({
           <p className="truncate text-sm text-[var(--text-muted)]">{user.email}</p>
           <p className="mt-1 text-xs text-[var(--text-muted)]">Signed in to {divisionNames[division]}</p>
         </div>
-        <Link href={returnHref} className="text-sm font-semibold text-[var(--accent)] hover:underline">
+        <Link href={returnHref} className="text-sm font-semibold text-[var(--accent-text)] hover:underline">
           Back to {division === 'hub' ? 'Hub' : divisionNames[division].replace('Touchline ', '')} →
         </Link>
       </section>
@@ -139,7 +139,7 @@ export default function AccountHome({
             <h2 className="font-semibold text-[var(--text)]">Recent activity</h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">Your latest quote and service requests</p>
           </div>
-          <Link href="/client-dashboard/requests" className="text-xs font-semibold text-[var(--accent)] hover:underline">View all</Link>
+          <Link href="/client-dashboard/requests" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>
         </div>
 
         {loading ? (
@@ -169,7 +169,7 @@ export default function AccountHome({
           <div className="px-5 py-8 text-center">
             <p className="text-sm font-medium text-[var(--text)]">No requests yet</p>
             <p className="mt-1 text-xs text-[var(--text-muted)]">When you request a quote or service, it will appear here.</p>
-            <Link href={quoteHref} className="mt-4 inline-flex text-sm font-semibold text-[var(--accent)] hover:underline">
+            <Link href={quoteHref} className="mt-4 inline-flex text-sm font-semibold text-[var(--accent-text)] hover:underline">
               Start a quote request →
             </Link>
           </div>
@@ -183,7 +183,7 @@ export default function AccountHome({
               <h2 className="font-semibold text-[var(--text)]">Latest documents</h2>
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">Quotes, invoices and delivery notes</p>
             </div>
-            <Link href="/client-dashboard/documents" className="text-xs font-semibold text-[var(--accent)] hover:underline">View all</Link>
+            <Link href="/client-dashboard/documents" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>
           </div>
           <ul className="divide-y divide-[var(--border)]">
             {documents.slice(0, 3).map((document) => (

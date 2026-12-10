@@ -98,7 +98,7 @@ export function ProcessScroll({ brand }: { brand: BrandConfig }) {
                     boxShadow: scrollProgress > 0.8 ? '0 0 40px color-mix(in srgb, var(--accent) 20%, transparent)' : 'none',
                   }}
                 >
-                  <span className="font-display text-2xl text-[var(--accent)]">
+                  <span className="font-display text-2xl text-[var(--accent-text)]">
                     {scrollProgress > 0.8 ? 'DEPLOYED' : 'PROCESSING'}
                   </span>
                 </div>
@@ -112,7 +112,7 @@ export function ProcessScroll({ brand }: { brand: BrandConfig }) {
           <div className="space-y-24">
             {steps.map((step, i) => (
               <div key={step.num} style={getStepStyle(0.2 * (i + 1), 0.1 * i)} className="transition-all duration-300">
-                <div className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest mb-2">
+                <div className="font-mono text-xs text-[var(--accent-text)] uppercase tracking-widest mb-2">
                   {step.num}
                 </div>
                 <h3 className="font-display text-2xl md:text-3xl mb-3 text-[var(--text)]">{step.title}</h3>

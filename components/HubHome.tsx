@@ -108,6 +108,12 @@ export function HubHome() {
                   >
                     Get a quote <span>→</span>
                   </Link>
+                  <Link
+                    href="/find-solution"
+                    className="inline-flex min-h-11 items-center rounded-xl border border-white/20 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/5"
+                  >
+                    Help me choose
+                  </Link>
                   <a
                     href={buildWhatsAppUrl(
                       buildWhatsAppMessage("I'd like to discuss a branding or signage project. Please advise me on the next steps."),
@@ -190,7 +196,7 @@ export function HubHome() {
                         <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#c8960c] bg-[#c8960c]/10 px-2 py-0.5 rounded border border-[#c8960c]/20 font-semibold">
                           Div 01 · Apparel &amp; Merch
                         </span>
-                        <span className="font-mono text-[9px] text-amber-200/50 group-hover:text-amber-200 transition-colors">
+                        <span className="font-mono text-[9px] text-amber-200/80 group-hover:text-amber-200 transition-colors">
                           branding.touchlineltd.co.ke ↗
                         </span>
                       </div>
@@ -245,10 +251,10 @@ export function HubHome() {
 
                     <div className="relative z-10">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#0070f3] bg-[#0070f3]/10 px-2 py-0.5 rounded border border-[#0070f3]/20 font-semibold">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#38bdf8] bg-[#0070f3]/10 px-2 py-0.5 rounded border border-[#0070f3]/20 font-semibold">
                           Div 02 · Architectural Signs
                         </span>
-                        <span className="font-mono text-[9px] text-blue-200/50 group-hover:text-blue-200 transition-colors">
+                        <span className="font-mono text-[9px] text-blue-200/80 group-hover:text-blue-200 transition-colors">
                           signage.touchlineltd.co.ke ↗
                         </span>
                       </div>
@@ -308,7 +314,7 @@ export function HubHome() {
                         <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#f472b6] bg-[#9B1B5A]/15 px-2 py-0.5 rounded border border-[#9B1B5A]/30 font-semibold">
                           Div 03 · Corporate Gifts
                         </span>
-                        <span className="font-mono text-[9px] text-pink-200/50 group-hover:text-pink-200 transition-colors">
+                        <span className="font-mono text-[9px] text-pink-200/80 group-hover:text-pink-200 transition-colors">
                           touchgiftshop.co.ke ↗
                         </span>
                       </div>
@@ -347,7 +353,7 @@ export function HubHome() {
                       <span className="font-display text-[10px] uppercase tracking-wider text-[#f472b6] flex items-center gap-1 group-hover:gap-2 transition-all">
                         Launch Gift Lab <span>→</span>
                       </span>
-                      <span className="font-mono text-[9px] text-pink-300/60">
+                      <span className="font-mono text-[9px] text-pink-300/80">
                         Park Towers · Same-Day
                       </span>
                     </div>
@@ -369,7 +375,7 @@ export function HubHome() {
                         <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#fca5a5] bg-[#801435]/20 px-2 py-0.5 rounded border border-[#801435]/30 font-semibold">
                           Div 04 · Trophies &amp; Awards
                         </span>
-                        <span className="font-mono text-[9px] text-rose-200/50 group-hover:text-rose-200 transition-colors">
+                        <span className="font-mono text-[9px] text-rose-200/80 group-hover:text-rose-200 transition-colors">
                           awards.touchlineltd.co.ke ↗
                         </span>
                       </div>
@@ -410,7 +416,7 @@ export function HubHome() {
                       <span className="font-display text-[10px] uppercase tracking-wider text-[#fca5a5] flex items-center gap-1 group-hover:gap-2 transition-all">
                         Explore Awards <span>→</span>
                       </span>
-                      <span className="font-mono text-[9px] text-rose-300/60">
+                      <span className="font-mono text-[9px] text-rose-300/80">
                         Bespoke Crafted
                       </span>
                     </div>
@@ -434,7 +440,7 @@ export function HubHome() {
           <Reveal>
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:items-center lg:gap-14">
               <div>
-                <p className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                <p className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
                   Brand beyond the screen
                 </p>
                 <h2 className="font-display text-3xl leading-tight text-[var(--text)] sm:text-5xl">
@@ -458,7 +464,7 @@ export function HubHome() {
           <Reveal>
             <div className="mb-8 grid gap-5 sm:mb-10 md:grid-cols-[minmax(0,1.15fr)_minmax(17rem,0.85fr)] md:items-end md:gap-10">
               <div>
-                <span className="mb-3 block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                <span className="mb-3 block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
                   Two specialist teams
                 </span>
                 <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)]">
@@ -503,7 +509,11 @@ export function HubHome() {
                   }}
                   tabIndex={isActive ? 0 : -1}
                   className={`min-h-12 flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors sm:text-base ${
-                    isActive ? 'text-neutral-950 shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                    isActive
+                      ? tab.id === 'branding'
+                        ? 'text-[var(--accent-ink)] shadow-sm'
+                        : 'text-white shadow-sm'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                   }`}
                   style={isActive ? { backgroundColor: tab.color } : undefined}
                 >
@@ -526,7 +536,11 @@ export function HubHome() {
                   <div>
                     <span
                       className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em]"
-                      style={{ color: activePillar === 'branding' ? '#c8960c' : '#0070f3' }}
+                      style={{
+                        color: activePillar === 'branding'
+                          ? 'var(--branding-text)'
+                          : 'var(--signage-text)',
+                      }}
                     >
                       {activeDivision.name}
                     </span>
@@ -605,7 +619,7 @@ export function HubHome() {
           <Reveal>
             <div className="mb-8 flex flex-col gap-3 sm:mb-10 md:flex-row md:items-end md:justify-between md:gap-6">
               <div>
-                <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
                   Enterprise procurement
                 </p>
                 <h2 className="font-display text-3xl text-[var(--text)] sm:text-5xl">
@@ -670,7 +684,7 @@ export function HubHome() {
           <Reveal>
             <div className="mb-8 grid gap-5 sm:mb-10 md:grid-cols-[minmax(0,1.15fr)_minmax(17rem,0.85fr)] md:items-end md:gap-10">
               <div>
-                <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
                   Who we serve
                 </p>
                 <h2 className="font-display text-3xl text-[var(--text)] sm:text-5xl">
@@ -701,7 +715,7 @@ export function HubHome() {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-              <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+              <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
                 Start a project
               </p>
               <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)] mb-4">
@@ -729,7 +743,7 @@ export function HubHome() {
                 aria-hidden="true"
               />
               <div className="relative z-10">
-                <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
                   Detailed quote
                 </p>
                 <h2 className="mb-3 font-display text-2xl leading-tight text-[var(--text)] sm:text-3xl">

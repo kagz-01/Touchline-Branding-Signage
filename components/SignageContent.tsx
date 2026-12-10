@@ -75,7 +75,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
               <Reveal>
                 <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/25">
                   <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-                  <span className="font-mono text-[11px] font-semibold text-[var(--accent)] tracking-widest uppercase">
+                  <span className="font-mono text-[11px] font-semibold text-[var(--accent-text)] tracking-widest uppercase">
                     Architectural Signage & Systems
                   </span>
                 </div>
@@ -108,7 +108,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                     className="flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] text-[var(--text)] transition-all shadow-xs"
                   >
                     <span>Download Technical PDF</span>
-                    <span className="text-xs text-[var(--accent)]">↓</span>
+                    <span className="text-xs text-[var(--accent-text)]">↓</span>
                   </Link>
                   <a
                     href="#sign-types"
@@ -144,10 +144,10 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                 <div className="card-theme rounded-2xl border border-[var(--border)] overflow-hidden shadow-xl p-5 space-y-4 bg-[var(--surface)]">
                   {/* Spec Header */}
                   <div className="flex flex-col items-start gap-2 border-b border-[var(--border)] pb-3 text-xs sm:flex-row sm:items-center sm:justify-between">
-                    <span className="font-mono text-[11px] font-bold text-[var(--accent)] tracking-wider">
+                    <span className="font-mono text-[11px] font-bold text-[var(--accent-text)] tracking-wider">
                       SYSTEM-SIG-3D // HEAVY STRUCTURAL
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 font-mono text-[10px] font-semibold">
+                    <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 font-mono text-[10px] font-semibold">
                       Wind Loads Scoped to Site
                     </span>
                   </div>
@@ -157,7 +157,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                     type="button"
                     aria-label="View 3D illuminated channel letters details"
                     onClick={() => setActiveProductDetail(getSignageProductDetails('channel-letters'))}
-                    className="relative block w-full rounded-xl overflow-hidden border border-[var(--border)] p-0 text-left group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                    className="relative block w-full rounded-xl overflow-hidden border border-[var(--border)] p-0 text-left group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-focus)]"
                   >
                     <Image
                       src="/images/signage/3d-channel-letters.webp"
@@ -193,7 +193,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                     </div>
                     <div className="flex items-start justify-between gap-2 text-xs py-1">
                       <span className="text-[var(--text-muted)]">Climate Rating</span>
-                      <span className="min-w-0 text-right font-mono font-semibold text-[var(--accent)] break-words">Exposure assessed per installation</span>
+                      <span className="min-w-0 text-right font-mono font-semibold text-[var(--accent-text)] break-words">Exposure assessed per installation</span>
                     </div>
                   </div>
 
@@ -243,7 +243,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
             href="/catalog/signage/pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--accent)] bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 border border-[var(--accent)]/30 transition-all whitespace-nowrap shadow-xs gap-1"
+            className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--accent-text)] bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 border border-[var(--accent)]/30 transition-all whitespace-nowrap shadow-xs gap-1"
           >
             <span>Technical Specs PDF</span>
             <span className="text-[10px]">↗</span>
@@ -301,7 +301,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                           type="button"
                           aria-label={`View ${type.name} details`}
                           onClick={() => setActiveProductDetail(getSignageProductDetails(typeKey))}
-                          className="relative mb-4 block aspect-square w-full overflow-hidden rounded-lg border border-[var(--border)] bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                          className="relative mb-4 block aspect-square w-full overflow-hidden rounded-lg border border-[var(--border)] bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-focus)]"
                         >
                           <Image
                             src={image}
@@ -327,7 +327,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                         {type.materials.slice(0, 2).map((mat) => (
                           <span
                             key={mat}
-                            className="text-[9px] text-[var(--accent)] bg-[var(--accent)]/10 px-2 py-0.5 rounded-full"
+                            className="text-[9px] text-[var(--accent-text)] bg-[var(--accent)]/10 px-2 py-0.5 rounded-full"
                           >
                             {mat.replace(/-/g, ' ')}
                           </span>
@@ -336,7 +336,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                       <button
                         type="button"
                         onClick={() => setActiveProductDetail(getSignageProductDetails(typeKey))}
-                        className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent)] hover:underline"
+                        className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent-text)] hover:underline"
                       >
                         View product details
                         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -380,14 +380,14 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                         {guide.recommendedTypes.slice(0, 3).map((t) => (
                           <span
                             key={t}
-                            className="px-2 py-0.5 rounded bg-[var(--accent)]/10 text-[var(--accent)] text-[9px] font-mono uppercase"
+                            className="px-2 py-0.5 rounded bg-[var(--accent)]/10 text-[var(--accent-text)] text-[9px] font-mono uppercase"
                           >
                             {t.replace(/-/g, ' ')}
                           </span>
                         ))}
                       </div>
                       {guide.complianceNotes && (
-                        <p className="text-[10px] text-amber-500 italic">{guide.complianceNotes[0]}</p>
+                        <p className="text-[10px] text-amber-800 dark:text-amber-300 italic">{guide.complianceNotes[0]}</p>
                       )}
                     </div>
                   </Reveal>
@@ -415,7 +415,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                 </p>
                 {WAYFINDING_STANDARDS.osha2007.keyRequirements.slice(0, 6).map((req) => (
                   <div key={req} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
-                    <span className="text-[var(--accent)] mt-0.5">✓</span>
+                    <span className="text-[var(--accent-text)] mt-0.5">✓</span>
                     {req}
                   </div>
                 ))}
@@ -424,7 +424,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                 {['ISO 7010 Standard', 'Bilingual English/Kiswahili', 'Photoluminescent Options'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-xs font-mono uppercase tracking-widest"
+                    className="px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent-text)] text-xs font-mono uppercase tracking-widest"
                   >
                     {tag}
                   </span>
@@ -453,7 +453,7 @@ export function SignageContent({ brand }: { brand: BrandConfig }) {
                     #{product.rank}
                   </span>
                   <h4 className="font-display text-sm text-[var(--text)] mb-1">{product.name}</h4>
-                  <span className="font-mono text-[10px] text-[var(--accent)] block">{product.priceRange}</span>
+                  <span className="font-mono text-[10px] text-[var(--accent-text)] block">{product.priceRange}</span>
                 </div>
               </Reveal>
             ))}

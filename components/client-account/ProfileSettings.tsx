@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent, type InputHTMLAttributes } from 'r
 import { useSession } from 'next-auth/react';
 import type { ClientProfile } from '@/lib/client-profile';
 
-const fieldClass = 'mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20';
+const fieldClass = 'mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent-focus)] focus:ring-2 focus:ring-[var(--accent-focus)]/20';
 
 const contactOptions: Array<{ value: ClientProfile['preferred_contact']; label: string; detail: string }> = [
   { value: 'email', label: 'Email', detail: 'Send follow-up to my account email' },
@@ -101,7 +101,7 @@ export default function ProfileSettings({
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <header>
-        <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">Your account</p>
+        <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent-text)]">Your account</p>
         <h1 className="mt-2 text-3xl font-bold text-[var(--text)]">Profile settings</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
           Keep your contact and business details up to date so our team can follow up on your requests.
@@ -205,7 +205,7 @@ export default function ProfileSettings({
               {contactOptions.map((option) => (
                 <label
                   key={option.value}
-                  className={`flex min-h-20 cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors focus-within:ring-2 focus-within:ring-[var(--accent)]/30 ${
+                  className={`flex min-h-20 cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors focus-within:ring-2 focus-within:ring-[var(--accent-focus)]/30 ${
                     profile.preferred_contact === option.value
                       ? 'border-[var(--accent)] bg-[var(--accent)]/5'
                       : 'border-[var(--border)] hover:border-[var(--accent)]'
@@ -238,7 +238,7 @@ export default function ProfileSettings({
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[var(--text-muted)]">
             Profile details are used to support your Touchline requests. See our{' '}
-            <a href="/privacy" className="font-semibold text-[var(--accent)] hover:underline">Privacy Policy</a>.
+            <a href="/privacy" className="font-semibold text-[var(--accent-text)] hover:underline">Privacy Policy</a>.
           </p>
           <button
             type="submit"

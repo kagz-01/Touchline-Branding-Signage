@@ -39,24 +39,24 @@ export async function Header({ brand }: { brand: BrandConfig | null }) {
             </Link>
 
             <nav className="hidden items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 p-1 shadow-sm backdrop-blur-md lg:flex">
-              <Link href="/" className="flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/10 px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
+              <Link href="/" className="flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/10 px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-text)]">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent)]" />
                 Hub
               </Link>
               <span className="mx-0.5 h-3.5 w-px bg-[var(--border)]" />
-              <a href={brandingUrl} className="flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[#c8960c]">
+              <a href={brandingUrl} className="flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[var(--branding-text)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#c8960c]" />
                 Branding
               </a>
-              <a href={signageUrl} className="flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[#0070f3]">
+              <a href={signageUrl} className="flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[var(--signage-text)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#0070f3]" />
                 Signage
               </a>
-              <a href="https://touchgiftshop.co.ke" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[#9B1B5A]">
+              <a href="https://touchgiftshop.co.ke" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[var(--text)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9B1B5A]" />
                 Gift Shop ↗
               </a>
-              <a href={awardsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[#9B2345]">
+              <a href={awardsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] transition-all hover:bg-[var(--bg-soft)] hover:text-[var(--text)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9B2345]" />
                 Awards ↗
               </a>
@@ -66,6 +66,9 @@ export async function Header({ brand }: { brand: BrandConfig | null }) {
               <ThemeToggle />
               <span className="h-4 w-px bg-[var(--border)]" />
               <HeaderAuthButton brandId="hub" />
+              <Link href="/find-solution" className="rounded-xl px-2 py-2 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text)]">
+                Help me choose
+              </Link>
               <Link href="/book" className="btn-primary rounded-xl px-4 py-2 text-xs font-semibold shadow-sm transition-all hover:shadow">
                 Get a Quote <span>→</span>
               </Link>

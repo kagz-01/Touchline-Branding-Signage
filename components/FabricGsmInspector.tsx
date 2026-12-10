@@ -121,14 +121,14 @@ export function FabricGsmInspector({ onSelectSpec }: { onSelectSpec?: (summary: 
     <div className="card-theme rounded-[var(--radius-lg)] p-6 md:p-10 border border-[var(--border)] shadow-xl">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-[var(--border)]">
         <div>
-          <span className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest font-bold block mb-1">
+          <span className="font-mono text-xs text-[var(--accent-text)] uppercase tracking-widest font-bold block mb-1">
             LABORATORY FABRIC SPECIFIER
           </span>
           <h3 className="font-display text-2xl md:text-3xl text-[var(--text)]">
             Fabric & GSM Durability Inspector
           </h3>
         </div>
-        <div className="px-3 py-1.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-mono text-xs font-semibold">
+        <div className="px-3 py-1.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent-text)] font-mono text-xs font-semibold">
           KBS & Export Quality Standard
         </div>
       </div>
@@ -158,7 +158,7 @@ export function FabricGsmInspector({ onSelectSpec }: { onSelectSpec?: (summary: 
               <label className="text-sm font-semibold text-[var(--text)]">
                 Garment Weight (GSM - Grams per Square Meter)
               </label>
-              <span className="font-mono text-lg font-bold text-[var(--accent)]">
+              <span className="font-mono text-lg font-bold text-[var(--accent-text)]">
                 {currentGsm} GSM
               </span>
             </div>
@@ -175,7 +175,7 @@ export function FabricGsmInspector({ onSelectSpec }: { onSelectSpec?: (summary: 
 
             <div className="flex justify-between text-[11px] font-mono text-[var(--text-muted)]">
               <span>Min: {activeProfile.minGsm} GSM</span>
-              <span className="text-[var(--accent)] font-medium">{gsmWeightLabel}</span>
+              <span className="text-[var(--accent-text)] font-medium">{gsmWeightLabel}</span>
               <span>Max: {activeProfile.maxGsm} GSM</span>
             </div>
           </div>
@@ -192,7 +192,7 @@ export function FabricGsmInspector({ onSelectSpec }: { onSelectSpec?: (summary: 
               <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-wider block mb-1">
                 Optimal Decoration Application
               </span>
-              <p className="text-sm font-bold text-[var(--accent)]">{activeProfile.bestMethod}</p>
+              <p className="text-sm font-bold text-[var(--accent-text)]">{activeProfile.bestMethod}</p>
             </div>
 
             <div className="pt-3 border-t border-[var(--border)]">
@@ -215,7 +215,7 @@ export function FabricGsmInspector({ onSelectSpec }: { onSelectSpec?: (summary: 
               <div>
                 <div className="flex justify-between mb-1.5">
                   <span className="text-[var(--text-muted)]">Fabric Abrasion & Tensile Strength</span>
-                  <span className="font-mono font-bold text-[var(--accent)]">
+                  <span className="font-mono font-bold text-[var(--accent-text)]">
                     {activeProfile.durabilityScore} / 10
                   </span>
                 </div>

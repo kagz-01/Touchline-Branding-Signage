@@ -279,6 +279,12 @@ export function BrandingHome() {
                 >
                   Request Branding Quote
                 </Link>
+                <Link
+                  href="/find-solution?brand=branding"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/5"
+                >
+                  Help me choose
+                </Link>
                 <a
                   href="#methods"
                   className="inline-flex min-h-11 items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium bg-transparent text-white border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all"
@@ -387,14 +393,14 @@ export function BrandingHome() {
             <Link
               href="/catalog/branding/pdf"
               target="_blank"
-              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#c8960c] bg-[#c8960c]/10 hover:bg-[#c8960c]/20 border border-[#c8960c]/30 transition-all whitespace-nowrap shadow-xs flex items-center gap-1 ml-auto"
+              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--accent-text)] bg-[#c8960c]/10 hover:bg-[#c8960c]/20 border border-[#c8960c]/30 transition-all whitespace-nowrap shadow-xs flex items-center gap-1 ml-auto"
             >
               <span>Full Catalog PDF</span>
               <span className="text-[10px]">↗</span>
             </Link>
             <Link
               href="#fast-quote"
-              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#c8960c] hover:bg-[#c8960c]/10 border border-[#c8960c]/20 transition-colors whitespace-nowrap"
+              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--accent-text)] hover:bg-[#c8960c]/10 border border-[#c8960c]/20 transition-colors whitespace-nowrap"
             >
               Quick Quote
             </Link>
@@ -408,7 +414,7 @@ export function BrandingHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] block mb-2 font-semibold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                   Sourcing &amp; Manufacturing
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
@@ -622,7 +628,7 @@ export function BrandingHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2">
                   Production Process
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
@@ -640,7 +646,7 @@ export function BrandingHome() {
               <Reveal key={step.num} delay={i * 80}>
                 <div className="card-surface p-6 sm:p-8 rounded-[var(--radius-lg)] border border-[var(--border)] h-full flex flex-col justify-between">
                   <div>
-                    <span className="font-display text-4xl text-[var(--accent)]/30 block mb-4">
+                    <span className="font-display text-4xl text-[var(--accent-text)]/30 block mb-4">
                       {step.num}
                     </span>
                     <h3 className="font-display text-xl text-[var(--text)] mb-3">{step.title}</h3>
@@ -659,7 +665,7 @@ export function BrandingHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2">
                   Print &amp; Embroidery Guide
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
@@ -684,7 +690,7 @@ export function BrandingHome() {
                 type="button"
                 onClick={() => setActiveComparison(idx)}
                 aria-pressed={activeComparison === idx}
-                className={`inline-flex min-h-11 items-center justify-center px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                className={`inline-flex min-h-11 items-center justify-center px-4 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-focus)] ${
                   activeComparison === idx
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold shadow-md'
                     : 'bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--accent)]'
@@ -699,7 +705,7 @@ export function BrandingHome() {
           <div className="card-surface rounded-[var(--radius-lg)] p-8 sm:p-12 border border-[var(--border)] max-w-4xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-[var(--border)] gap-4">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)]">
                   Selected Production Method
                 </span>
                 <h3 className="font-display text-3xl text-[var(--text)] mt-1">
@@ -759,7 +765,7 @@ export function BrandingHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] block mb-2 font-semibold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                   Procurement Tools
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] font-bold text-balance">
@@ -818,7 +824,7 @@ export function BrandingHome() {
       <section id="climate-zones" className="section-py bg-[var(--bg)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-content mx-auto px-6">
           <div className="mb-8 max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#c8960c] block mb-2 font-semibold">
+            <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
               Climate-aware merchandise
             </span>
             <h2 className="font-display text-3xl sm:text-4xl text-[var(--text)] text-balance mb-3">
@@ -838,7 +844,7 @@ export function BrandingHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2">
                   Quick Quote Request
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">

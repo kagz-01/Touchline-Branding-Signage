@@ -12,7 +12,7 @@ const divisionNames: Record<BrandId, string> = {
   signage: 'Touchline Signage',
 };
 
-const inputClass = 'mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20';
+const inputClass = 'mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent-focus)] focus:ring-2 focus:ring-[var(--accent-focus)]/20';
 
 export default function AccountAccessFlow({
   mode,
@@ -140,11 +140,11 @@ export default function AccountAccessFlow({
     <main className="flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-10">
       <div className="w-full max-w-md">
         <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm sm:p-8">
-          <a href={backHref} className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] hover:underline">
+          <a href={backHref} className="text-xs font-mono uppercase tracking-widest text-[var(--accent-text)] hover:underline">
             ← Back to {divisionNames[division]}
           </a>
           <div className="mt-7">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">Your Touchline account</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent-text)]">Your Touchline account</p>
             <h1 className="mt-2 text-2xl font-bold text-[var(--text)]">{titles[mode]}</h1>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{descriptions[mode]}</p>
           </div>
@@ -242,7 +242,7 @@ export default function AccountAccessFlow({
           )}
 
           <div className="mt-6 text-center text-sm text-[var(--text-muted)]">
-            <Link href={loginHref} className="font-semibold text-[var(--accent)] hover:underline">
+            <Link href={loginHref} className="font-semibold text-[var(--accent-text)] hover:underline">
               Return to sign in
             </Link>
           </div>

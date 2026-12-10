@@ -77,7 +77,7 @@ export default function SupportView() {
         <div className="space-y-3">
           {FAQS.map((faq, i) => (
             <details key={i} className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
-              <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none font-medium text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors">
+              <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none font-medium text-sm text-[var(--text)] hover:text-[var(--accent-text)] transition-colors">
                 {faq.q}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 shrink-0 text-[var(--text-muted)] group-open:rotate-180 transition-transform">
                   <path d="M6 9l6 6 6-6" />

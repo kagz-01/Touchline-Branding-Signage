@@ -39,7 +39,7 @@ export function BrandingROICalculator() {
               Model potential impressions and cost per impression for branded merchandise.
             </p>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-semibold w-fit">
+          <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent-text)] font-semibold w-fit">
             Planning Estimate
           </span>
         </div>
@@ -62,7 +62,7 @@ export function BrandingROICalculator() {
                   : 'bg-[var(--bg-soft)] text-[var(--text)] border-[var(--border)] hover:border-[var(--accent)]/50 hover:bg-[var(--surface)]'
               }`}
             >
-              <span className={`block mb-2 ${selectedProduct === i ? 'text-neutral-950' : 'text-[var(--accent)]'}`}>
+              <span className={`block mb-2 ${selectedProduct === i ? 'text-neutral-950' : 'text-[var(--accent-text)]'}`}>
                 {p.icon}
               </span>
               <span className="text-xs leading-snug">{p.name}</span>
@@ -78,7 +78,7 @@ export function BrandingROICalculator() {
               <label htmlFor="branding-order-quantity" className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider font-semibold">
                 Order Quantity
               </label>
-              <div className="font-mono text-sm font-bold text-[var(--accent)] bg-[var(--bg-soft)] px-2.5 py-0.5 rounded border border-[var(--border)]">
+              <div className="font-mono text-sm font-bold text-[var(--accent-text)] bg-[var(--bg-soft)] px-2.5 py-0.5 rounded border border-[var(--border)]">
                 {quantity.toLocaleString()} units
               </div>
             </div>
@@ -100,7 +100,7 @@ export function BrandingROICalculator() {
                   aria-pressed={quantity === preset}
                   onClick={() => setQuantity(preset)}
                   className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded px-1 transition-colors ${
-                    quantity === preset ? 'text-[var(--accent)] font-bold' : 'hover:text-[var(--text)]'
+                    quantity === preset ? 'text-[var(--accent-text)] font-bold' : 'hover:text-[var(--text)]'
                   }`}
                 >
                   {preset.toLocaleString()}
@@ -115,7 +115,7 @@ export function BrandingROICalculator() {
               <label htmlFor="branding-field-visibility" className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider font-semibold">
                 Visibility Scenario
               </label>
-              <div className="font-mono text-sm font-bold text-[var(--accent)] bg-[var(--bg-soft)] px-2.5 py-0.5 rounded border border-[var(--border)]">
+              <div className="font-mono text-sm font-bold text-[var(--accent-text)] bg-[var(--bg-soft)] px-2.5 py-0.5 rounded border border-[var(--border)]">
                 {impressionsMultiplier}x multiplier
               </div>
             </div>
@@ -156,7 +156,7 @@ export function BrandingROICalculator() {
           <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-wider block mb-1">
             Modelled Impressions
           </span>
-          <span className="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)] block mb-1">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-[var(--accent-text)] block mb-1">
             {totalImpressions.toLocaleString()}
           </span>
           <span className="text-[11px] font-mono text-[var(--text-muted)]">
@@ -165,10 +165,10 @@ export function BrandingROICalculator() {
         </div>
 
         <div className="card-surface rounded-xl p-5 border-2 border-[var(--accent)] text-center shadow-md bg-[var(--surface)]">
-          <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider font-bold block mb-1">
+          <span className="font-mono text-[10px] text-[var(--accent-text)] uppercase tracking-wider font-bold block mb-1">
             Cost Per Impression (CPI)
           </span>
-          <span className="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)] block mb-1">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-[var(--accent-text)] block mb-1">
             KES {costPerImpression < 0.01 ? '< 0.01' : costPerImpression.toFixed(2)}
           </span>
           <span className="text-[11px] font-mono text-[var(--text-muted)]">

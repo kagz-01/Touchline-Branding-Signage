@@ -86,7 +86,7 @@ export default function TermsPage() {
             <h2 className="font-display text-2xl mb-4">8. Refunds and returns</h2>
             <p>
               Due to the custom nature of our products, refunds are limited. See our{' '}
-              <a href="/refunds" className="text-[var(--accent)] underline">Refund Policy</a>{' '}
+              <a href="/refunds" className="text-[var(--accent-text)] underline">Refund Policy</a>{' '}
               for full details.
             </p>
           </section>

@@ -23,9 +23,11 @@ export default function BookPage({ searchParams }: { searchParams?: { brand?: st
   
   // Resolve effective brand: prioritize query param, then header, defaulting to 'branding' on hub
   const effectiveBrandId: 'branding' | 'signage' =
-    requestedBrand === 'signage' || brandFromHeader === 'signage'
-      ? 'signage'
-      : 'branding';
+    requestedBrand === 'branding' || requestedBrand === 'signage'
+      ? requestedBrand
+      : brandFromHeader === 'signage'
+        ? 'signage'
+        : 'branding';
 
   const brand = getBrand(effectiveBrandId);
   const isSignage = brand.id === 'signage';
@@ -88,7 +90,7 @@ export default function BookPage({ searchParams }: { searchParams?: { brand?: st
           <div className="mb-16 max-w-3xl">
             <div className="flex items-center gap-3 mb-6">
               <span className="line-accent" />
-              <span className="text-mono-label text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
+              <span className="text-mono-label text-[10px] uppercase tracking-[0.18em] text-[var(--accent-text)]">
                 {isSignage ? 'Signage enquiry' : 'Branding enquiry'}
               </span>
             </div>
@@ -112,7 +114,7 @@ export default function BookPage({ searchParams }: { searchParams?: { brand?: st
         >
           {trustItems.map((item) => (
             <li key={item.label} className="flex min-w-0 items-center gap-3">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/5 text-[var(--accent)]">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/5 text-[var(--accent-text)]">
                 {item.icon}
               </span>
               <span className="text-mono-label text-[10px] font-medium tracking-wide sm:text-[11px]">

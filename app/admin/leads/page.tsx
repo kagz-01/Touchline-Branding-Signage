@@ -84,7 +84,7 @@ export default function AdminLeadsPage() {
     <div className="max-w-7xl mx-auto px-6 py-10 space-y-8">
       <div className="flex items-end justify-between flex-wrap gap-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)] mb-2">// Leads</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-text)] mb-2">// Leads</p>
           <h1 className="font-display text-3xl md:text-4xl text-[var(--text)]">Enquiries</h1>
         </div>
         {leads.length > 0 && (
@@ -97,7 +97,7 @@ export default function AdminLeadsPage() {
         <select
           value={brandFilter}
           onChange={(e) => setBrandFilter(e.target.value)}
-          className="appearance-none bg-[var(--surface)] border border-[var(--border)] px-4 py-2 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none rounded-[var(--radius-sm)] min-w-[140px]"
+          className="appearance-none bg-[var(--surface)] border border-[var(--border)] px-4 py-2 text-sm text-[var(--text)] focus:border-[var(--accent-focus)] focus:outline-none rounded-[var(--radius-sm)] min-w-[140px]"
         >
           <option value="">All brands</option>
           <option value="branding">Branding</option>
@@ -106,7 +106,7 @@ export default function AdminLeadsPage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="appearance-none bg-[var(--surface)] border border-[var(--border)] px-4 py-2 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none rounded-[var(--radius-sm)] min-w-[140px]"
+          className="appearance-none bg-[var(--surface)] border border-[var(--border)] px-4 py-2 text-sm text-[var(--text)] focus:border-[var(--accent-focus)] focus:outline-none rounded-[var(--radius-sm)] min-w-[140px]"
         >
           <option value="">All statuses</option>
           <option value="new">New</option>
@@ -118,7 +118,7 @@ export default function AdminLeadsPage() {
 
       {error && (
         <div className="bg-[var(--accent)]/5 border border-[var(--accent)]/20 p-4 rounded-[var(--radius-sm)]">
-          <p className="text-sm text-[var(--accent)]">{error}</p>
+          <p className="text-sm text-[var(--accent-text)]">{error}</p>
         </div>
       )}
 
@@ -226,7 +226,7 @@ export default function AdminLeadsPage() {
                       <select
                         value={lead.status}
                         onChange={(e) => updateStatus(lead.id, e.target.value)}
-                        className="appearance-none bg-[var(--bg)] border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none rounded-[var(--radius-sm)]"
+                        className="appearance-none bg-[var(--bg)] border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text)] focus:border-[var(--accent-focus)] focus:outline-none rounded-[var(--radius-sm)]"
                       >
                         <option value="new">New</option>
                         <option value="contacted">Contacted</option>
@@ -239,7 +239,7 @@ export default function AdminLeadsPage() {
                           href={`https://desk.touchlineltd.co.ke/quotes/${lead.converted_task_id}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs text-[var(--accent)] hover:underline inline-flex items-center gap-1 font-mono"
+                          className="text-xs text-[var(--accent-text)] hover:underline inline-flex items-center gap-1 font-mono"
                         >
                           View Quote in TouchDesk ↗
                         </a>
@@ -248,7 +248,7 @@ export default function AdminLeadsPage() {
                           href="https://desk.touchlineltd.co.ke/requests"
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs border border-[var(--border)] px-3 py-1.5 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors rounded-[var(--radius-sm)] inline-flex items-center gap-1.5"
+                          className="text-xs border border-[var(--border)] px-3 py-1.5 hover:border-[var(--accent)] hover:text-[var(--accent-text)] transition-colors rounded-[var(--radius-sm)] inline-flex items-center gap-1.5"
                         >
                           Open in TouchDesk ↗
                         </a>

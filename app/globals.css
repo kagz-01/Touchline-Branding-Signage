@@ -20,7 +20,11 @@ html,
   --text-muted:  #5c5347;
   --accent:      #c8960c;
   --accent-warm: #d4a017;
-  --accent-ink:  #ffffff;
+  --accent-ink:  #09090b;
+  --accent-text: #8b6914;
+  --accent-focus: #8b6914;
+  --branding-text: #8b6914;
+  --signage-text: #005bb5;
   --accent2:     #0070f3;
   --border:      rgba(0, 0, 0, 0.12);
   --shadow:      rgba(0, 0, 0, 0.08);
@@ -37,6 +41,10 @@ html,
   --accent:      #d4a820;
   --accent-warm: #0070f3;
   --accent-ink:  #09090b;
+  --accent-text: #d4a820;
+  --accent-focus: #d4a820;
+  --branding-text: #d4a820;
+  --signage-text: #38bdf8;
   --accent2:     #0070f3;
   --border:      rgba(255, 255, 255, 0.12);
   --shadow:      rgba(0, 0, 0, 0.45);
@@ -66,7 +74,11 @@ html[data-brand='branding'],
   --text-muted:  #5f5035;
   --accent:      #c8960c;
   --accent-warm: #d4a820;
-  --accent-ink:  #ffffff;
+  --accent-ink:  #0c0a06;
+  --accent-text: #8b6914;
+  --accent-focus: #8b6914;
+  --branding-text: #8b6914;
+  --signage-text: #005bb5;
   --accent2:     #8b6914;
   --border:      rgba(200, 150, 12, 0.24);
   --shadow:      rgba(26, 20, 8, 0.08);
@@ -100,6 +112,10 @@ html[data-brand='signage'],
   --accent:      #0070f3;
   --accent-warm: #0ea5e9;
   --accent-ink:  #ffffff;
+  --accent-text: #005bb5;
+  --accent-focus: #005bb5;
+  --branding-text: #8b6914;
+  --signage-text: #005bb5;
   --accent2:     #0284c7;
   --border:      rgba(0, 112, 243, 0.16);
   --shadow:      rgba(10, 22, 40, 0.06);
@@ -131,7 +147,11 @@ html[data-brand='hub'],
   --text-muted:  #4f473c;
   --accent:      #c8960c;
   --accent-warm: #d4a017;
-  --accent-ink:  #ffffff;
+  --accent-ink:  #09090b;
+  --accent-text: #005bb5;
+  --accent-focus: #005bb5;
+  --branding-text: #8b6914;
+  --signage-text: #005bb5;
   --accent2:     #0070f3;
   --border:      rgba(200, 150, 12, 0.14);
   --shadow:      rgba(13, 11, 8, 0.05);
@@ -167,6 +187,10 @@ html.dark [data-brand='branding'],
   --accent:      #d4a820;
   --accent-warm: #e8bc30;
   --accent-ink:  #0c0a06;
+  --accent-text: #d4a820;
+  --accent-focus: #d4a820;
+  --branding-text: #d4a820;
+  --signage-text: #38bdf8;
   --accent2:     #c8960c;
   --border:      rgba(212, 168, 32, 0.18);
   --shadow:      rgba(0, 0, 0, 0.45);
@@ -196,6 +220,10 @@ html.dark [data-brand='signage'],
   --accent:      #0070f3;
   --accent-warm: #38bdf8;
   --accent-ink:  #ffffff;
+  --accent-text: #38bdf8;
+  --accent-focus: #0070f3;
+  --branding-text: #d4a820;
+  --signage-text: #38bdf8;
   --accent2:     #0284c7;
   --border:      rgba(0, 112, 243, 0.22);
   --shadow:      rgba(0, 0, 0, 0.5);
@@ -225,6 +253,10 @@ html.dark [data-brand='hub'],
   --accent:      #d4a017;
   --accent-warm: #0070f3;
   --accent-ink:  #09090b;
+  --accent-text: #d4a017;
+  --accent-focus: #d4a017;
+  --branding-text: #d4a820;
+  --signage-text: #38bdf8;
   --accent2:     #0070f3;
   --border:      rgba(255, 255, 255, 0.12);
   --shadow:      rgba(0, 0, 0, 0.45);
@@ -309,7 +341,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-focus);
   outline-offset: 2px;
 }
 
@@ -419,7 +451,7 @@ body {
   .accent-word {
     font-family: var(--font-editorial);
     font-style: italic;
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .text-display {
@@ -442,7 +474,7 @@ body {
     font-size: 0.625rem;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .text-overline {
@@ -505,7 +537,7 @@ body {
 
   .btn-secondary:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .btn-ghost {
@@ -521,7 +553,7 @@ body {
   }
 
   .btn-ghost:hover {
-    color: var(--accent);
+    color: var(--accent-text);
     background-color: color-mix(in srgb, var(--accent) 5%, transparent);
   }
 

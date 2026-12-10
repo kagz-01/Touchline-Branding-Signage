@@ -9,9 +9,11 @@ export default function ServicesPage({ searchParams }: { searchParams?: { brand?
   const requestedBrand = searchParams?.brand;
   
   const effectiveBrandId: 'branding' | 'signage' =
-    requestedBrand === 'signage' || brandFromHeader === 'signage'
-      ? 'signage'
-      : 'branding';
+    requestedBrand === 'branding' || requestedBrand === 'signage'
+      ? requestedBrand
+      : brandFromHeader === 'signage'
+        ? 'signage'
+        : 'branding';
 
   const brand = getBrand(effectiveBrandId);
 

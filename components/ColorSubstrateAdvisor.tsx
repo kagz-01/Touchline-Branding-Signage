@@ -114,14 +114,14 @@ export function ColorSubstrateAdvisor() {
     <div className="card-theme rounded-[var(--radius-lg)] p-6 md:p-10 border border-[var(--border)] shadow-xl">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-[var(--border)]">
         <div>
-          <span className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest font-bold block mb-1">
+          <span className="font-mono text-xs text-[var(--accent-text)] uppercase tracking-widest font-bold block mb-1">
             CHROMATIC QUALITY CONTROL
           </span>
           <h3 className="font-display text-2xl md:text-3xl text-[var(--text)]">
             Pantone & Substrate Color Fidelity Advisor
           </h3>
         </div>
-        <div className="px-3 py-1.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-mono text-xs font-semibold">
+        <div className="px-3 py-1.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent-text)] font-mono text-xs font-semibold">
           ISO 105-C06 Colorfast Standard
         </div>
       </div>
@@ -200,16 +200,16 @@ export function ColorSubstrateAdvisor() {
             />
 
             <div className="relative z-10 flex justify-between items-start">
-              <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/40 text-white backdrop-blur-sm">
+              <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/80 text-white backdrop-blur-sm">
                 Ground: {substrate.name}
               </span>
               <span
                 className={`font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded ${
                   substrate.colorShiftRisk === 'Zero'
-                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                    ? 'bg-neutral-950/85 text-emerald-300 border border-emerald-300/40'
                     : substrate.colorShiftRisk === 'Low'
-                    ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
-                    : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                    ? 'bg-neutral-950/85 text-blue-300 border border-blue-300/40'
+                    : 'bg-neutral-950/85 text-amber-200 border border-amber-200/40'
                 }`}
               >
                 Fidelity Risk: {substrate.colorShiftRisk}
@@ -232,7 +232,7 @@ export function ColorSubstrateAdvisor() {
               </span>
             </div>
 
-            <div className="relative z-10 flex justify-between items-end text-[11px] font-mono text-black/70 dark:text-white/70">
+            <div className="relative z-10 flex justify-between items-end rounded bg-black/80 px-2 py-1 text-[11px] font-mono text-white">
               <span>Touchline Calibration Unit #04</span>
               <span>100% Anti-Migration Block</span>
             </div>
@@ -242,7 +242,7 @@ export function ColorSubstrateAdvisor() {
         {/* Right: Technical Engineering Diagnostics */}
         <div className="lg:col-span-7 space-y-4">
           <div className="p-5 rounded-lg bg-[var(--bg-soft)] border border-[var(--border)]">
-            <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider font-bold block mb-1">
+            <span className="font-mono text-[10px] text-[var(--accent-text)] uppercase tracking-wider font-bold block mb-1">
               Production Recommendation
             </span>
             <h4 className="font-display text-lg font-bold text-[var(--text)] mb-2">
@@ -260,9 +260,9 @@ export function ColorSubstrateAdvisor() {
               </span>
               <div className="text-sm font-bold text-[var(--text)]">
                 {substrate.underbaseRequired ? (
-                  <span className="text-amber-500">YES — Double White Barrier</span>
+                  <span className="text-amber-800 dark:text-amber-300">YES — Double White Barrier</span>
                 ) : (
-                  <span className="text-emerald-500">NO — Direct Pigment Strike</span>
+                  <span className="text-emerald-800 dark:text-emerald-300">NO — Direct Pigment Strike</span>
                 )}
               </div>
               <span className="text-[10px] text-[var(--text-muted)]">

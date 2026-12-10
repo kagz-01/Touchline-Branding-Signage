@@ -19,7 +19,7 @@ const statusColors: Record<string, string> = {
 function KpiCard({ label, value, icon, href }: { label: string; value: number; icon: React.ReactNode; href: string }) {
   return (
     <Link href={href} className="card-surface group flex items-center gap-4 p-5 rounded-2xl hover:border-[var(--accent)] transition-all">
-      <span className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)] transition-all">
+      <span className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent-text)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)] transition-all">
         {icon}
       </span>
       <div>
@@ -106,7 +106,7 @@ export default function Overview() {
         <div>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-mono uppercase tracking-widest text-[var(--text-muted)]">Recent Requests</h2>
-            <Link href="/client-dashboard/requests" className="text-xs text-[var(--accent)] hover:underline">View all</Link>
+            <Link href="/client-dashboard/requests" className="text-xs text-[var(--accent-text)] hover:underline">View all</Link>
           </div>
           <div className="space-y-2">
             {requests.map((r) => (
@@ -145,7 +145,7 @@ export default function Overview() {
         <div>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-mono uppercase tracking-widest text-[var(--text-muted)]">Recent Documents</h2>
-            <Link href="/client-dashboard/documents" className="text-xs text-[var(--accent)] hover:underline">View all</Link>
+            <Link href="/client-dashboard/documents" className="text-xs text-[var(--accent-text)] hover:underline">View all</Link>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-[var(--border)]">
             <table className="w-full text-sm">

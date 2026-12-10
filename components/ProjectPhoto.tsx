@@ -122,7 +122,7 @@ export function ProjectPhoto({
       {/* Hover Scrim */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none p-6 flex items-end">
         <div>
-          <p className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] mb-1">
+          <p className="text-xs font-mono uppercase tracking-widest text-[var(--accent-text)] mb-1">
             {division === 'branding' ? 'Touchline Branding' : 'Touchline Signage'}
           </p>
           <p className="text-sm font-semibold text-white">{alt}</p>

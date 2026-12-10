@@ -31,7 +31,7 @@ export function ProcessSteps({
                 {i < steps.length - 1 && (
                   <div className="hidden md:block absolute top-6 left-[calc(100%+0.5rem)] w-[calc(100%-1rem)] h-px bg-[var(--border)]" />
                 )}
-                <div className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest mb-3">
+                <div className="font-mono text-xs text-[var(--accent-text)] uppercase tracking-widest mb-3">
                   {step.number}
                 </div>
                 <h3 className="font-display text-xl mb-2 text-[var(--text)]">

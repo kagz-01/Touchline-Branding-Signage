@@ -39,7 +39,7 @@ export function ServicesGrid({ brand, limit }: { brand: BrandConfig; limit?: num
                     key={service.name}
                     className={`glass rounded-[var(--radius-md)] p-6 group tilt-card stagger-${Math.min(i + 1, 6)}`}
                   >
-                    <h4 className="font-display text-base text-[var(--text)] mb-2 group-hover:text-[var(--accent)] transition-colors">
+                    <h4 className="font-display text-base text-[var(--text)] mb-2 group-hover:text-[var(--accent-text)] transition-colors">
                       {service.name}
                     </h4>
                     <p className="text-[var(--text-muted)] text-sm leading-relaxed mb-3">

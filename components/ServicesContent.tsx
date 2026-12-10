@@ -114,7 +114,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
               <Reveal>
                 <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/25">
                   <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-                  <span className="font-mono text-[11px] font-semibold text-[var(--accent)] tracking-widest uppercase">
+                  <span className="font-mono text-[11px] font-semibold text-[var(--accent-text)] tracking-widest uppercase">
                     Manufacturing Capabilities & Services
                   </span>
                 </div>
@@ -144,7 +144,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                     className="btn-secondary px-5 py-3 text-sm font-semibold flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] text-[var(--text)] transition-all shadow-xs"
                   >
                     <span>Download Spec PDF</span>
-                    <span className="text-xs text-[var(--accent)]">↓</span>
+                    <span className="text-xs text-[var(--accent-text)]">↓</span>
                   </Link>
                   <a href="#capabilities" className="btn-secondary glass-subtle px-5 py-3 text-sm font-medium">
                     Browse Capabilities
@@ -177,10 +177,10 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                 <div className="card-theme rounded-2xl border border-[var(--border)] overflow-hidden shadow-xl p-5 space-y-4 bg-[var(--surface)]">
                   {/* Card Header Spec Tag */}
                   <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 text-xs">
-                    <span className="font-mono text-[11px] font-bold text-[var(--accent)] tracking-wider">
+                    <span className="font-mono text-[11px] font-bold text-[var(--accent-text)] tracking-wider">
                       SPEC-APP-001 // NAIROBI PLANT
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-semibold">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 font-mono text-[10px] font-semibold">
                       Production Ready
                     </span>
                   </div>
@@ -190,7 +190,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                     type="button"
                     aria-label={`View ${BRANDING_CAPABILITIES[0].title} details`}
                     onClick={() => setActiveCapability(BRANDING_CAPABILITIES[0])}
-                    className="relative block w-full rounded-xl overflow-hidden border border-[var(--border)] bg-white p-0 text-left group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                    className="relative block w-full rounded-xl overflow-hidden border border-[var(--border)] bg-white p-0 text-left group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-focus)]"
                   >
                     <Image
                       src="/images/branding/apparel-executive-polo.webp"
@@ -226,7 +226,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                     </div>
                     <div className="flex items-center justify-between text-xs py-1">
                       <span className="text-[var(--text-muted)]">Turnaround Target</span>
-                      <span className="font-mono font-semibold text-[var(--accent)]">3-5 Days Milestone Batch</span>
+                      <span className="font-mono font-semibold text-[var(--accent-text)]">3-5 Days Milestone Batch</span>
                     </div>
                   </div>
 
@@ -298,7 +298,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
           <Link
             href="/catalog/branding/pdf"
             target="_blank"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--accent)] bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 border border-[var(--accent)]/30 transition-all whitespace-nowrap shadow-xs flex items-center gap-1"
+            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--accent-text)] bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 border border-[var(--accent)]/30 transition-all whitespace-nowrap shadow-xs flex items-center gap-1"
           >
             <span>Full Catalog PDF</span>
             <span className="text-[10px]">↗</span>
@@ -311,7 +311,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-16">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 In-House Production Divisions
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
@@ -335,7 +335,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                   aria-label={`View details for ${capability.title}`}
                   aria-haspopup="dialog"
                   onClick={() => setActiveCapability(capability)}
-                  className="block w-full cursor-pointer rounded-[var(--radius-md)] p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                  className="block w-full cursor-pointer rounded-[var(--radius-md)] p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-focus)]"
                 >
                   <ProjectPhoto
                     src={capability.image}
@@ -347,7 +347,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                   />
                 </button>
                 <div className="pt-2">
-                  <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider block mb-1">
+                  <span className="font-mono text-[10px] text-[var(--accent-text)] uppercase tracking-wider block mb-1">
                     {capability.category}
                   </span>
                   <h3 className="font-display text-xl text-[var(--text)] font-semibold mb-2">
@@ -366,7 +366,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                   <button
                     type="button"
                     onClick={() => setActiveCapability(capability)}
-                    className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent)] hover:underline"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent-text)] hover:underline"
                   >
                     View product details
                     <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -395,7 +395,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 Interactive Specifier Tool
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
@@ -418,7 +418,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 Direct TouchDesk Quotation Engine
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
@@ -441,7 +441,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 Colorfast Science
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
@@ -464,7 +464,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 Multi-county Delivery Planning
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
@@ -487,7 +487,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 Technical Comparison
               </span>
               <h2 className="font-display text-3xl md:text-4xl text-[var(--text)] mb-4">
@@ -513,10 +513,10 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold ${
                             method.costLevel === 'Low'
-                              ? 'bg-emerald-500/20 text-emerald-400'
+                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300'
                               : method.costLevel === 'Medium'
-                              ? 'bg-amber-500/20 text-amber-400'
-                              : 'bg-blue-500/20 text-blue-400'
+                              ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300'
+                              : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300'
                           }`}
                         >
                           {method.costLevel} Cost
@@ -533,7 +533,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                       {method.climateConsiderations.map((tip) => (
                         <span
                           key={tip}
-                          className="text-[9px] text-[var(--accent)] bg-[var(--accent)]/10 px-2 py-0.5 rounded-full"
+                          className="text-[9px] text-[var(--accent-text)] bg-[var(--accent)]/10 px-2 py-0.5 rounded-full"
                         >
                           {tip}
                         </span>
@@ -552,7 +552,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 Industry Solutions
               </span>
               <h2 className="font-display text-3xl md:text-4xl text-[var(--text)] mb-4">
@@ -581,14 +581,14 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
                         {guide.recommendedMethods.slice(0, 3).map((m) => (
                           <span
                             key={m}
-                            className="px-2 py-0.5 rounded bg-[var(--accent)]/10 text-[var(--accent)] text-[9px] font-mono uppercase"
+                            className="px-2 py-0.5 rounded bg-[var(--accent)]/10 text-[var(--accent-text)] text-[9px] font-mono uppercase"
                           >
                             {m.replace(/-/g, ' ')}
                           </span>
                         ))}
                       </div>
                       {guide.complianceNotes && (
-                        <p className="text-[10px] text-amber-500/90 italic pt-2 border-t border-[var(--border)]">
+                        <p className="text-[10px] text-amber-800 dark:text-amber-300 italic pt-2 border-t border-[var(--border)]">
                           {guide.complianceNotes[0]}
                         </p>
                       )}
@@ -606,7 +606,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 Climate Adaptation
               </span>
               <h2 className="font-display text-3xl md:text-4xl text-[var(--text)] mb-4">
@@ -628,7 +628,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                 TouchDesk Intake
               </span>
               <h2 className="font-display text-3xl md:text-4xl text-[var(--text)] mb-4">

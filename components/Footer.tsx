@@ -78,7 +78,7 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow on Instagram"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
             >
               <InstagramIcon />
             </a>
@@ -87,7 +87,7 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Connect on LinkedIn"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
             >
               <LinkedInIcon />
             </a>
@@ -98,10 +98,10 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
         <div className="col-span-2 md:col-span-1">
           <p className="mb-2 font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">Explore</p>
           <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] md:flex-col md:gap-x-0">
-            <li><a href={brandingUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">Branding &amp; apparel</a></li>
-            <li><a href={signageUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">Signage &amp; fabrication</a></li>
-            <li><a href="https://touchgiftshop.co.ke" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]" target="_blank" rel="noopener noreferrer">Corporate gifts</a></li>
-            <li><a href={awardsUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]" target="_blank" rel="noopener noreferrer">Awards &amp; trophies</a></li>
+            <li><a href={brandingUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]">Branding &amp; apparel</a></li>
+            <li><a href={signageUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]">Signage &amp; fabrication</a></li>
+            <li><a href="https://touchgiftshop.co.ke" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]" target="_blank" rel="noopener noreferrer">Corporate gifts</a></li>
+            <li><a href={awardsUrl} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]" target="_blank" rel="noopener noreferrer">Awards &amp; trophies</a></li>
           </ul>
         </div>
 
@@ -109,9 +109,9 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
         <div className="hidden md:block">
           <p className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Company</p>
           <ul className="space-y-1 text-sm text-[var(--text-muted)]">
-            <li><Link href={`/portfolio${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Portfolio</Link></li>
-            <li><Link href={`/services${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Services</Link></li>
-            <li><Link href={`/book${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Get a Quote</Link></li>
+            <li><Link href={`/portfolio${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent-text)] transition-colors">Portfolio</Link></li>
+            <li><Link href={`/services${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent-text)] transition-colors">Services</Link></li>
+            <li><Link href={`/book${brandQuery}`} className="flex min-h-11 items-center hover:text-[var(--accent-text)] transition-colors">Get a Quote</Link></li>
           </ul>
         </div>
 
@@ -121,12 +121,12 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
           {effectiveBrand ? (
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] md:flex-col md:gap-x-0">
               <li>
-                <a href={`tel:${effectiveBrand.contactPhone}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">
+                <a href={`tel:${effectiveBrand.contactPhone}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]">
                   {effectiveBrand.contactPhone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${effectiveBrand.contactEmail}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">
+                <a href={`mailto:${effectiveBrand.contactEmail}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]">
                   {effectiveBrand.contactEmail}
                 </a>
               </li>
@@ -135,23 +135,23 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
                   href={buildWhatsAppUrl(whatsappMsg, whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-[var(--accent)]"
+                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-[var(--accent-text)]"
                 >
                   <WhatsAppIcon /> WhatsApp us
                 </a>
               </li>
-              <li><Link href={`/book${brandQuery}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">Book a site visit →</Link></li>
+              <li><Link href={`/book${brandQuery}`} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]">Book a site visit →</Link></li>
             </ul>
           ) : (
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] md:flex-col md:gap-x-0">
-              <li><a href="tel:+254700485400" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">+254 700 485400</a></li>
-              <li><a href="mailto:info@touchlineltd.co.ke" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent)]">info@touchlineltd.co.ke</a></li>
+              <li><a href="tel:+254700485400" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]">+254 700 485400</a></li>
+              <li><a href="mailto:info@touchlineltd.co.ke" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--accent-text)]">info@touchlineltd.co.ke</a></li>
               <li>
                 <a
                   href={buildWhatsAppUrl(whatsappMsg, whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-[var(--accent)]"
+                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-[var(--accent-text)]"
                 >
                   <WhatsAppIcon /> WhatsApp us
                 </a>
@@ -170,13 +170,13 @@ export async function Footer({ brand }: { brand: BrandConfig | null }) {
             <span className="hidden sm:inline">Nairobi, Kenya</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] sm:gap-4">
-            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Privacy</Link>
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-[var(--accent-text)] transition-colors">Privacy</Link>
             <span>·</span>
-            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Terms</Link>
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-[var(--accent-text)] transition-colors">Terms</Link>
             <span>·</span>
-            <Link href="/refunds" className="inline-flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Refunds</Link>
+            <Link href="/refunds" className="inline-flex min-h-11 items-center hover:text-[var(--accent-text)] transition-colors">Refunds</Link>
             <span>·</span>
-            <Link href="/cookies" className="inline-flex min-h-11 items-center hover:text-[var(--accent)] transition-colors">Cookies</Link>
+            <Link href="/cookies" className="inline-flex min-h-11 items-center hover:text-[var(--accent-text)] transition-colors">Cookies</Link>
           </div>
         </div>
       </div>

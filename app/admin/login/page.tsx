@@ -52,7 +52,7 @@ function LoginCard() {
         {/* Main card */}
         <div className="border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-10 space-y-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[var(--accent)] mb-2 block">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[var(--accent-text)] mb-2 block">
               // SECURE ACCESS
             </p>
             <h1 className="font-display text-4xl sm:text-5xl uppercase leading-none font-bold">
@@ -78,7 +78,7 @@ function LoginCard() {
                 value={email}
                 autoComplete="username"
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)] text-[var(--text)] font-mono"
+                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent-focus)] text-[var(--text)] font-mono"
               />
             </div>
 
@@ -92,7 +92,7 @@ function LoginCard() {
                 placeholder="Enter admin password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)] text-[var(--text)] font-mono"
+                className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent-focus)] text-[var(--text)] font-mono"
               />
             </div>
 

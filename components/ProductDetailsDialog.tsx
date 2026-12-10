@@ -102,7 +102,7 @@ export function ProductDetailsDialog({
         <div className="flex min-h-0 flex-col p-5 sm:p-8">
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>
-              <span className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-[var(--accent)]">
+              <span className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-[var(--accent-text)]">
                 Product overview
               </span>
               <h2 id="product-dialog-title" className="font-display text-2xl font-bold text-[var(--text)]">

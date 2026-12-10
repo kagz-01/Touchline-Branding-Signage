@@ -99,7 +99,7 @@ function NavLink({ item, collapsed }: { item: typeof NAV[0]; collapsed?: boolean
       aria-current={isActive ? 'page' : undefined}
       title={collapsed ? item.label : undefined}
     >
-      <span className={`flex-shrink-0 ${isActive ? 'text-[var(--accent-ink)]' : 'text-[var(--text-muted)] group-hover:text-[var(--accent)]'} transition-colors`}>
+      <span className={`flex-shrink-0 ${isActive ? 'text-[var(--accent-ink)]' : 'text-[var(--text-muted)] group-hover:text-[var(--accent-text)]'} transition-colors`}>
         {item.icon}
       </span>
       {!collapsed && <span>{item.label}</span>}
@@ -124,7 +124,7 @@ export default function ClientDashboardShell({
       <aside className="hidden md:flex flex-col w-64 shrink-0 border-r border-[var(--border)] bg-[var(--bg-soft)] sticky top-0 h-screen overflow-y-auto">
         {/* Logo area */}
         <div className="flex items-center justify-between gap-3 px-5 py-5 border-b border-[var(--border)]">
-          <Link href={returnHref} className="text-xs font-mono text-[var(--accent)] uppercase tracking-widest hover:opacity-80 transition-opacity">
+          <Link href={returnHref} className="text-xs font-mono text-[var(--accent-text)] uppercase tracking-widest hover:opacity-80 transition-opacity">
             ← Touchline
           </Link>
           <ThemeToggle />
@@ -166,7 +166,7 @@ export default function ClientDashboardShell({
       <div className="flex-1 flex flex-col min-w-0">
         {/* Mobile top bar */}
         <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[var(--bg-soft)] border-b border-[var(--border)]">
-          <Link href={returnHref} className="text-xs font-mono text-[var(--accent)] uppercase tracking-widest">← Touchline</Link>
+          <Link href={returnHref} className="text-xs font-mono text-[var(--accent-text)] uppercase tracking-widest">← Touchline</Link>
           <span className="text-sm font-semibold text-[var(--text)]">My Account</span>
           <div className="flex items-center gap-2">
             <ThemeToggle />
@@ -202,7 +202,7 @@ function MobileNavItem({ item }: { item: typeof NAV[0] }) {
     <Link
       href={item.href}
       className={`relative flex flex-col items-center gap-1 py-3 text-[10px] font-medium uppercase tracking-wide transition-all active:scale-95 ${
-        isActive ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
+        isActive ? 'text-[var(--accent-text)]' : 'text-[var(--text-muted)]'
       }`}
     >
       {isActive && (

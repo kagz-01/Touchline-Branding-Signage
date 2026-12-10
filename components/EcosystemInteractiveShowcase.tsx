@@ -256,7 +256,7 @@ export function EcosystemInteractiveShowcase() {
         <Reveal>
           <div className="mb-8 grid gap-5 sm:mb-10 md:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] md:items-end md:gap-10">
             <div>
-              <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+              <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
                 Four divisions · one group
               </p>
               <h2 className="font-display text-3xl sm:text-5xl text-[var(--text)]">
@@ -521,7 +521,7 @@ export function EcosystemInteractiveShowcase() {
                         {item.badge}
                       </span>
                     </div>
-                    <h4 className="mb-1.5 line-clamp-1 font-display text-xs leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent)] sm:mb-2 sm:text-base">
+                    <h4 className="mb-1.5 line-clamp-1 font-display text-xs leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent-text)] sm:mb-2 sm:text-base">
                       {item.name}
                     </h4>
                     <div className="mb-2.5 space-y-0.5 sm:mb-3 sm:space-y-1">

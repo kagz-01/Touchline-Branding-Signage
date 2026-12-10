@@ -48,7 +48,7 @@ export function MobileNavigation({
           <span className="truncate font-semibold">{currentPlatform.label.replace('Touchline ', '')}</span>
         </span>
         <svg
-          className="h-4 w-4 shrink-0 text-[var(--accent)] transition-transform group-open:rotate-180"
+          className="h-4 w-4 shrink-0 text-[var(--accent-text)] transition-transform group-open:rotate-180"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -62,7 +62,7 @@ export function MobileNavigation({
       <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-[70] max-h-[min(70dvh,28rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-2xl">
         {availablePlatforms.map((platform) => {
           const isCurrent = platform.id === currentBrandId;
-          const linkClass = `flex min-h-14 items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+          const linkClass = `flex min-h-14 items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] ${
             isCurrent ? 'bg-[var(--bg)]' : ''
           }`;
           const content = (
@@ -91,6 +91,14 @@ export function MobileNavigation({
             </a>
           );
         })}
+        <a
+          href={currentBrandId === 'branding' || currentBrandId === 'signage'
+            ? `/find-solution?brand=${currentBrandId}`
+            : '/find-solution'}
+          className="mt-1 flex min-h-12 items-center rounded-xl border-t border-[var(--border)] px-3 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:bg-[var(--bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)]"
+        >
+          Help me choose <span className="ml-auto" aria-hidden="true">→</span>
+        </a>
       </div>
     </details>
   );

@@ -52,7 +52,9 @@ export function DivisionProductCatalog({
 
   const isSignage = division === 'signage';
   const accentColor = isSignage ? '#0070f3' : '#c8960c';
-  const accentBadgeBg = isSignage ? 'bg-[#0070f3]/10 text-[#38bdf8] border-[#0070f3]/25' : 'bg-[#c8960c]/10 text-[#d4a820] border-[#c8960c]/25';
+  const accentBadgeBg = isSignage
+    ? 'bg-[#0070f3]/10 text-[var(--signage-text)] border-[#0070f3]/25'
+    : 'bg-[#c8960c]/10 text-[var(--branding-text)] border-[#c8960c]/25';
 
   // Filter products by category and search query
   const filteredProducts = useMemo(() => {
@@ -191,7 +193,7 @@ export function DivisionProductCatalog({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by SKU, product name, material..."
-              className="w-full px-4 py-2.5 pl-10 rounded-xl text-xs sm:text-sm bg-[var(--bg-soft)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all"
+              className="w-full px-4 py-2.5 pl-10 rounded-xl text-xs sm:text-sm bg-[var(--bg-soft)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-all"
             />
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 absolute left-3.5 top-3.5 text-[var(--text-muted)] pointer-events-none">
               <circle cx="11" cy="11" r="8" />
@@ -219,13 +221,18 @@ export function DivisionProductCatalog({
                   onClick={() => setSelectedCategory(cat.slug)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all flex items-center gap-2 shrink-0 ${
                     isSelected
-                      ? 'text-white font-semibold shadow-md'
+                      ? `${isSignage ? 'text-white' : 'text-[var(--accent-ink)]'} font-semibold shadow-md`
                       : 'bg-[var(--bg-soft)] text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--border)]'
                   }`}
                   style={isSelected ? { backgroundColor: accentColor } : {}}
                 >
                   <span>{cat.label}</span>
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-black/25 text-white' : 'bg-[var(--bg)] text-[var(--text-muted)]'}`}>
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected
+                    ? isSignage
+                      ? 'bg-black/25 text-white'
+                      : 'bg-black/10 text-[var(--accent-ink)]'
+                    : 'bg-[var(--bg)] text-[var(--text-muted)]'
+                  }`}>
                     {count}
                   </span>
                 </button>
@@ -284,7 +291,7 @@ export function DivisionProductCatalog({
                 <div className="p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-2 mb-1">
                     {p.sku && (
-                      <span className="font-mono text-[10px] text-[var(--accent)] font-semibold">
+                      <span className="font-mono text-[10px] text-[var(--accent-text)] font-semibold">
                         SKU: {p.sku}
                       </span>
                     )}
@@ -295,7 +302,7 @@ export function DivisionProductCatalog({
                     )}
                   </div>
 
-                  <h3 className="font-display text-base text-[var(--text)] font-semibold mb-2 group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                  <h3 className="font-display text-base text-[var(--text)] font-semibold mb-2 group-hover:text-[var(--accent-text)] transition-colors line-clamp-1">
                     {p.title}
                   </h3>
 
@@ -339,7 +346,7 @@ export function DivisionProductCatalog({
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all flex items-center gap-1 shrink-0"
+                    className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] transition-all flex items-center gap-1 shrink-0"
                   >
                     <span>Instant Quote</span>
                     <span>→</span>
@@ -406,7 +413,7 @@ export function DivisionProductCatalog({
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     {activeModalProduct.sku && (
-                      <span className="font-mono text-xs text-[var(--accent)] font-semibold">
+                      <span className="font-mono text-xs text-[var(--accent-text)] font-semibold">
                         SKU: {activeModalProduct.sku}
                       </span>
                     )}

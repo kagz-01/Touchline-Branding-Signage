@@ -102,7 +102,7 @@ export function BottomNav({ brand }: { brand: BrandConfig | null }) {
             href={href}
             aria-current={active ? 'page' : undefined}
             className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 text-[10px] font-mono uppercase tracking-wider transition-all duration-150 active:scale-95 ${
-              active ? 'font-bold text-[var(--accent)]' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+              active ? 'font-bold text-[var(--accent-text)]' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
             }`}
           >
             <span className={`relative flex items-center justify-center rounded-full px-3 py-1 transition-colors ${active ? 'bg-[var(--accent)]/15' : ''}`}>

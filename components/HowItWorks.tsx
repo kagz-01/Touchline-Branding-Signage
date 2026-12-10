@@ -41,7 +41,7 @@ export function HowItWorks({
       <div className="max-w-content mx-auto px-6">
         <Reveal>
           <div className="mb-8 text-left sm:mb-12 md:text-center">
-            <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+            <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
               {kicker}
             </p>
             <h2 className="font-display text-3xl text-[var(--text)] md:text-4xl">
@@ -70,7 +70,7 @@ export function HowItWorks({
               <Reveal delay={i * 120}>
                 <div className="relative flex items-start gap-4 text-left md:block md:text-center">
                   <div className="relative z-10 mb-0 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[var(--accent)] bg-[var(--surface)] md:mx-auto md:mb-6 md:h-16 md:w-16">
-                    <span className="font-mono text-sm font-bold text-[var(--accent)] md:text-base">
+                    <span className="font-mono text-sm font-bold text-[var(--accent-text)] md:text-base">
                       {step.number}
                     </span>
                   </div>

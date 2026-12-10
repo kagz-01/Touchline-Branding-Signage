@@ -29,7 +29,7 @@ export function BeforeAfterSlider({
   if (hasError) {
     return (
       <div className="relative w-full h-full min-h-[300px] rounded-lg bg-[var(--bg-soft)] border border-[var(--border)] p-6 flex flex-col items-center justify-center text-center">
-        <div className="w-12 h-12 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center mb-3">
+        <div className="w-12 h-12 rounded-full bg-[var(--accent)]/10 text-[var(--accent-text)] flex items-center justify-center mb-3">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <path d="M3 9h18M9 3v18" />

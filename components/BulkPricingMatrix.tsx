@@ -174,7 +174,7 @@ export function BulkPricingMatrix() {
     <div className="card-theme rounded-[var(--radius-lg)] p-6 md:p-10 border border-[var(--border)] shadow-xl">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-[var(--border)]">
         <div>
-          <span className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest font-bold block mb-1">
+          <span className="font-mono text-xs text-[var(--accent-text)] uppercase tracking-widest font-bold block mb-1">
             REAL-TIME VOLUME ALGORITHM
           </span>
           <h3 className="font-display text-2xl md:text-3xl text-[var(--text)]">
@@ -251,7 +251,7 @@ export function BulkPricingMatrix() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-2xl font-bold text-[var(--accent)]">
+            <span className="font-mono text-2xl font-bold text-[var(--accent-text)]">
               {quantity.toLocaleString()}
             </span>
             <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
@@ -294,7 +294,7 @@ export function BulkPricingMatrix() {
           <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-wider block mb-1">
             Unit Price (Factory Rate)
           </span>
-          <div className="font-display text-2xl font-bold text-[var(--accent)]">
+          <div className="font-display text-2xl font-bold text-[var(--accent-text)]">
             KES {unitPrice.toLocaleString()}
           </div>
           <span className="text-[10px] text-emerald-500 font-mono">
@@ -325,10 +325,10 @@ export function BulkPricingMatrix() {
         </div>
 
         <div className="p-5 rounded-lg bg-[var(--accent)]/10 border-2 border-[var(--accent)]">
-          <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider font-bold block mb-1">
+          <span className="font-mono text-[10px] text-[var(--accent-text)] uppercase tracking-wider font-bold block mb-1">
             Total Project Estimate
           </span>
-          <div className="font-display text-2xl font-bold text-[var(--accent)]">
+          <div className="font-display text-2xl font-bold text-[var(--accent-text)]">
             KES {totalCost.toLocaleString()}
           </div>
           <span className="text-[10px] text-[var(--text-muted)]">VAT inclusive / ETR compliant</span>
@@ -375,7 +375,7 @@ export function BulkPricingMatrix() {
           </div>
 
           {submissionError && (
-            <div className="p-3 rounded bg-red-500/10 border border-red-500/30 text-xs text-red-400">
+            <div className="p-3 rounded bg-red-100 dark:bg-red-900/30 border border-red-500/30 text-xs text-red-800 dark:text-red-300">
               {submissionError}
             </div>
           )}
@@ -391,7 +391,7 @@ export function BulkPricingMatrix() {
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="Jane Mwangi"
-                className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded px-3 py-2 text-sm text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded px-3 py-2 text-sm text-[var(--text)] focus:outline-none focus:border-[var(--accent-focus)]"
               />
             </div>
 
@@ -405,7 +405,7 @@ export function BulkPricingMatrix() {
                 value={clientPhone}
                 onChange={(e) => setClientPhone(e.target.value)}
                 placeholder="+254 712 345 678"
-                className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded px-3 py-2 text-sm text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded px-3 py-2 text-sm text-[var(--text)] focus:outline-none focus:border-[var(--accent-focus)]"
               />
             </div>
 
@@ -418,7 +418,7 @@ export function BulkPricingMatrix() {
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 placeholder="Apex Holdings Ltd"
-                className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded px-3 py-2 text-sm text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded px-3 py-2 text-sm text-[var(--text)] focus:outline-none focus:border-[var(--accent-focus)]"
               />
             </div>
           </div>
@@ -434,7 +434,7 @@ export function BulkPricingMatrix() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-primary text-xs font-semibold py-2 px-6"
+              className="btn-primary text-xs font-semibold py-2 px-6 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? 'Connecting to TouchDesk...' : 'Confirm & Ingest to TouchDesk →'}
             </button>
@@ -464,7 +464,7 @@ export function BulkPricingMatrix() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-xs font-mono text-[var(--accent)] hover:underline"
+              className="inline-block text-xs font-mono text-[var(--accent-text)] hover:underline"
             >
               Review and send in WhatsApp →
             </a>

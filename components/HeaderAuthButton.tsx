@@ -39,7 +39,7 @@ export function HeaderAuthButton({
         {!mobile && (
           <Link
             href={accountHref}
-            className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+            className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors"
           >
             My Account
           </Link>
@@ -80,7 +80,7 @@ export function HeaderAuthButton({
       href={signInHref}
       aria-label={mobile ? 'Sign in to your Touchline account' : undefined}
       title={mobile ? 'Sign in to your Touchline account' : undefined}
-      className={`${mobile ? 'flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]' : 'text-xs py-2 px-4 btn-primary'} font-semibold`}
+      className={`${mobile ? 'flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)]' : 'text-xs py-2 px-4 btn-primary'} font-semibold`}
     >
       {mobile ? (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5 shrink-0" aria-hidden="true">

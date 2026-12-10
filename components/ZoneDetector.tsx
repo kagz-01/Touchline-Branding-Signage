@@ -60,12 +60,12 @@ export function ZoneDetector() {
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="e.g. Nairobi or Mombasa"
-            className="w-full bg-transparent border-b-2 border-[var(--border)] pb-3 pr-32 text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors rounded-none text-lg"
+            className="w-full bg-transparent border-b-2 border-[var(--border)] pb-3 pr-32 text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-focus)] focus:outline-none transition-colors rounded-none text-lg"
           />
           {detectedZone && (
             <div className="absolute right-0 top-0 flex items-center gap-2">
-              <span className="text-[var(--accent)]">{ZONE_ICONS[detectedZone]}</span>
-              <span className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest">
+              <span className="text-[var(--accent-text)]">{ZONE_ICONS[detectedZone]}</span>
+              <span className="font-mono text-xs text-[var(--accent-text)] uppercase tracking-widest">
                 {detectedZone} zone
               </span>
             </div>
@@ -82,7 +82,7 @@ export function ZoneDetector() {
             <p className="text-sm text-[var(--text-muted)] mb-4">{ZONE_DESCRIPTIONS[detectedZone!]}</p>
             <div className="flex flex-wrap gap-2">
               {zoneData.conditions.map((cond) => (
-                <span key={cond} className="px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-xs font-mono">
+                <span key={cond} className="px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent-text)] text-xs font-mono">
                   {cond}
                 </span>
               ))}
@@ -95,7 +95,7 @@ export function ZoneDetector() {
             <ul className="space-y-2">
               {zoneData.materialRecommendations.slice(0, 5).map((mat) => (
                 <li key={mat} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
-                  <span className="text-[var(--accent)] mt-0.5">✓</span>
+                  <span className="text-[var(--accent-text)] mt-0.5">✓</span>
                   {mat}
                 </li>
               ))}
@@ -108,7 +108,7 @@ export function ZoneDetector() {
             <ul className="space-y-2">
               {zoneData.durabilityGuidelines.map((tip) => (
                 <li key={tip} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
-                  <span className="text-yellow-500 mt-0.5">⚠</span>
+                  <span className="text-amber-800 dark:text-amber-300 mt-0.5">⚠</span>
                   {tip}
                 </li>
               ))}
@@ -134,10 +134,10 @@ export function ZoneDetector() {
         <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
           <h4 className="min-w-0 font-display text-lg text-[var(--text)]">Seasonal Demand — {seasonal.reason}</h4>
           <span className={`px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest ${
-            seasonal.demand === 'peak' ? 'bg-red-500/20 text-red-700 dark:text-red-400' :
-            seasonal.demand === 'very-high' ? 'bg-orange-500/20 text-orange-700 dark:text-orange-400' :
-            seasonal.demand === 'high' ? 'bg-yellow-500/20 text-yellow-800 dark:text-yellow-400' :
-            'bg-[var(--accent)]/20 text-[var(--accent)]'
+            seasonal.demand === 'peak' ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' :
+            seasonal.demand === 'very-high' ? 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300' :
+            seasonal.demand === 'high' ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-300' :
+            'bg-[var(--accent)]/10 text-[var(--accent-text)]'
           }`}>
             {seasonal.demand} demand
           </span>

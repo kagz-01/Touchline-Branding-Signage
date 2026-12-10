@@ -282,7 +282,7 @@ export default function AdminCatalogPage() {
             placeholder="Search SKU, title, category..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full px-4 py-2 text-xs rounded-xl bg-[var(--surface)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)] text-[var(--text)]"
+            className="w-full px-4 py-2 text-xs rounded-xl bg-[var(--surface)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent-focus)] text-[var(--text)]"
           />
         </div>
       </div>
@@ -348,7 +348,7 @@ export default function AdminCatalogPage() {
                 </div>
 
                 <div className="p-4 space-y-2">
-                  <div className="text-[10px] font-mono text-[var(--accent)] font-semibold uppercase tracking-wider">
+                  <div className="text-[10px] font-mono text-[var(--accent-text)] font-semibold uppercase tracking-wider">
                     {item.category}
                   </div>
                   <h3 className="font-display text-sm font-bold text-[var(--text)] line-clamp-1">{item.title}</h3>

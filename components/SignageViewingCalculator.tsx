@@ -172,7 +172,7 @@ export function SignageViewingCalculator() {
               className="flex-1 accent-[var(--accent)]"
             />
             <div className="w-24 text-right">
-              <span className="font-display text-2xl text-[var(--accent)]">{distance}</span>
+              <span className="font-display text-2xl text-[var(--accent-text)]">{distance}</span>
               <span className="text-xs text-[var(--text-muted)] block">metres</span>
             </div>
           </div>
@@ -223,7 +223,7 @@ export function SignageViewingCalculator() {
             <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-widest block mb-2">
               Letter Height
             </span>
-            <span className="font-display text-3xl text-[var(--accent)] block">
+            <span className="font-display text-3xl text-[var(--accent-text)] block">
               {baseLetterHeight}cm
             </span>
             <span className="text-xs text-[var(--text-muted)]">
@@ -237,7 +237,7 @@ export function SignageViewingCalculator() {
             <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-widest block mb-2">
               Total Sign Width
             </span>
-            <span className="font-display text-3xl text-[var(--accent)] block">
+            <span className="font-display text-3xl text-[var(--accent-text)] block">
               ~{totalSignWidth}cm
             </span>
             <span className="text-xs text-[var(--text-muted)]">
@@ -251,7 +251,7 @@ export function SignageViewingCalculator() {
             <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-widest block mb-2">
               Estimated Price
             </span>
-            <span className="font-display text-3xl text-[var(--accent)] block">
+            <span className="font-display text-3xl text-[var(--accent-text)] block">
               KES {estimatedPrice.toLocaleString()}
             </span>
             <span className="text-xs text-[var(--text-muted)]">
@@ -273,7 +273,7 @@ export function SignageViewingCalculator() {
               { distance: '50-100m', height: '40-80cm', use: 'Highway' },
             ].map((ref) => (
               <div key={ref.distance} className="text-center p-3 rounded bg-[var(--bg-soft)]">
-                <span className="font-mono text-xs text-[var(--accent)] block">{ref.distance}</span>
+                <span className="font-mono text-xs text-[var(--accent-text)] block">{ref.distance}</span>
                 <span className="font-display text-lg text-[var(--text)] block">{ref.height}</span>
                 <span className="text-[10px] text-[var(--text-muted)]">{ref.use}</span>
               </div>

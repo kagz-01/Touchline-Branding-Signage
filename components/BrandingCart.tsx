@@ -80,7 +80,7 @@ export function BrandingCartDrawer({
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
             <p className="text-base font-semibold text-[var(--text)]">Your cart is empty</p>
             <p className="mt-2 text-sm text-[var(--text-muted)]">Add priced Branding products, or request a quote for custom work.</p>
-            <button type="button" onClick={onClose} className="mt-5 text-sm font-semibold text-[var(--accent)] hover:underline">
+            <button type="button" onClick={onClose} className="mt-5 text-sm font-semibold text-[var(--accent-text)] hover:underline">
               Continue browsing
             </button>
           </div>
@@ -119,7 +119,7 @@ export function BrandingCartDrawer({
                       <button
                         type="button"
                         onClick={() => onRemove(item.id)}
-                        className="text-xs text-[var(--text-muted)] underline-offset-2 hover:text-red-500 hover:underline"
+                        className="text-xs text-[var(--text-muted)] underline-offset-2 hover:text-red-700 dark:hover:text-red-300 hover:underline"
                       >
                         Remove
                       </button>
@@ -137,7 +137,7 @@ export function BrandingCartDrawer({
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
                 Branding, quantities and final pricing are confirmed in your quotation. No payment is taken here.
               </p>
-              {error && <p role="alert" className="mt-3 text-xs text-red-600 dark:text-red-400">{error}</p>}
+              {error && <p role="alert" className="mt-3 text-xs text-red-700 dark:text-red-300">{error}</p>}
               <button
                 type="button"
                 onClick={onRequestQuote}

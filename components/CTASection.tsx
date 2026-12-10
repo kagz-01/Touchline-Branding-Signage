@@ -32,7 +32,7 @@ export function CTASection({ brand }: { brand: BrandConfig }) {
           <div className="text-mono-label flex flex-col md:flex-row items-center justify-center gap-2 md:gap-6">
             <span>{brand.contactPhone}</span>
             <span className="hidden md:block w-1 h-1 bg-[var(--border)] rounded-full" />
-            <a href={`mailto:${brand.contactEmail}`} className="hover:text-[var(--accent)] transition-colors">
+            <a href={`mailto:${brand.contactEmail}`} className="hover:text-[var(--accent-text)] transition-colors">
               {brand.contactEmail}
             </a>
           </div>

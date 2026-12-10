@@ -52,6 +52,10 @@ function isBrandingCartItem(value: unknown): value is BrandingCartItem {
   );
 }
 
+function getCatalogComparisonKey(item: { id: string; sku: string; division: string }) {
+  return `${item.division}:${item.sku || item.id}`;
+}
+
 const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
   // ── BRANDING CASE STUDIES ──
   {
@@ -621,7 +625,7 @@ const PORTFOLIO_CATALOGS = [
     division: 'branding',
     label: 'Branding',
     href: '/catalog/branding/pdf',
-    accentClass: 'bg-[#c8960c] text-neutral-950 hover:bg-[#c8960c]/90',
+    accentClass: 'bg-[#c8960c] text-[var(--accent-ink)] hover:bg-[#c8960c]/90',
   },
   {
     division: 'awards',
@@ -705,6 +709,9 @@ export function PortfolioGallery({
   const [brandingCartReady, setBrandingCartReady] = useState(false);
   const [isBrandingCartOpen, setIsBrandingCartOpen] = useState(false);
   const [cartQuoteError, setCartQuoteError] = useState<string | null>(null);
+  const [comparisonKeys, setComparisonKeys] = useState<string[]>([]);
+  const [isComparisonOpen, setIsComparisonOpen] = useState(false);
+  const comparisonPanelRef = useRef<HTMLElement | null>(null);
 
   // Live Supabase Database state
   const [dbItems, setDbItems] = useState<CatalogItemDB[] | null>(null);
@@ -956,6 +963,66 @@ export function PortfolioGallery({
     return list;
   }, []);
 
+  const comparisonItems = useMemo(
+    () => comparisonKeys
+      .map((key) => unifiedCatalogItems.find((item) => getCatalogComparisonKey(item) === key))
+      .filter((item): item is (typeof unifiedCatalogItems)[number] => Boolean(item)),
+    [comparisonKeys, unifiedCatalogItems],
+  );
+  const comparisonDivision = comparisonItems[0]?.division;
+  const comparisonQuoteHref = useMemo(() => {
+    if (comparisonItems.length === 0 || !comparisonDivision || comparisonDivision === 'awards') {
+      return '/book';
+    }
+
+    const brief = [
+      'Catalog comparison shortlist',
+      ...comparisonItems.map((item, index) => (
+        `${index + 1}. ${item.title} (SKU: ${item.sku}) — ${item.category}; ${
+          item.priceKes ? `indicative KES ${item.priceKes.toLocaleString()}` : 'custom quotation'
+        }; turnaround ${item.turnaround}`
+      )),
+      'Please confirm current availability, final specifications, and pricing.',
+    ].join('\n');
+    const params = new URLSearchParams({
+      brand: comparisonDivision,
+      service: 'Catalog comparison shortlist',
+      brief,
+    });
+
+    return `/book?${params.toString()}`;
+  }, [comparisonDivision, comparisonItems]);
+
+  function toggleComparisonItem(item: (typeof unifiedCatalogItems)[number]) {
+    const key = getCatalogComparisonKey(item);
+    if (comparisonKeys.includes(key)) {
+      const nextKeys = comparisonKeys.filter((selectedKey) => selectedKey !== key);
+      setComparisonKeys(nextKeys);
+      if (nextKeys.length === 0) setIsComparisonOpen(false);
+      return;
+    }
+
+    setComparisonKeys((current) => {
+      if (current.length >= 3 || (comparisonDivision && comparisonDivision !== item.division)) {
+        return current;
+      }
+      return [...current, key];
+    });
+  }
+
+  function openComparison() {
+    setIsComparisonOpen(true);
+  }
+
+  useEffect(() => {
+    if (!isComparisonOpen) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    comparisonPanelRef.current?.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }, [isComparisonOpen]);
+
   // Filter Catalog Archive by Division, Subcategory, & Search
   const filteredCatalogItems = useMemo(() => {
     return unifiedCatalogItems.filter((item) => {
@@ -1035,7 +1102,7 @@ export function PortfolioGallery({
             }}
             className={`min-h-10 rounded-lg border px-3.5 text-xs font-medium transition-all ${
               selectedDivision === 'branding'
-                ? 'border-[#c8960c] bg-[#c8960c] font-bold text-neutral-950'
+                ? 'border-[#c8960c] bg-[#c8960c] font-bold text-[var(--accent-ink)]'
                 : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
             }`}
           >
@@ -1140,7 +1207,7 @@ export function PortfolioGallery({
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6 mb-8 pb-6 border-b border-[var(--border)]">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-mono text-xs uppercase tracking-widest mb-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent-text)] font-mono text-xs uppercase tracking-widest mb-3">
                 {primaryCatalog ? `Verified ${primaryCatalog.label} Projects` : 'Verified Kenyan Deliveries & Works'}
               </div>
               <h2 className="font-display text-3xl md:text-5xl uppercase tracking-wider text-[var(--text)]">
@@ -1151,7 +1218,7 @@ export function PortfolioGallery({
             {!isDivisionScoped && (
               <div className="flex items-center gap-6 text-right">
                 <div>
-                  <span className="font-display text-2xl md:text-3xl font-bold text-[var(--accent)] block">
+                  <span className="font-display text-2xl md:text-3xl font-bold text-[var(--accent-text)] block">
                     244+
                   </span>
                   <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase">
@@ -1326,7 +1393,7 @@ export function PortfolioGallery({
                       value={catalogSearch}
                       onChange={(event) => setCatalogSearch(event.target.value)}
                       placeholder="Search SKU, material, title..."
-                      className="min-h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-hidden focus:border-[var(--accent)]"
+                      className="min-h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-hidden focus:border-[var(--accent-focus)]"
                     />
                   </label>
                 )}
@@ -1386,7 +1453,7 @@ export function PortfolioGallery({
                       }}
                       className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                         selectedDivision === 'branding'
-                          ? 'bg-[#c8960c] text-white font-bold shadow-md shadow-[#c8960c]/20'
+                          ? 'bg-[#c8960c] text-[var(--accent-ink)] font-bold shadow-md shadow-[#c8960c]/20'
                           : 'bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--border)]'
                       }`}
                     >
@@ -1476,7 +1543,7 @@ export function PortfolioGallery({
                         value={catalogSearch}
                         onChange={(e) => setCatalogSearch(e.target.value)}
                         placeholder="Search SKU, material, title..."
-                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] py-1.5 pl-3 pr-10 text-xs font-mono text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-hidden focus:border-[var(--accent)]"
+                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] py-1.5 pl-3 pr-10 text-xs font-mono text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-hidden focus:border-[var(--accent-focus)]"
                       />
                       {catalogSearch && (
                         <button
@@ -1545,7 +1612,7 @@ export function PortfolioGallery({
                           setCatalogSubcategory('all');
                           setCatalogSearch('');
                         }}
-                        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text)] transition-colors hover:bg-[var(--bg-soft)] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text)] transition-colors hover:bg-[var(--bg-soft)] disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         Clear all
                       </button>
@@ -1596,15 +1663,21 @@ export function PortfolioGallery({
                   <div className="card-surface group rounded-[var(--radius-lg)] p-3 border border-[var(--border)] hover:border-[var(--accent)]/40 transition-all duration-300 h-full flex flex-col justify-between shadow-md">
                     <div>
                       {/* Visual Card */}
-                      <div className="relative h-60 w-full overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-soft)] border border-[var(--border)] mb-4">
+                      <button
+                        type="button"
+                        aria-label={`View ${item.title} project details`}
+                        onClick={() => setActiveModalProject(item)}
+                        className="relative mb-4 block h-60 w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-focus)]"
+                      >
                         <ProjectPhoto
                           src={item.image_url || '/images/branding/branding-hero.webp'}
                           alt={item.title}
                           division={item.division || brand.id}
                           badge={item.category}
                           aspect="h-full w-full"
+                          fit="contain"
                         />
-                      </div>
+                      </button>
 
                       {/* Metadata Header */}
                       <div className="px-2">
@@ -1620,7 +1693,7 @@ export function PortfolioGallery({
                           </span>
                         </div>
 
-                        <h3 className="font-display text-lg font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors mb-2 leading-snug">
+                        <h3 className="font-display text-lg font-bold text-[var(--text)] group-hover:text-[var(--accent-text)] transition-colors mb-2 leading-snug">
                           {item.title}
                         </h3>
 
@@ -1654,7 +1727,7 @@ export function PortfolioGallery({
                       <div className="flex items-center justify-between gap-2">
                         <button
                           onClick={() => setActiveModalProject(item)}
-                          className="inline-flex min-h-11 items-center text-xs font-semibold text-[var(--accent)] hover:underline gap-1"
+                          className="inline-flex min-h-11 items-center text-xs font-semibold text-[var(--accent-text)] hover:underline gap-1"
                         >
                           Technical Spec Sheet
                           <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -1696,7 +1769,7 @@ export function PortfolioGallery({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 keep-cols gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
                 {filteredCatalogItems.map((item, idx) => {
                   const divColor =
                     item.division === 'signage'
@@ -1706,29 +1779,36 @@ export function PortfolioGallery({
                       : '#9B2345';
                   const isPricedBranding = item.division === 'branding' && Boolean(item.priceKes && item.priceKes > 0);
                   const quoteHref = `/book?brand=${item.division}&service=${encodeURIComponent(`${item.title} (SKU: ${item.sku})`)}`;
+                  const compareKey = getCatalogComparisonKey(item);
+                  const isSelectedForComparison = comparisonKeys.includes(compareKey);
+                  const compareDisabled = !isSelectedForComparison && (
+                    comparisonItems.length >= 3
+                    || (comparisonDivision !== undefined && comparisonDivision !== item.division)
+                  );
 
                   return (
                     <Reveal key={item.id} delay={(idx % 4) * 60}>
-                      <div className="card-surface rounded-xl p-3 border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 flex flex-col justify-between h-full group shadow-xs">
+                      <div className="card-surface group flex h-full flex-col justify-between rounded-xl border border-[var(--border)] p-2.5 shadow-xs transition-all duration-300 hover:border-[var(--accent)]/50 sm:p-3">
                         <div>
                           {/* Image Container */}
                           <button
                             type="button"
+                            aria-haspopup="dialog"
                             aria-label={`View ${item.title} product details`}
                             onClick={() => setActiveCatalogModalItem(item)}
-                            className="relative aspect-square w-full rounded-lg overflow-hidden bg-[var(--bg-soft)] border border-[var(--border)] mb-3 p-0 text-left cursor-pointer group-hover:opacity-95"
+                            className="group/details relative aspect-square w-full cursor-pointer overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-soft)] p-0 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]"
                           >
                             <Image
                               src={item.image}
                               alt={item.title}
                               fill
-                              className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
-                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                              className="object-contain p-2 transition-opacity duration-200 group-hover/details:opacity-90"
+                              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                             />
-                            <span aria-hidden="true" className="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-black/70 text-white backdrop-blur-xs">
+                            <span aria-hidden="true" className="absolute left-2 top-2 inline-block max-w-[calc(100%-1rem)] truncate whitespace-nowrap rounded bg-black/70 px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-white backdrop-blur-xs">
                               {item.badge}
                             </span>
-                            <span aria-hidden="true" className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span aria-hidden="true" className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-1 font-mono text-[9px] text-white opacity-0 transition-opacity group-hover/details:opacity-100 group-focus-visible/details:opacity-100">
                               View details
                               <svg viewBox="0 0 16 16" className="ml-1 inline h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5">
                                 <circle cx="7" cy="7" r="4.25" />
@@ -1753,13 +1833,13 @@ export function PortfolioGallery({
                           </div>
 
                           <h4
-                            className="font-display text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2 mb-2 leading-snug"
+                            className="mb-2 line-clamp-2 font-display text-xs font-bold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent-text)] sm:text-sm"
                           >
                             {item.title}
                           </h4>
 
                           {/* Specs */}
-                          <ul className="space-y-1 mb-3 text-[10px] text-[var(--text-muted)] font-mono">
+                          <ul className="mb-3 space-y-1 font-mono text-[9px] text-[var(--text-muted)] sm:text-[10px]">
                             {item.specs.slice(0, 2).map((sp, sIdx) => (
                               <li key={sIdx} className="truncate">
                                 <span aria-hidden="true" className="mr-1.5 inline-block h-1 w-1 rounded-full bg-current align-middle" />
@@ -1770,32 +1850,23 @@ export function PortfolioGallery({
                         </div>
 
                         {/* Card Bottom: Price, lead time and next steps */}
-                        <div className="space-y-3 border-t border-[var(--border)] pt-3">
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
+                        <div className="space-y-2 border-t border-[var(--border)] pt-2.5 sm:space-y-3 sm:pt-3">
+                          <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+                            <div className="min-w-0">
                               <span className="block font-mono text-[9px] text-[var(--text-muted)] uppercase">
                                 {item.priceKes ? 'Indicative unit price' : 'Pricing'}
                               </span>
-                              <span className="text-xs font-bold text-[var(--text)]">
+                              <span className="block text-[10px] font-bold leading-snug text-[var(--text)] sm:text-xs">
                                 {item.priceKes ? `From KES ${item.priceKes.toLocaleString()}` : 'Custom quotation'}
                               </span>
                             </div>
-                            <div className="text-right">
+                            <div className="min-w-0 text-right">
                               <span className="block font-mono text-[9px] text-[var(--text-muted)] uppercase">Lead time</span>
-                              <span className="text-[11px] font-semibold text-[var(--text)]">{item.turnaround}</span>
+                              <span className="whitespace-nowrap text-[8px] font-semibold leading-snug text-[var(--text)] sm:text-[11px]">{item.turnaround}</span>
                             </div>
                           </div>
 
-                          <div className={`grid gap-2 ${isPricedBranding ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                            {isPricedBranding && (
-                              <button
-                                type="button"
-                                onClick={() => addBrandingProductToCart(item)}
-                                className="min-h-11 rounded-lg border border-[var(--border)] px-2 text-[11px] font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
-                              >
-                                Add to cart
-                              </button>
-                            )}
+                          <div className="space-y-2">
                             {item.division === 'awards' ? (
                               <a
                                 href={buildWhatsAppUrl(
@@ -1804,7 +1875,7 @@ export function PortfolioGallery({
                                 )}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
+                                className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-[10px] font-bold text-white shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] focus-visible:ring-offset-2 sm:text-[11px]"
                                 style={{ backgroundColor: divColor }}
                               >
                                 Get a quote
@@ -1815,7 +1886,9 @@ export function PortfolioGallery({
                             ) : (
                               <Link
                                 href={quoteHref}
-                                className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-[11px] font-bold text-white shadow-xs"
+                                className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-[10px] font-bold shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] focus-visible:ring-offset-2 sm:text-[11px] ${
+                                  item.division === 'branding' ? 'text-[var(--accent-ink)]' : 'text-white'
+                                }`}
                                 style={{ backgroundColor: divColor }}
                               >
                                 Get a quote
@@ -1823,6 +1896,66 @@ export function PortfolioGallery({
                                   <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
                               </Link>
+                            )}
+
+                            {item.division !== 'awards' && (
+                              <div className={`grid keep-cols gap-2 ${isPricedBranding ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                                {isPricedBranding && (
+                                  <button
+                                    type="button"
+                                    aria-label={`Add ${item.title} to cart`}
+                                    title="Add to cart"
+                                    onClick={() => addBrandingProductToCart(item)}
+                                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg border border-[var(--border)] px-1.5 text-[10px] font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] max-[360px]:gap-0 sm:gap-1.5 sm:px-2 sm:text-[11px]"
+                                  >
+                                    <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                                      <path d="M4 7h12l-.8 10H4.8L4 7Z" strokeLinejoin="round" />
+                                      <path d="M7 7V5a3 3 0 0 1 6 0v2" strokeLinecap="round" />
+                                    </svg>
+                                    <span className="max-[360px]:sr-only sm:hidden">Cart</span>
+                                    <span className="hidden sm:inline">Add to cart</span>
+                                  </button>
+                                )}
+
+                                <button
+                                  type="button"
+                                  aria-label={`${isSelectedForComparison ? 'Remove' : 'Add'} ${item.title} ${isSelectedForComparison ? 'from' : 'to'} comparison`}
+                                  aria-pressed={isSelectedForComparison}
+                                  disabled={compareDisabled}
+                                  title={
+                                    comparisonItems.length >= 3 && !isSelectedForComparison
+                                      ? 'Remove an item from the comparison before adding another.'
+                                      : comparisonDivision && comparisonDivision !== item.division
+                                        ? `Compare ${comparisonDivision} products together. Clear the list to compare ${item.division} products.`
+                                        : isSelectedForComparison
+                                          ? 'Remove from comparison'
+                                          : 'Add to comparison'
+                                  }
+                                  onClick={() => toggleComparisonItem(item)}
+                                  className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg border px-1.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] disabled:cursor-not-allowed disabled:opacity-60 max-[360px]:gap-0 sm:gap-1.5 sm:px-2 sm:text-[11px] ${
+                                    isSelectedForComparison
+                                      ? 'border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--text)]'
+                                      : 'border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)]'
+                                  }`}
+                                >
+                                  <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                                    {isSelectedForComparison ? (
+                                      <path d="m4 10 4 4 8-8" strokeLinecap="round" strokeLinejoin="round" />
+                                    ) : (
+                                      <>
+                                        <rect x="3" y="4" width="14" height="12" rx="1.5" />
+                                        <path d="M10 4v12" />
+                                      </>
+                                    )}
+                                  </svg>
+                                  <span className="max-[360px]:sr-only sm:hidden">
+                                    {isSelectedForComparison ? 'Selected' : 'Compare'}
+                                  </span>
+                                  <span className="hidden sm:inline">
+                                    {isSelectedForComparison ? 'Selected to compare' : 'Add to compare'}
+                                  </span>
+                                </button>
+                              </div>
                             )}
                           </div>
                         </div>
@@ -1833,6 +1966,178 @@ export function PortfolioGallery({
               </div>
             )}
           </div>
+        )}
+
+        {isComparisonOpen && comparisonItems.length > 0 && (
+          <section
+            ref={comparisonPanelRef}
+            id="catalog-comparison"
+            aria-labelledby="catalog-comparison-heading"
+            className="scroll-mt-24 mt-10 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg sm:p-6"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h3 id="catalog-comparison-heading" className="font-display text-xl font-bold text-[var(--text)]">
+                  Compare selected products
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+                  Review the same details for each option. Prices are indicative where shown; final specifications and pricing are confirmed by the team.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsComparisonOpen(false)}
+                className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)]"
+              >
+                Close comparison
+              </button>
+            </div>
+
+            <p className="mt-4 text-xs text-[var(--text-muted)] md:hidden">
+              Swipe horizontally to review all columns.
+            </p>
+            <div
+              className="mt-3 overflow-x-auto rounded-xl border border-[var(--border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)]"
+              tabIndex={0}
+              aria-label="Scrollable product comparison table"
+            >
+              <table className="w-full min-w-[700px] table-fixed border-collapse text-left text-xs">
+                <caption className="sr-only">
+                  Comparison of {comparisonItems.length} selected {comparisonDivision} catalog products
+                </caption>
+                <thead>
+                  <tr className="bg-[var(--bg-soft)]">
+                    <th scope="col" className="w-32 border-b border-r border-[var(--border)] p-3 font-semibold text-[var(--text)]">
+                      Product details
+                    </th>
+                    {comparisonItems.map((item) => (
+                      <th
+                        key={`${item.division}:${item.id}`}
+                        scope="col"
+                        className="min-w-52 border-b border-[var(--border)] p-3 align-top"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span>
+                            <span className="block font-semibold leading-snug text-[var(--text)]">{item.title}</span>
+                            <span className="mt-1 block font-mono text-[10px] font-normal text-[var(--text-muted)]">
+                              SKU: {item.sku}
+                            </span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => toggleComparisonItem(item)}
+                            aria-label={`Remove ${item.title} from comparison`}
+                            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)]"
+                          >
+                            <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                              <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+                            </svg>
+                          </button>
+                        </div>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-[var(--border)]">
+                    <th scope="row" className="border-r border-[var(--border)] p-3 font-semibold text-[var(--text)]">Category</th>
+                    {comparisonItems.map((item) => (
+                      <td key={`${item.division}:${item.id}:category`} className="p-3 align-top text-[var(--text-muted)]">{item.category}</td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-[var(--border)] bg-[var(--bg-soft)]/50">
+                    <th scope="row" className="border-r border-[var(--border)] p-3 font-semibold text-[var(--text)]">Price</th>
+                    {comparisonItems.map((item) => (
+                      <td key={`${item.division}:${item.id}:price`} className="p-3 align-top text-[var(--text-muted)]">
+                        {item.priceKes && item.priceKes > 0
+                          ? `Indicative KES ${item.priceKes.toLocaleString()} per unit`
+                          : 'Custom quotation'}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-[var(--border)]">
+                    <th scope="row" className="border-r border-[var(--border)] p-3 font-semibold text-[var(--text)]">Turnaround</th>
+                    {comparisonItems.map((item) => (
+                      <td key={`${item.division}:${item.id}:turnaround`} className="p-3 align-top text-[var(--text-muted)]">{item.turnaround}</td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-[var(--border)] bg-[var(--bg-soft)]/50">
+                    <th scope="row" className="border-r border-[var(--border)] p-3 font-semibold text-[var(--text)]">Description</th>
+                    {comparisonItems.map((item) => (
+                      <td key={`${item.division}:${item.id}:description`} className="p-3 align-top leading-relaxed text-[var(--text-muted)]">
+                        {item.description || 'Details confirmed with your project requirements.'}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-r border-[var(--border)] p-3 font-semibold text-[var(--text)]">Specifications</th>
+                    {comparisonItems.map((item) => (
+                      <td key={`${item.division}:${item.id}:specs`} className="p-3 align-top">
+                        <ul className="space-y-2 text-[var(--text-muted)]">
+                          {item.specs.map((spec, index) => (
+                            <li key={`${item.division}:${item.id}:spec:${index}`} className="leading-relaxed">{spec}</li>
+                          ))}
+                        </ul>
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-5 flex flex-col gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                Selected products will be included in the quote request. No contact details are added to the link.
+              </p>
+              <Link
+                href={comparisonQuoteHref}
+                className="btn-primary inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-xs font-semibold"
+              >
+                Request a quote for these
+                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+            </div>
+          </section>
+        )}
+
+        {comparisonItems.length > 0 && (
+          <aside
+            aria-label="Product comparison shortlist"
+            className="fixed inset-x-3 bottom-[calc(8rem+env(safe-area-inset-bottom,0px))] z-30 mx-auto max-w-5xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 pr-16 shadow-2xl md:bottom-4 md:flex md:items-center md:justify-between md:gap-4 md:px-5"
+          >
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-[var(--text)]" aria-live="polite">
+                {comparisonItems.length} of 3 products selected
+              </p>
+              <p className="mt-0.5 text-xs leading-snug text-[var(--text-muted)]">
+                {comparisonItems.length === 3
+                  ? 'Maximum of 3 products per comparison.'
+                  : 'Compare one division at a time. Clear to switch.'}
+              </p>
+            </div>
+            <div className="mt-3 flex shrink-0 gap-2 md:mt-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setComparisonKeys([]);
+                  setIsComparisonOpen(false);
+                }}
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)]"
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                onClick={openComparison}
+                className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold"
+              >
+                Compare products
+                <span aria-hidden="true">({comparisonItems.length})</span>
+              </button>
+            </div>
+          </aside>
         )}
 
         {/* ── Detailed Modal Spec Sheet (Case Studies) ─────────────────── */}
@@ -1878,6 +2183,16 @@ export function PortfolioGallery({
               </div>
 
               <div className="space-y-6">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-white">
+                  <Image
+                    src={activeModalProject.image_url || '/images/branding/branding-hero.webp'}
+                    alt={activeModalProject.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 600px"
+                    className="object-contain"
+                  />
+                </div>
+
                 <div>
                   <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] mb-2">
                     Project Overview
@@ -1972,7 +2287,7 @@ export function PortfolioGallery({
             >
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-bold block mb-1">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] font-bold block mb-1">
                     {activeCatalogModalItem.sku} · {activeCatalogModalItem.category}
                   </span>
                   <h3 id="catalog-item-title" className="font-display text-2xl text-[var(--text)] font-bold">
@@ -2015,7 +2330,7 @@ export function PortfolioGallery({
                   <ul className="space-y-1.5 text-xs text-[var(--text)] font-mono">
                     {activeCatalogModalItem.specs.map((sp, idx) => (
                       <li key={idx} className="flex items-center gap-2">
-                        <span className="text-[var(--accent)] font-bold">✔</span>
+                        <span className="text-[var(--accent-text)] font-bold">✔</span>
                         <span>{sp}</span>
                       </li>
                     ))}
@@ -2093,7 +2408,7 @@ export function PortfolioGallery({
           <div className="mt-20 pt-16 border-t border-[var(--border)]">
             <Reveal>
               <div className="text-center mb-12">
-                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-2 font-semibold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                   TouchDesk Direct Dispatch
                 </span>
                 <h2 className="font-display text-3xl md:text-4xl text-[var(--text)] mb-3">

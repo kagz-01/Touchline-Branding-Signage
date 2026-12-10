@@ -52,7 +52,7 @@ export function SpecialismNav({
             href={tab.href}
             className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
               tab.isActive
-                ? 'text-[var(--accent)] bg-[var(--accent)]/10 font-semibold shadow-xs'
+                ? 'text-[var(--accent-text)] bg-[var(--accent)]/10 font-semibold shadow-xs'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-soft)]'
             }`}
           >
@@ -68,7 +68,7 @@ export function SpecialismNav({
         {/* Back to Hub */}
         <a
           href={hubHref}
-          className="px-3 py-1.5 rounded-full text-xs font-mono text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-soft)] transition-colors"
+          className="px-3 py-1.5 rounded-full text-xs font-mono text-[var(--text-muted)] hover:text-[var(--accent-text)] hover:bg-[var(--bg-soft)] transition-colors"
         >
           Hub
         </a>
@@ -79,6 +79,12 @@ export function SpecialismNav({
       <div className="flex items-center gap-2.5">
         <ThemeToggle />
         <HeaderAuthButton brandId={brandId === 'branding' ? 'branding' : 'signage'} />
+        <Link
+          href={`/find-solution?brand=${brandId}`}
+          className="rounded-xl px-2 py-2 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+        >
+          Help me choose
+        </Link>
         <Link
           href={quoteHref}
           className="btn-primary text-xs font-semibold py-2 px-4 rounded-xl shadow-sm hover:shadow transition-all"

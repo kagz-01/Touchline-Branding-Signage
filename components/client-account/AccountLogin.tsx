@@ -88,11 +88,11 @@ export default function AccountLogin({
     <main className="flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-10">
       <div className="w-full max-w-md">
         <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 shadow-sm sm:p-9">
-          <a href={backHref} className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] hover:underline">
+          <a href={backHref} className="text-xs font-mono uppercase tracking-widest text-[var(--accent-text)] hover:underline">
             ← Back to {divisionNames[division]}
           </a>
           <div className="mt-8">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">Your Touchline account</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent-text)]">Your Touchline account</p>
             <h1 className="mt-2 text-3xl font-bold text-[var(--text)]">Sign in</h1>
             <p className="mt-2 text-sm text-[var(--text-muted)]">
               Access your quotations, requests, documents and project updates.
@@ -115,7 +115,7 @@ export default function AccountLogin({
                 required
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent-focus)] focus:ring-2 focus:ring-[var(--accent-focus)]/20"
               />
             </label>
             <label className="block text-sm font-medium text-[var(--text)]">
@@ -127,14 +127,14 @@ export default function AccountLogin({
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent-focus)] focus:ring-2 focus:ring-[var(--accent-focus)]/20"
               />
             </label>
             <div className="flex items-center justify-between gap-3 text-xs">
-              <Link href={`/account/forgot-password?division=${division}`} className="font-semibold text-[var(--accent)] hover:underline">
+              <Link href={`/account/forgot-password?division=${division}`} className="font-semibold text-[var(--accent-text)] hover:underline">
                 Forgot password?
               </Link>
-              <Link href={`/account/register?division=${division}`} className="font-semibold text-[var(--accent)] hover:underline">
+              <Link href={`/account/register?division=${division}`} className="font-semibold text-[var(--accent-text)] hover:underline">
                 Create account
               </Link>
             </div>
@@ -172,7 +172,7 @@ export default function AccountLogin({
 
           <p className="mt-6 text-center text-xs text-[var(--text-muted)]">
             By signing in, you agree to Touchline&apos;s{' '}
-            <a href="/privacy" className="text-[var(--accent)] hover:underline">Privacy Policy</a>.
+            <a href="/privacy" className="text-[var(--accent-text)] hover:underline">Privacy Policy</a>.
           </p>
         </div>
       </div>

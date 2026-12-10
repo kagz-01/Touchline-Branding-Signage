@@ -28,7 +28,7 @@ export function AdminNav({ userEmail }: { userEmail: string }) {
               href="/admin/leads"
               className={`font-mono text-xs uppercase tracking-widest px-4 py-2 border transition-colors duration-200 ${
                 isLeads
-                  ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent)]/5"
+                  ? "border-[var(--accent)] text-[var(--accent-text)] bg-[var(--accent)]/5"
                   : "border-transparent text-[var(--text-muted)] hover:border-[var(--border)] hover:text-[var(--text)]"
               }`}
             >
@@ -43,7 +43,7 @@ export function AdminNav({ userEmail }: { userEmail: string }) {
           </span>
           <button
             onClick={() => signOut({ callbackUrl: "/admin/login" })}
-            className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+            className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors"
           >
             SIGN OUT →
           </button>

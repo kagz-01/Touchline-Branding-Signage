@@ -85,7 +85,7 @@ export default function PrivacyPage() {
             <p>
               We use essential cookies to maintain your session and brand preferences. We do not use
               advertising or tracking cookies. See our{' '}
-              <a href="/cookies" className="text-[var(--accent)] underline">Cookie Policy</a>{' '}
+              <a href="/cookies" className="text-[var(--accent-text)] underline">Cookie Policy</a>{' '}
               for details.
             </p>
           </section>

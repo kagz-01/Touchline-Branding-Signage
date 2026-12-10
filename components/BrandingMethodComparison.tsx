@@ -38,7 +38,7 @@ export function BrandingMethodComparison({ methods }: { methods: PrintMethodComp
       <div className="card-surface rounded-[var(--radius-lg)] p-8 sm:p-12 border border-[var(--border)] max-w-4xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-[var(--border)] gap-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
+            <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)]">
               Selected Production Method
             </span>
             <h3 className="font-display text-3xl text-[var(--text)] mt-1">{current.method}</h3>

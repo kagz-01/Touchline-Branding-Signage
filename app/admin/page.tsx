@@ -98,7 +98,7 @@ export default function AdminDashboardPage() {
       <div>
         <div className="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border)]">
           <h2 className="font-display text-xl text-[var(--text)]">Recent leads</h2>
-          <Link href="/admin/leads" className="text-sm text-[var(--accent)] hover:underline">
+          <Link href="/admin/leads" className="text-sm text-[var(--accent-text)] hover:underline">
             View all →
           </Link>
         </div>
@@ -134,7 +134,7 @@ export default function AdminDashboardPage() {
                     </td>
                     <td className="py-3 px-4">
                       <span className={`font-mono text-xs uppercase ${
-                        lead.status === 'new' ? 'text-[var(--accent)]' :
+                        lead.status === 'new' ? 'text-[var(--accent-text)]' :
                         lead.status === 'contacted' ? 'text-amber-500' :
                         lead.status === 'converted' ? 'text-emerald-500' :
                         'text-[var(--text-muted)]'

@@ -9,7 +9,7 @@ function TestimonialCard({ t }: { t: BrandConfig['testimonials'][number] }) {
     <blockquote className="glass rounded-[var(--radius-md)] p-8 relative group flex flex-col h-full">
       {/* Decorative quote mark */}
       <span
-        className="absolute top-4 right-6 font-editorial text-6xl text-[var(--accent)]/10 leading-none select-none pointer-events-none"
+        className="absolute top-4 right-6 font-editorial text-6xl text-[var(--accent-text)]/10 leading-none select-none pointer-events-none"
         aria-hidden="true"
       >
         &ldquo;
@@ -21,7 +21,7 @@ function TestimonialCard({ t }: { t: BrandConfig['testimonials'][number] }) {
 
       <footer className="flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-[var(--accent)]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[var(--accent)]/20 transition-colors">
-          <span className="font-mono text-xs text-[var(--accent)] font-semibold">
+          <span className="font-mono text-xs text-[var(--accent-text)] font-semibold">
             {t.name.split(' ').map((n) => n[0]).join('')}
           </span>
         </div>

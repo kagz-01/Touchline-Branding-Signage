@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <aside className="hidden lg:flex w-60 flex-col border-r border-[var(--border)] bg-[var(--surface)] fixed h-full z-30">
           <div className="p-6 border-b border-[var(--border)]">
             <Link href="/admin" className="font-display text-lg text-[var(--text)]">
-              TOUCHLINE <span className="text-[var(--accent)]">Admin</span>
+              TOUCHLINE <span className="text-[var(--accent-text)]">Admin</span>
             </Link>
           </div>
 
@@ -49,7 +49,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <div className="p-4 border-t border-[var(--border)]">
             <div className="flex items-center gap-3 px-3 py-2">
               <div className="w-8 h-8 rounded-full bg-[var(--accent)]/10 flex items-center justify-center flex-shrink-0">
-                <span className="font-mono text-xs text-[var(--accent)] font-semibold">
+                <span className="font-mono text-xs text-[var(--accent-text)] font-semibold">
                   {session.user.email?.charAt(0).toUpperCase() || '?'}
                 </span>
               </div>
@@ -68,7 +68,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         {session?.user && (
           <div className="lg:hidden sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 flex items-center justify-between">
             <Link href="/admin" className="font-display text-lg text-[var(--text)]">
-              TOUCHLINE <span className="text-[var(--accent)]">Admin</span>
+              TOUCHLINE <span className="text-[var(--accent-text)]">Admin</span>
             </Link>
             <nav className="flex items-center gap-4">
               <Link href="/admin" className="text-sm text-[var(--text-muted)] hover:text-[var(--text)]">Dashboard</Link>

@@ -120,7 +120,7 @@ export function CommandPalette() {
                 key={cmd.id}
                 onClick={() => handleSelect(cmd.href)}
                 className={`w-full text-left px-3 py-2.5 rounded-[var(--radius-sm)] flex items-center justify-between transition-colors ${
-                  i === selectedIndex ? 'bg-[var(--accent)]/10 text-[var(--accent)]' : 'text-[var(--text)] hover:bg-[var(--bg-soft)]'
+                  i === selectedIndex ? 'bg-[var(--accent)]/10 text-[var(--accent-text)]' : 'text-[var(--text)] hover:bg-[var(--bg-soft)]'
                 }`}
               >
                 <div>

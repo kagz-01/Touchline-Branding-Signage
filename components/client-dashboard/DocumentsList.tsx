@@ -108,7 +108,7 @@ export default function DocumentsList() {
                   <td className="px-5 py-4">
                     {d.file_url ? (
                       <a href={d.file_url} target="_blank" rel="noopener noreferrer"
-                        className="text-xs text-[var(--accent)] hover:underline font-semibold">
+                        className="text-xs text-[var(--accent-text)] hover:underline font-semibold">
                         Download
                       </a>
                     ) : (

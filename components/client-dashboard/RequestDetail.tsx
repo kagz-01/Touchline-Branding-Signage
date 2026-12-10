@@ -77,9 +77,9 @@ export default function RequestDetail({ id }: { id: string }) {
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Breadcrumb */}
       <nav className="text-xs text-[var(--text-muted)] flex items-center gap-1.5">
-        <Link href="/client-dashboard" className="hover:text-[var(--accent)]">Dashboard</Link>
+        <Link href="/client-dashboard" className="hover:text-[var(--accent-text)]">Dashboard</Link>
         <span>/</span>
-        <Link href="/client-dashboard/requests" className="hover:text-[var(--accent)]">Requests</Link>
+        <Link href="/client-dashboard/requests" className="hover:text-[var(--accent-text)]">Requests</Link>
         <span>/</span>
         <span className="text-[var(--text)]">{request.reference_number}</span>
       </nav>
@@ -161,7 +161,7 @@ export default function RequestDetail({ id }: { id: string }) {
             onChange={(e) => setMsg(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
             placeholder="Type your message…"
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+            className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
           />
           <button
             onClick={send}

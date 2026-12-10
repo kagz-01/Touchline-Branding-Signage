@@ -17,7 +17,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       <svg
         className={`w-4 h-4 absolute transition-all duration-300 ${
           theme === 'dark' ? 'opacity-0 rotate-90 scale-0 pointer-events-none' : 'opacity-100 rotate-0 scale-100'
-        } text-[var(--accent)]`}
+        } text-[var(--accent-text)]`}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -34,7 +34,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       <svg
         className={`w-4 h-4 absolute transition-all duration-300 ${
           theme === 'dark' ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-0 pointer-events-none'
-        } text-[var(--accent)]`}
+        } text-[var(--accent-text)]`}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"

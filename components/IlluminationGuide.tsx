@@ -140,7 +140,7 @@ export function IlluminationGuide() {
 
         {/* Recommendation */}
         <div className="p-4 rounded-[var(--radius-md)] bg-[var(--accent)]/10 border border-[var(--accent)]/20">
-          <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-widest block mb-2">
+          <span className="font-mono text-[10px] text-[var(--accent-text)] uppercase tracking-widest block mb-2">
             Recommendation
           </span>
           <p className="text-sm text-[var(--text)]">{getRecommendation()}</p>
@@ -191,7 +191,7 @@ export function IlluminationGuide() {
             <p className="text-sm text-[var(--text-muted)] mb-4">{illumination.description}</p>
             <div className="flex flex-wrap gap-2">
               {illumination.bestFor.map((use) => (
-                <span key={use} className="px-2 py-0.5 rounded bg-[var(--accent)]/10 text-[var(--accent)] text-[10px] font-mono">
+                <span key={use} className="px-2 py-0.5 rounded bg-[var(--accent)]/10 text-[var(--accent-text)] text-[10px] font-mono">
                   {use}
                 </span>
               ))}
@@ -227,7 +227,7 @@ export function IlluminationGuide() {
             {RANKED_ILLUMINATION_OPTIONS.map((option) => (
               <div key={option.name} className="flex items-center gap-4">
                 <span className={`w-28 shrink-0 text-xs font-medium sm:w-40 sm:text-sm ${
-                  selectedOption === ILLUMINATION_OPTIONS.indexOf(option) ? 'text-[var(--accent)]' : 'text-[var(--text)]'
+                  selectedOption === ILLUMINATION_OPTIONS.indexOf(option) ? 'text-[var(--accent-text)]' : 'text-[var(--text)]'
                 }`}>
                   {option.name}
                 </span>

@@ -66,7 +66,7 @@ export default function NewRequestForm() {
           <div key={s} className="flex items-center gap-2">
             <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all ${
               step > s ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]' :
-              step === s ? 'border-[var(--accent)] text-[var(--accent)]' :
+              step === s ? 'border-[var(--accent)] text-[var(--accent-text)]' :
               'border-[var(--border)] text-[var(--text-muted)]'
             }`}>{step > s ? '✓' : s}</span>
             {s < 3 && <div className={`flex-1 h-px w-8 ${step > s ? 'bg-[var(--accent)]' : 'bg-[var(--border)]'}`} />}
@@ -114,7 +114,7 @@ export default function NewRequestForm() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder={type === 'quote' ? 'e.g. 500 branded polo shirts for AGM' : type === 'invoice' ? 'e.g. Invoice for signage installation' : 'Brief title…'}
-              className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
             />
           </div>
           <div>
@@ -124,7 +124,7 @@ export default function NewRequestForm() {
               onChange={(e) => setDesc(e.target.value)}
               rows={5}
               placeholder="Provide as much detail as possible — quantities, specifications, deadlines, budget range…"
-              className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors resize-none"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -133,7 +133,7 @@ export default function NewRequestForm() {
               <select
                 value={division}
                 onChange={(e) => setDivision(e.target.value as any)}
-                className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
               >
                 <option value="hub">Not sure</option>
                 <option value="branding">Branding</option>
@@ -145,7 +145,7 @@ export default function NewRequestForm() {
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as Priority)}
-                className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
               >
                 <option value="low">Low</option>
                 <option value="normal">Normal</option>

@@ -23,7 +23,7 @@ export function CrossSellBanner({ brand }: { brand: BrandConfig }) {
               </p>
             </div>
           </div>
-          <div className="shrink-0 flex items-center gap-2 font-display text-sm uppercase tracking-wide text-[var(--accent)] group-hover:text-[var(--bg)] transition-colors duration-700">
+          <div className="shrink-0 flex items-center gap-2 font-display text-sm uppercase tracking-wide text-[var(--accent-text)] group-hover:text-[var(--bg)] transition-colors duration-700">
             {brand.crossSell.ctaLabel} <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
           </div>
         </div>

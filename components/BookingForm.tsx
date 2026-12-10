@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useId } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { BrandConfig } from '@/config/brands';
 import { BRANDS } from '@/config/brands';
@@ -11,9 +11,9 @@ type Step = 1 | 2 | 3;
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
 const STEPS = [
-  { id: 1, label: 'About you', description: 'Your contact details' },
-  { id: 2, label: 'The project', description: 'What you need' },
-  { id: 3, label: 'Details', description: 'Specs & timeline' },
+  { id: 1, label: 'Project', description: 'What you need' },
+  { id: 2, label: 'Details', description: 'Specs & timeline' },
+  { id: 3, label: 'Contact', description: 'How to reach you' },
 ] as const;
 
 const QUANTITY_OPTIONS = [
@@ -49,6 +49,7 @@ function isBrandingQuoteItem(value: unknown): value is BrandingCartItem {
 export function BookingForm({ brand }: { brand: BrandConfig }) {
   const searchParams = useSearchParams();
   const preselectedService = searchParams?.get('service') || '';
+  const prefilledBrief = searchParams?.get('brief')?.slice(0, 1200) || '';
   const isCartQuote = searchParams?.get('fromCart') === '1';
 
   const initialDivision = (brand.id === 'signage' ? 'signage' : 'branding') as 'branding' | 'signage';
@@ -61,6 +62,17 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
   const [direction, setDirection] = useState<'forward' | 'back'>('forward');
   const formRef = useRef<HTMLFormElement>(null);
   const renderedAt = useRef(Date.now());
+  const previousStep = useRef(step);
+  const formErrorId = useId();
+
+  useEffect(() => {
+    if (previousStep.current !== step) {
+      formRef.current
+        ?.querySelector<HTMLElement>('[data-booking-step-heading]')
+        ?.focus();
+      previousStep.current = step;
+    }
+  }, [step]);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -71,7 +83,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     quantity: '',
     preferredDate: '',
     location: '',
-    message: '',
+    message: prefilledBrief,
   });
 
   // Update service if query param changes
@@ -80,6 +92,12 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
       setFormData((prev) => ({ ...prev, service: preselectedService }));
     }
   }, [preselectedService, formData.service]);
+
+  useEffect(() => {
+    if (prefilledBrief && !formData.message) {
+      setFormData((prev) => ({ ...prev, message: prefilledBrief }));
+    }
+  }, [prefilledBrief, formData.message]);
 
   useEffect(() => {
     if (!isCartQuote) return;
@@ -118,9 +136,9 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const canProceed = useCallback(() => {
-    if (step === 1) return formData.fullName.trim() && formData.phone.trim();
-    if (step === 2) return formData.service.trim();
+  const canProceed = useCallback((): boolean => {
+    if (step === 1) return Boolean(formData.service.trim());
+    if (step === 3) return Boolean(formData.fullName.trim() && formData.phone.trim());
     return true;
   }, [step, formData]);
 
@@ -170,7 +188,13 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
       setStatus('sent');
     } catch (err) {
       setStatus('error');
-      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong.');
+      setErrorMsg(
+        err instanceof TypeError
+          ? "We couldn't send your request. Check your connection and try again, or contact us using the options on this page."
+          : err instanceof Error
+            ? err.message
+            : "We couldn't send your request. Please try again or contact us using the options on this page.",
+      );
     }
   }
 
@@ -181,7 +205,12 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
   return (
     <div className="grid md:grid-cols-12 gap-12 w-full min-w-0">
       {/* Form */}
-      <form ref={formRef} onSubmit={handleSubmit} className="min-w-0 md:col-span-8">
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        aria-describedby={status === 'error' ? formErrorId : undefined}
+        className="min-w-0 md:col-span-8"
+      >
         {/* Step indicator */}
         <div className="mb-10 flex min-w-0 items-center gap-1 sm:gap-2">
           {STEPS.map((s, i) => (
@@ -201,7 +230,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
                   step === s.id
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)] scale-110'
                     : step > s.id
-                    ? 'bg-[var(--accent)]/20 text-[var(--accent)]'
+                    ? 'bg-[var(--accent)]/10 text-[var(--accent-text)]'
                     : 'bg-[var(--bg-soft)] text-[var(--text-muted)] border border-[var(--border)]'
                 }`}
               >
@@ -222,9 +251,8 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
         {/* Step content */}
         <div className="glass rounded-[var(--radius-lg)] p-8 md:p-10 min-h-[340px]">
           <div className={`animate-${direction === 'forward' ? 'fade-in-up' : 'fade-in'}`}>
-            {step === 1 && <StepOne formData={formData} updateField={updateField} />}
-            {step === 2 && (
-              <StepTwo
+            {step === 1 && (
+              <ProjectStep
                 formData={formData}
                 updateField={updateField}
                 brand={activeBrand}
@@ -232,14 +260,20 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
                 setDivision={setDivision}
               />
             )}
-            {step === 3 && <StepThree formData={formData} updateField={updateField} />}
+            {step === 2 && <DetailsStep formData={formData} updateField={updateField} />}
+            {step === 3 && <ContactStep formData={formData} updateField={updateField} />}
           </div>
         </div>
 
         {/* Error */}
         {status === 'error' && (
-          <div className="mt-4 glass rounded-[var(--radius-md)] p-4 border border-red-500/20">
-            <p className="text-sm text-red-400">{errorMsg}</p>
+          <div
+            id={formErrorId}
+            role="alert"
+            aria-atomic="true"
+            className="mt-4 glass rounded-[var(--radius-md)] p-4 border border-red-500/20"
+          >
+            <p className="text-sm text-red-800 dark:text-red-300">{errorMsg}</p>
           </div>
         )}
 
@@ -249,7 +283,8 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
             type="button"
             onClick={goBack}
             disabled={step === 1}
-            className={`btn-ghost ${step === 1 ? 'opacity-0 pointer-events-none' : ''}`}
+            aria-hidden={step === 1}
+            className={`btn-ghost disabled:cursor-not-allowed ${step === 1 ? 'opacity-0 pointer-events-none' : ''}`}
           >
             ← Back
           </button>
@@ -257,7 +292,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
           <button
             type="submit"
             disabled={!canProceed() || status === 'submitting'}
-            className="btn-primary glow-accent disabled:opacity-40 disabled:pointer-events-none"
+            className="btn-primary glow-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:pointer-events-none"
           >
             {status === 'submitting' ? (
               <span className="flex items-center gap-2">
@@ -268,7 +303,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
                 Sending...
               </span>
             ) : step < 3 ? (
-              'Continue →'
+              step === 1 ? 'Continue to details →' : 'Continue to contact →'
             ) : (
               'Send Quote Request →'
             )}
@@ -316,12 +351,12 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
               className="flex items-center gap-3 group"
             >
               <div className="w-10 h-10 rounded-full bg-[var(--accent)]/10 flex items-center justify-center group-hover:bg-[var(--accent)]/20 transition-colors">
-                <svg className="w-4 h-4 text-[var(--accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4 text-[var(--accent-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
               </div>
               <div>
-                <span className="text-sm font-semibold text-[var(--text)] block group-hover:text-[var(--accent)] transition-colors">
+                <span className="text-sm font-semibold text-[var(--text)] block group-hover:text-[var(--accent-text)] transition-colors">
                   {brand.contactPhone}
                 </span>
                 <span className="text-xs text-[var(--text-muted)]">Call us directly</span>
@@ -364,13 +399,19 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
 /* Step Components                                                      */
 /* ------------------------------------------------------------------ */
 
-function StepOne({ formData, updateField }: { formData: Record<string, string>; updateField: (f: string, v: string) => void }) {
+function ContactStep({ formData, updateField }: { formData: Record<string, string>; updateField: (f: string, v: string) => void }) {
   return (
     <div className="space-y-8">
       <div>
-        <span className="text-mono-label text-[9px] block mb-2">Step 1 of 3</span>
-        <h3 className="font-display text-2xl text-[var(--text)] mb-1">About you</h3>
-        <p className="text-sm text-[var(--text-muted)]">How do we reach you?</p>
+        <span className="text-mono-label text-[9px] block mb-2">Step 3 of 3</span>
+        <h3
+          data-booking-step-heading
+          tabIndex={-1}
+          className="font-display text-2xl text-[var(--text)] mb-1"
+        >
+          Your contact details
+        </h3>
+        <p className="text-sm text-[var(--text-muted)]">How can our team follow up on your quote?</p>
       </div>
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -395,26 +436,63 @@ function StepOne({ formData, updateField }: { formData: Record<string, string>; 
 
       <div className="grid md:grid-cols-2 gap-8">
         <Field
-          label="Email address"
+          label="Email address (optional)"
           name="email"
           type="email"
-          placeholder="jane@company.co.ke (optional)"
+          placeholder="jane@company.co.ke"
           value={formData.email}
           onChange={(v) => updateField('email', v)}
         />
         <Field
-          label="Company / Organisation"
+          label="Company / Organisation (optional)"
           name="companyName"
-          placeholder="e.g. Safari Enterprises (optional)"
+          placeholder="e.g. Safari Enterprises"
           value={formData.companyName}
           onChange={(v) => updateField('companyName', v)}
         />
+      </div>
+
+      <div className="glass-subtle rounded-[var(--radius-md)] p-5">
+        <p className="text-mono-label text-[9px] mb-3">Your request summary</p>
+        <div className="space-y-2 text-sm">
+          {formData.fullName && (
+            <div className="flex justify-between gap-4">
+              <span className="text-[var(--text-muted)]">Name</span>
+              <span className="text-right font-medium text-[var(--text)]">{formData.fullName}</span>
+            </div>
+          )}
+          <div className="flex justify-between gap-4">
+            <span className="text-[var(--text-muted)]">Service</span>
+            <span className="text-right font-medium text-[var(--text)]">{formData.service}</span>
+          </div>
+          {formData.quantity && (
+            <div className="flex justify-between gap-4">
+              <span className="text-[var(--text-muted)]">Quantity</span>
+              <span className="text-right font-medium text-[var(--text)]">{formData.quantity}</span>
+            </div>
+          )}
+          {formData.location && (
+            <div className="flex justify-between gap-4">
+              <span className="text-[var(--text-muted)]">Location</span>
+              <span className="text-right font-medium text-[var(--text)]">{formData.location}</span>
+            </div>
+          )}
+          {formData.preferredDate && (
+            <div className="flex justify-between gap-4">
+              <span className="text-[var(--text-muted)]">Timeline</span>
+              <span className="text-right font-medium text-[var(--text)]">{formData.preferredDate}</span>
+            </div>
+          )}
+          {formData.message && (
+            <p className="pt-1 text-xs text-[var(--text-muted)]">Your project brief is included.</p>
+          )}
+        </div>
       </div>
     </div>
   );
 }
 
-function StepTwo({
+function ProjectStep({
   formData,
   updateField,
   brand,
@@ -437,9 +515,15 @@ function StepTwo({
   return (
     <div className="space-y-8">
       <div>
-        <span className="text-mono-label text-[9px] block mb-2">Step 2 of 3</span>
-        <h3 className="font-display text-2xl text-[var(--text)] mb-1">The project</h3>
-        <p className="text-sm text-[var(--text-muted)]">Select your division and required service</p>
+        <span className="text-mono-label text-[9px] block mb-2">Step 1 of 3</span>
+        <h3
+          data-booking-step-heading
+          tabIndex={-1}
+          className="font-display text-2xl text-[var(--text)] mb-1"
+        >
+          What do you need?
+        </h3>
+        <p className="text-sm text-[var(--text-muted)]">Choose a division and service. You can add project details next.</p>
       </div>
 
       {/* Division Selector Tabs */}
@@ -459,7 +543,7 @@ function StepTwo({
             }}
             className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-lg text-xs transition-all flex items-center justify-center gap-2 ${
               division === 'branding'
-                ? 'bg-[#c8960c] text-white shadow-md font-semibold'
+                ? 'bg-[#c8960c] text-[var(--accent-ink)] shadow-md font-semibold'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'
             }`}
           >
@@ -494,15 +578,15 @@ function StepTwo({
       </div>
 
       <label className="flex flex-col gap-3 group">
-        <span className="text-sm font-medium text-[var(--text-muted)] group-focus-within:text-[var(--accent)] transition-colors">
-          Service required <span className="text-[var(--accent)]">*</span>
+        <span className="text-sm font-medium text-[var(--text-muted)] group-focus-within:text-[var(--accent-text)] transition-colors">
+          Service required <span className="text-[var(--accent-text)]">*</span>
         </span>
         <select
           name="service"
           required
           value={formData.service}
           onChange={(e) => updateField('service', e.target.value)}
-          className="min-h-11 w-full appearance-auto rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+          className="min-h-11 w-full appearance-auto rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] transition-colors focus:border-[var(--accent-focus)] focus:outline-none"
         >
           <option value="" className="bg-[var(--bg)]">Select a {division} service</option>
           {formData.service === 'Branding products basket' && (
@@ -528,103 +612,95 @@ function StepTwo({
         </select>
       </label>
 
-      <label className="flex flex-col gap-3 group">
-        <span className="text-sm font-medium text-[var(--text-muted)] group-focus-within:text-[var(--accent)] transition-colors">
-          Estimated quantity
-        </span>
-        <select
-          name="quantity"
-          value={formData.quantity}
-          onChange={(e) => updateField('quantity', e.target.value)}
-          className="min-h-11 w-full appearance-auto rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] transition-colors focus:border-[var(--accent)] focus:outline-none"
-        >
-          <option value="" className="bg-[var(--bg)]">Select quantity range</option>
-          {QUANTITY_OPTIONS.map((opt) => (
-            <option key={opt} value={opt} className="bg-[var(--bg)]">
-              {opt}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <Field
-        label="Site / delivery location"
-        name="location"
-        placeholder="e.g. Westlands, Nairobi — or a building name"
-        value={formData.location}
-        onChange={(v) => updateField('location', v)}
-      />
     </div>
   );
 }
 
-function StepThree({ formData, updateField }: { formData: Record<string, string>; updateField: (f: string, v: string) => void }) {
+function DetailsStep({ formData, updateField }: { formData: Record<string, string>; updateField: (f: string, v: string) => void }) {
+  const hasProjectDetails = Boolean(
+    formData.message || formData.quantity || formData.preferredDate || formData.location,
+  );
+  const [detailsOpen, setDetailsOpen] = useState(hasProjectDetails);
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
-        <span className="text-mono-label text-[9px] block mb-2">Step 3 of 3</span>
-        <h3 className="font-display text-2xl text-[var(--text)] mb-1">Details & timeline</h3>
-        <p className="text-sm text-[var(--text-muted)]">Any specific requirements?</p>
+        <span className="text-mono-label text-[9px] block mb-2">Step 2 of 3</span>
+        <h3
+          data-booking-step-heading
+          tabIndex={-1}
+          className="font-display text-2xl text-[var(--text)] mb-1"
+        >
+          Add project details
+        </h3>
+        <p className="text-sm text-[var(--text-muted)]">Optional details can help us prepare a more accurate quote. You can skip this step.</p>
       </div>
 
-      <Field
-        label="Preferred timeline"
-        name="preferredDate"
-        type="date"
-        value={formData.preferredDate}
-        onChange={(v) => updateField('preferredDate', v)}
-      />
+      {formData.message && (
+        <p className="text-sm text-[var(--text-muted)]">
+          Your project brief is already included. Open the optional details to review or edit it.
+        </p>
+      )}
 
-      <label className="flex flex-col gap-3 group">
-        <span className="text-sm font-medium text-[var(--text-muted)] group-focus-within:text-[var(--accent)] transition-colors">
-          Specifications & notes
-        </span>
-        <textarea
-          name="message"
-          rows={4}
-          value={formData.message}
-          onChange={(e) => updateField('message', e.target.value)}
-          placeholder="Colours, sizes, deadline, logo file, tender reference — anything that helps us quote accurately."
-          className="bg-transparent border-b border-[var(--border)] pb-3 text-[var(--text)] placeholder:text-[var(--border)] focus:border-[var(--accent)] focus:outline-none transition-colors resize-none rounded-none"
-        />
-      </label>
+      <details
+        open={detailsOpen}
+        onToggle={(event) => setDetailsOpen(event.currentTarget.open)}
+        className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-soft)]"
+      >
+        <summary className="cursor-pointer p-4 text-sm font-medium text-[var(--text)] marker:text-[var(--accent-text)]">
+          Share more about the project <span className="text-[var(--text-muted)]">(optional)</span>
+        </summary>
+        <div className="space-y-8 border-t border-[var(--border)] p-4 sm:p-5">
+          <label className="flex flex-col gap-3 group">
+            <span className="text-sm font-medium text-[var(--text-muted)] group-focus-within:text-[var(--accent-text)] transition-colors">
+              Estimated quantity (optional)
+            </span>
+            <select
+              name="quantity"
+              value={formData.quantity}
+              onChange={(e) => updateField('quantity', e.target.value)}
+              className="min-h-11 w-full appearance-auto rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] transition-colors focus:border-[var(--accent-focus)] focus:outline-none"
+            >
+              <option value="" className="bg-[var(--bg)]">Select quantity range</option>
+              {QUANTITY_OPTIONS.map((option) => (
+                <option key={option} value={option} className="bg-[var(--bg)]">
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
 
-      {/* Summary */}
-      <div className="glass-subtle rounded-[var(--radius-md)] p-5 mt-4">
-        <p className="text-mono-label text-[9px] mb-3">Your request summary</p>
-        <div className="space-y-2 text-sm">
-          {formData.fullName && (
-            <div className="flex justify-between">
-              <span className="text-[var(--text-muted)]">Name</span>
-              <span className="text-[var(--text)] font-medium">{formData.fullName}</span>
-            </div>
-          )}
-          {formData.service && (
-            <div className="flex justify-between">
-              <span className="text-[var(--text-muted)]">Service</span>
-              <span className="text-[var(--text)] font-medium">{formData.service}</span>
-            </div>
-          )}
-          {formData.quantity && (
-            <div className="flex justify-between">
-              <span className="text-[var(--text-muted)]">Quantity</span>
-              <span className="text-[var(--text)] font-medium">{formData.quantity}</span>
-            </div>
-          )}
-          {formData.location && (
-            <div className="flex justify-between">
-              <span className="text-[var(--text-muted)]">Location</span>
-              <span className="text-[var(--text)] font-medium">{formData.location}</span>
-            </div>
-          )}
-          {formData.preferredDate && (
-            <div className="flex justify-between">
-              <span className="text-[var(--text-muted)]">Timeline</span>
-              <span className="text-[var(--text)] font-medium">{formData.preferredDate}</span>
-            </div>
-          )}
+          <Field
+            label="Preferred timeline (optional)"
+            name="preferredDate"
+            type="date"
+            value={formData.preferredDate}
+            onChange={(value) => updateField('preferredDate', value)}
+          />
+
+          <Field
+            label="Site / delivery location (optional)"
+            name="location"
+            placeholder="e.g. Westlands, Nairobi — or a building name"
+            value={formData.location}
+            onChange={(value) => updateField('location', value)}
+          />
+
+          <label className="flex flex-col gap-3 group">
+            <span className="text-sm font-medium text-[var(--text-muted)] group-focus-within:text-[var(--accent-text)] transition-colors">
+              Specifications & notes (optional)
+            </span>
+            <textarea
+              name="message"
+              rows={4}
+              value={formData.message}
+              onChange={(e) => updateField('message', e.target.value)}
+              placeholder="Colours, sizes, deadline, logo file, tender reference — anything that helps us quote accurately."
+              className="bg-transparent border-b border-[var(--border)] pb-3 text-[var(--text)] placeholder:text-[var(--border)] focus:border-[var(--accent-focus)] focus:outline-none transition-colors resize-none rounded-none"
+            />
+          </label>
         </div>
-      </div>
+      </details>
     </div>
   );
 }
@@ -634,22 +710,31 @@ function StepThree({ formData, updateField }: { formData: Record<string, string>
 /* ------------------------------------------------------------------ */
 
 function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Record<string, string> }) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const whatsappMessage = buildWhatsAppMessage(
     `I submitted a quote request.\n\nService: ${formData.service}\nQuantity: ${formData.quantity || 'Not specified'}\nLocation: ${formData.location || 'Not specified'}\n\nPlease advise me on the next steps.`,
     brand.name,
   );
   const whatsappUrl = buildWhatsAppUrl(whatsappMessage, brand.contactPhone);
 
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
   return (
     <div className="max-w-2xl mx-auto text-center py-12 animate-fade-in-up">
       {/* Checkmark */}
       <div className="w-20 h-20 rounded-full bg-[var(--accent)]/10 flex items-center justify-center mx-auto mb-8 glow-accent">
-        <svg className="w-10 h-10 text-[var(--accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg className="w-10 h-10 text-[var(--accent-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
         </svg>
       </div>
 
-      <h2 className="text-display text-3xl md:text-4xl mb-4 text-balance">
+      <h2
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-display text-3xl md:text-4xl mb-4 text-balance"
+      >
         Request <span className="accent-word">received.</span>
       </h2>
 
@@ -691,7 +776,7 @@ function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Recor
                 item.status === 'complete'
                   ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                   : item.status === 'current'
-                  ? 'bg-[var(--accent)]/20 text-[var(--accent)] animate-pulse-subtle'
+                  ? 'bg-[var(--accent)]/10 text-[var(--accent-text)] animate-pulse-subtle'
                   : 'bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)]'
               }`}>
                 {item.status === 'complete' ? (
@@ -716,7 +801,7 @@ function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Recor
 
       {/* Reference number */}
       <div className="glass-subtle rounded-[var(--radius-md)] p-4 inline-flex flex-col sm:flex-row items-center gap-3 mb-8">
-        <span className="text-mono-label text-[9px] uppercase tracking-wider text-[var(--accent)]">TouchDesk Reference</span>
+        <span className="text-mono-label text-[9px] uppercase tracking-wider text-[var(--accent-text)]">TouchDesk Reference</span>
         <span className="font-mono text-sm font-semibold text-[var(--text)]">
           TD-{brand.id === 'signage' ? 'TSG' : 'TBR'}-{Date.now().toString(36).toUpperCase()}
         </span>
@@ -761,9 +846,9 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-3 group">
-      <span className="text-sm font-medium text-[var(--text-muted)] group-focus-within:text-[var(--accent)] transition-colors">
+      <span className="text-sm font-medium text-[var(--text-muted)] group-focus-within:text-[var(--accent-text)] transition-colors">
         {label}
-        {required && <span className="text-[var(--accent)]"> *</span>}
+        {required && <span className="text-[var(--accent-text)]"> *</span>}
       </span>
       <input
         name={name}
@@ -772,7 +857,7 @@ function Field({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-11 w-full rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] placeholder:text-[var(--border)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+        className="min-h-11 w-full rounded-none border-b border-[var(--border)] bg-transparent py-2 text-[var(--text)] placeholder:text-[var(--border)] transition-colors focus:border-[var(--accent-focus)] focus:outline-none"
       />
     </label>
   );

@@ -123,7 +123,7 @@ export function FastQuoteWidget({
     <div className="card-surface p-5 sm:p-10 rounded-[var(--radius-lg)] border border-[var(--border)] shadow-xl relative overflow-hidden">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent)] block mb-1">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-text)] block mb-1">
             Project details
           </span>
           <h3 className="font-display text-2xl sm:text-3xl text-[var(--text)]">
@@ -175,7 +175,7 @@ export function FastQuoteWidget({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label className="flex min-w-0 flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
-              Your Name <span className="text-[var(--accent)]">*</span>
+              Your Name <span className="text-[var(--accent-text)]">*</span>
             </span>
             <input
               type="text"
@@ -183,13 +183,13 @@ export function FastQuoteWidget({
               placeholder="e.g. Samuel Mutua"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent-focus)] focus:outline-none transition-colors"
             />
           </label>
 
           <label className="flex min-w-0 flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
-              Phone / WhatsApp <span className="text-[var(--accent)]">*</span>
+              Phone / WhatsApp <span className="text-[var(--accent-text)]">*</span>
             </span>
             <input
               type="tel"
@@ -197,7 +197,7 @@ export function FastQuoteWidget({
               placeholder="07XX XXX XXX"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent-focus)] focus:outline-none transition-colors"
             />
           </label>
         </div>
@@ -212,19 +212,19 @@ export function FastQuoteWidget({
               placeholder="e.g. Apex Logistics Ltd"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-sm)] focus:border-[var(--accent-focus)] focus:outline-none transition-colors"
             />
           </label>
 
           <label className="flex min-w-0 flex-col gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
-              Service Category <span className="text-[var(--accent)]">*</span>
+              Service Category <span className="text-[var(--accent-text)]">*</span>
             </span>
             <select
               required
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent)] focus:outline-none transition-colors appearance-none"
+              className="w-full min-w-0 bg-[var(--bg)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text)] rounded-[var(--radius-sm)] focus:border-[var(--accent-focus)] focus:outline-none transition-colors appearance-none"
             >
               <option value="">Select a service category</option>
               {services.map((s) => (
@@ -237,7 +237,7 @@ export function FastQuoteWidget({
         </div>
 
         {error && (
-          <div role="alert" className="p-3 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-400">
+          <div role="alert" className="p-3 bg-red-100 dark:bg-red-900/30 border border-red-500/20 rounded text-xs text-red-800 dark:text-red-300">
             {error}
           </div>
         )}
@@ -246,7 +246,7 @@ export function FastQuoteWidget({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full sm:w-auto min-h-11 btn-primary px-7 py-3 text-sm disabled:opacity-50"
+            className="w-full sm:w-auto min-h-11 btn-primary px-7 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? 'Sending Request...' : 'Send Quote Request →'}
           </button>

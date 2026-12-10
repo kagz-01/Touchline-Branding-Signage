@@ -52,7 +52,7 @@ export function BrandingHeroSlideshow({ slides }: { slides: HeroSlide[] }) {
             <div className="absolute bottom-8 left-8 right-8 z-20">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#c8960c] animate-ping" />
-                <span className="font-mono text-[10px] text-[#d4a017] uppercase tracking-widest font-semibold">
+                <span className="font-mono text-[10px] text-amber-200 uppercase tracking-widest font-semibold">
                   {slide.badge}
                 </span>
               </div>

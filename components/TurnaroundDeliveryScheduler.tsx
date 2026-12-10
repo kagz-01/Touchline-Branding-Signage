@@ -53,7 +53,7 @@ export function TurnaroundDeliveryScheduler() {
     <div className="card-theme rounded-[var(--radius-lg)] p-6 md:p-10 border border-[var(--border)] shadow-xl">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-[var(--border)]">
         <div>
-          <span className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest font-bold block mb-1">
+          <span className="font-mono text-xs text-[var(--accent-text)] uppercase tracking-widest font-bold block mb-1">
             MULTI-COUNTY DELIVERY PLANNING
           </span>
           <h3 className="font-display text-2xl md:text-3xl text-[var(--text)]">
@@ -78,7 +78,7 @@ export function TurnaroundDeliveryScheduler() {
             <select
               value={selectedZoneId}
               onChange={(e) => setSelectedZoneId(e.target.value)}
-              className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded-lg p-3 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+              className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded-lg p-3 text-sm text-[var(--text)] focus:border-[var(--accent-focus)] focus:outline-none"
             >
               {COUNTY_ZONES.map((z) => (
                 <option key={z.id} value={z.id}>
@@ -108,7 +108,7 @@ export function TurnaroundDeliveryScheduler() {
                   }`}
                 >
                   <div className="font-bold mb-0.5">{tier.label}</div>
-                  <div className="text-[11px] text-[var(--accent)] font-mono">{tier.range}</div>
+                  <div className="text-[11px] text-[var(--accent-text)] font-mono">{tier.range}</div>
                   <div className="text-[10px] text-[var(--text-muted)]">{tier.desc}</div>
                 </button>
               ))}
@@ -138,7 +138,7 @@ export function TurnaroundDeliveryScheduler() {
                   onChange={() => setUrgency('express')}
                   className="accent-[var(--accent)]"
                 />
-                <span className="font-semibold text-[var(--accent)]">
+                <span className="font-semibold text-[var(--accent-text)]">
                   Express Priority (rush fee may apply)
                 </span>
               </label>
@@ -149,7 +149,7 @@ export function TurnaroundDeliveryScheduler() {
         {/* Right: Indicative production and transit timeline */}
         <div className="lg:col-span-5 space-y-4">
           <div className="p-6 rounded-lg bg-[var(--bg-soft)] border-2 border-[var(--accent)] shadow-md">
-            <span className="font-mono text-[10px] text-[var(--accent)] uppercase tracking-wider font-bold block mb-1">
+            <span className="font-mono text-[10px] text-[var(--accent-text)] uppercase tracking-wider font-bold block mb-1">
               INDICATIVE HANDOVER DATE
             </span>
             <div className="font-display text-2xl md:text-3xl font-bold text-[var(--text)] mb-2">

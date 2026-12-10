@@ -209,23 +209,23 @@ export function EcosystemHeroSlideshow() {
   const getDivisionTheme = (div: string, domainLabel: string) => {
     if (domainLabel.includes('touchgiftshop')) {
       return {
-        pillBg: 'bg-pink-500/25 border-pink-500/50 text-pink-300',
+        pillBg: 'bg-black/85 border-pink-500/50 text-pink-300',
         accentDot: 'bg-pink-500',
         textColor: 'text-pink-300',
-        buttonTone: 'bg-pink-500/20 hover:bg-pink-500 text-pink-200 hover:text-white border-pink-500/40',
+        buttonTone: 'bg-pink-500/20 hover:bg-pink-700 text-pink-200 hover:text-white border-pink-500/40',
       };
     }
     switch (div) {
       case 'branding':
         return {
-          pillBg: 'bg-[#c8960c]/25 border-[#c8960c]/50 text-[#f5c344]',
+          pillBg: 'bg-black/85 border-[#c8960c]/50 text-[#f5c344]',
           accentDot: 'bg-[#c8960c]',
           textColor: 'text-[#f5c344]',
           buttonTone: 'bg-[#c8960c]/20 hover:bg-[#c8960c] text-[#f5c344] hover:text-black border-[#c8960c]/40',
         };
       case 'signage':
         return {
-          pillBg: 'bg-[#0070f3]/25 border-[#0070f3]/50 text-[#38bdf8]',
+          pillBg: 'bg-black/85 border-[#0070f3]/50 text-[#38bdf8]',
           accentDot: 'bg-[#0070f3]',
           textColor: 'text-[#38bdf8]',
           buttonTone: 'bg-[#0070f3]/20 hover:bg-[#0070f3] text-[#38bdf8] hover:text-white border-[#0070f3]/40',
@@ -233,7 +233,7 @@ export function EcosystemHeroSlideshow() {
       case 'awards':
       default:
         return {
-          pillBg: 'bg-[#9B2345]/30 border-[#9B2345]/50 text-rose-300',
+          pillBg: 'bg-black/85 border-[#9B2345]/50 text-rose-300',
           accentDot: 'bg-[#9B2345]',
           textColor: 'text-rose-300',
           buttonTone: 'bg-[#9B2345]/25 hover:bg-[#9B2345] text-rose-300 hover:text-white border-[#9B2345]/50',

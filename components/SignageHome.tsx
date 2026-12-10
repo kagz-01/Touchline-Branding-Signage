@@ -355,6 +355,12 @@ export function SignageHome() {
                   >
                     Explore Sign Systems
                   </a>
+                  <Link
+                    href="/find-solution?brand=signage"
+                    className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-5 py-2.5 text-xs font-medium text-white transition-colors hover:border-white/30 hover:bg-white/5 sm:py-3 sm:text-sm"
+                  >
+                    Help me choose
+                  </Link>
                 </div>
               </Reveal>
 
@@ -406,7 +412,7 @@ export function SignageHome() {
           </a>
           <a
             href="#fast-quote"
-            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full bg-[#0070f3]/10 text-[#0070f3] font-semibold border border-[#0070f3]/20 hover:bg-[#0070f3]/20 transition-colors"
+            className="inline-flex min-h-11 items-center px-3 py-1 rounded-full bg-[#0070f3]/10 text-[var(--accent-text)] font-semibold border border-[#0070f3]/20 hover:bg-[#0070f3]/20 transition-colors"
           >
             Quick Quote
           </a>
@@ -449,7 +455,7 @@ export function SignageHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                   Architectural Sign Systems
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
@@ -512,7 +518,7 @@ export function SignageHome() {
                     <button
                       type="button"
                       onClick={() => setActiveProductDetail(getSignSystemDetails(system))}
-                      className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent)] hover:underline"
+                      className="mt-4 inline-flex min-h-11 items-center gap-2 p-0 text-sm font-semibold text-[var(--accent-text)] hover:underline"
                     >
                       View product details
                       <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -569,7 +575,7 @@ export function SignageHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                   Engineering &amp; Installation
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
@@ -587,14 +593,14 @@ export function SignageHome() {
               <Reveal key={step.num} delay={i * 80}>
                 <div className="card-surface p-6 sm:p-8 rounded-[var(--radius-lg)] border border-[var(--border)] h-full flex flex-col justify-between">
                   <div>
-                    <span className="font-display text-4xl text-[#0070f3]/30 block mb-4">
+                    <span className="font-display text-4xl text-[var(--accent-text)]/30 block mb-4">
                       {step.num}
                     </span>
                     <h3 className="font-display text-xl text-[var(--text)] mb-3">{step.title}</h3>
                     <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-4">{step.desc}</p>
                   </div>
                   <div className="pt-4 border-t border-[var(--border)]">
-                    <span className="text-[11px] font-mono text-[#0070f3] block">{step.tech}</span>
+                    <span className="text-[11px] font-mono text-[var(--accent-text)] block">{step.tech}</span>
                   </div>
                 </div>
               </Reveal>
@@ -609,7 +615,7 @@ export function SignageHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                   Transit Advertising
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">
@@ -649,7 +655,7 @@ export function SignageHome() {
           <div className="card-surface rounded-[var(--radius-lg)] p-8 sm:p-12 border border-[var(--border)] max-w-4xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-[var(--border)] gap-4">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)]">
                   Vehicle Category
                 </span>
                 <h3 className="font-display text-3xl text-[var(--text)] mt-1">
@@ -668,7 +674,7 @@ export function SignageHome() {
             <div className="grid sm:grid-cols-2 gap-6">
               <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
                 <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">FULL WRAP ESTIMATE</span>
-                <span className="text-base font-bold text-[#0070f3]">
+                <span className="text-base font-bold text-[var(--accent-text)]">
                   {VEHICLE_COMPARISON[activeVehicle].fullWrap}
                 </span>
               </div>
@@ -722,7 +728,7 @@ export function SignageHome() {
           <Reveal>
             <div className="grid gap-4 md:grid-cols-2 md:items-end mb-10">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3] block mb-2 font-semibold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
                   Quick Quote Request
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text)] text-balance">

@@ -13,10 +13,10 @@ export default async function PortfolioPage({ searchParams }: { searchParams?: {
     requestedBrand === 'signage'
       ? 'signage'
       : requestedBrand === 'branding' || requestedBrand === 'awards' || requestedBrand === 'all'
-      ? 'branding'
-      : brandFromHeader === 'signage'
-      ? 'signage'
-      : 'branding';
+        ? 'branding'
+        : brandFromHeader === 'signage'
+          ? 'signage'
+          : 'branding';
   const initialDivision =
     requestedBrand === 'all' ||
     requestedBrand === 'branding' ||
@@ -40,7 +40,7 @@ export default async function PortfolioPage({ searchParams }: { searchParams?: {
     <>
       <div className="relative pt-20 pb-8 overflow-hidden grad-hero-subtle border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-mono text-xs uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent-text)] font-mono text-xs uppercase tracking-widest mb-4">
             {isAllDivisions
               ? 'Signage, Branding & Awards'
               : initialDivision === 'awards'

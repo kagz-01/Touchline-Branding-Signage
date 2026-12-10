@@ -79,7 +79,7 @@ export function TenderComplianceChecker() {
               A general planning aid for common tender documents and delivery details. Requirements vary by tender; confirm each item against the current tender documents.
             </p>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold w-fit">
+          <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 font-semibold w-fit">
             General Checklist
           </span>
         </div>
@@ -90,7 +90,7 @@ export function TenderComplianceChecker() {
             <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-wider block mb-1">
               Checklist Progress
             </span>
-            <span className="font-display text-2xl sm:text-4xl font-bold text-[var(--accent)] block">
+            <span className="font-display text-2xl sm:text-4xl font-bold text-[var(--accent-text)] block">
               {checklistProgress}%
             </span>
             <span className="text-[10px] font-mono text-[var(--text-muted)]">Items checked</span>
@@ -137,7 +137,7 @@ export function TenderComplianceChecker() {
                 ? 'All core checklist items marked'
                 : `${totalRequired - checkedRequired} core checklist items not marked`}
             </span>
-            <span className="font-bold text-[var(--accent)]">{checklistProgress}% checked</span>
+            <span className="font-bold text-[var(--accent-text)]">{checklistProgress}% checked</span>
           </div>
         </div>
         <p className="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">
@@ -210,7 +210,7 @@ export function TenderComplianceChecker() {
                         </span>
                       </div>
                       {item.required ? (
-                        <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
+                        <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-500/20 shrink-0">
                           Core
                         </span>
                       ) : (

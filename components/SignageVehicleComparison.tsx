@@ -37,7 +37,7 @@ export function SignageVehicleComparison({ vehicles }: { vehicles: VehicleWrapOp
       <div className="card-surface rounded-[var(--radius-lg)] p-8 sm:p-12 border border-[var(--border)] max-w-4xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-[var(--border)] gap-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#0070f3]">
+            <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)]">
               Vehicle Category
             </span>
             <h3 className="font-display text-3xl text-[var(--text)] mt-1">{current.type}</h3>
@@ -52,7 +52,7 @@ export function SignageVehicleComparison({ vehicles }: { vehicles: VehicleWrapOp
         <div className="grid sm:grid-cols-2 gap-6">
           <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
             <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">FULL WRAP ESTIMATE</span>
-            <span className="text-base font-bold text-[#0070f3]">{current.fullWrap}</span>
+            <span className="text-base font-bold text-[var(--accent-text)]">{current.fullWrap}</span>
           </div>
           <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
             <span className="text-xs font-mono text-[var(--text-muted)] block mb-1">HALF WRAP / SPOT</span>

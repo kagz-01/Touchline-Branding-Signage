@@ -52,7 +52,7 @@ export default function MessagesInbox() {
             <Link key={r.id} href={`/client-dashboard/requests/${r.id}`}
               className="flex items-center justify-between p-4 md:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-lg shrink-0">💬</span>
+                <span className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent-text)] text-lg shrink-0">💬</span>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-[var(--text)] truncate">{r.title}</p>
                   <p className="text-xs text-[var(--text-muted)] font-mono">{r.reference_number}</p>
