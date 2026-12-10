@@ -36,15 +36,24 @@ conversion improvements until tested with users.
 - [x] Review the nine current fields; retain only useful questions, reveal
   optional details progressively, and label optional fields clearly.
 - [x] Preserve product and solution-finder prefilled context.
-- [ ] Validate the revised sequence with prospective customers before claiming
-  improved completion.
+- [ ] Run a qualitative task test with prospective customers before claiming
+  improved completion:
+  - Give each participant the same realistic, non-sensitive project scenario
+    for the relevant division; do not coach them through the form.
+  - Ask them to reach the contact step, then stop before entering personal
+    details or submitting a real request.
+  - Record task completion, time to reach contact, backtracking, understanding
+    of optional fields, and points of confusion without names or contact data.
+  - Use a small sample to find usability issues only; do not treat it as
+    statistical evidence of a conversion lift.
 
 ## 5. Verify public-facing promises
 
 - [x] Confirm the response SLA is within one business day and align the public
   quote and account copy.
-- [ ] Review the portfolio's strike-off and flask insulation claims against the
-  supporting records the user will provide.
+- [ ] Review the portfolio's strike-off approval timing and flask insulation
+  figures against the supporting records the user will provide, including the
+  flask test conditions and condensation observations.
 - [ ] Keep, qualify, or remove each claim according to evidence; do not imply
   guarantees that the team cannot consistently meet.
 
