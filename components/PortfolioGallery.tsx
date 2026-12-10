@@ -74,7 +74,7 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     specs: [
       { label: 'Yarn Weight', value: '240 GSM Heavy Pique & 280 GSM Cotton Drill' },
       { label: 'Branding Method', value: 'Tajima 8-Head High-Density Left Chest Embroidery' },
-      { label: 'Strike-off approval', value: 'Pre-production strike-off approved in 24 hours' },
+      { label: 'Strike-off approval', value: 'Pre-production strike-off approved before production' },
       { label: 'Packaging', value: 'Individual polybagging with barcode department labels' },
     ],
   },
@@ -125,12 +125,12 @@ const EXTENDED_PORTFOLIO: PortfolioGalleryItem[] = [
     clientIndustry: 'Corporate Enterprise',
     division: 'branding',
     blurb:
-      '500ml double-wall vacuum-insulated stainless steel thermal flasks with precision fiber-laser annealing for zero-fade metallic cresting.',
+      '500ml double-wall vacuum-insulated stainless steel thermal flasks with precision fiber-laser cresting.',
     volume: '600 Units',
     deadline: '5 Working Days',
     materials: 'Food-Grade SS304 Inner, Copper Vacuum Layer, Powder Coat',
     image_url: '/images/branding/drinkware-thermal-flask.webp',
-    outcome: 'Maintains beverages cold for 24 hours and hot for 12 hours with zero condensation.',
+    outcome: 'Branded insulated drinkware finished with precision fiber-laser cresting.',
     specs: [
       { label: 'Insulation Tech', value: 'Double-wall copper vacuum barrier (TempLock)' },
       { label: 'Laser Finish', value: 'Fiber laser deep annealing with mirror chrome finish' },
