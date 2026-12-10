@@ -11,8 +11,8 @@ import { BottomNav } from '@/components/BottomNav';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { CommandPalette } from '@/components/CommandPalette';
 import { ClientBrandUpdater } from '@/components/ClientBrandUpdater';
-import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { PublicAnalytics } from '@/components/PublicAnalytics';
 import './globals.css';
 import AuthProvider from '@/components/AuthProvider';
 import { AnimationEngine } from '@/components/AnimationEngine';
@@ -199,7 +199,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CommandPalette />
         </>
       )}
-      <Analytics />
+      {!hidePublicChrome && (
+        <PublicAnalytics />
+      )}
       <SpeedInsights />
     </body>
   );

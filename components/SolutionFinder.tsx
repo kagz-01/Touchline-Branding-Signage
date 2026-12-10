@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { trackHciEvent } from '@/lib/hci-analytics';
 import {
   PROJECT_SCOPES,
   SOLUTION_NEEDS,
@@ -486,7 +487,12 @@ export function SolutionFinder({
               </button>
               <button
                 type="button"
-                onClick={() => setStep((current) => (current + 1) as Step)}
+                onClick={() => {
+                  if (step === 3) {
+                    trackHciEvent({ name: 'solution_finder_completed', division });
+                  }
+                  setStep((current) => (current + 1) as Step);
+                }}
                 className="btn-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold"
               >
                 {step === 3 ? 'See matching ideas' : 'Continue'}

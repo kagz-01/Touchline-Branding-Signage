@@ -50,13 +50,14 @@ conversion improvements until tested with users.
 
 ## 6. Measure outcomes without collecting personal details
 
-- [ ] Add privacy-safe events for quote starts, step completion, successful
-  submissions, solution-finder completion, and WhatsApp handoffs.
-- [ ] Ensure event payloads contain no names, phone numbers, emails, free-text
+- [x] Add privacy-safe events for quote starts, step completion, successful
+  submissions, solution-finder completion, and WhatsApp handoff clicks.
+- [x] Ensure event payloads contain no names, phone numbers, emails, free-text
   briefs, or other personal information.
-- [ ] Use the baseline to evaluate future UX changes.
+- [ ] Confirm the deployed Vercel plan supports custom events and they appear
+  in the dashboard, then use the baseline to evaluate future UX changes.
 
 ## Validation for implementation items
 
 - [x] Run the production build and `git diff --check`.
-- [ ] Verify key flows at mobile and desktop widths and in both color themes.
+- [x] Verify key flows at mobile and desktop widths and in both color themes.

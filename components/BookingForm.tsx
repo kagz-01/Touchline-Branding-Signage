@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import type { BrandConfig } from '@/config/brands';
 import { BRANDS } from '@/config/brands';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import { trackHciEvent } from '@/lib/hci-analytics';
 import type { BrandingCartItem } from './BrandingCart';
 
 type Step = 1 | 2 | 3;
@@ -63,7 +64,22 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
   const formRef = useRef<HTMLFormElement>(null);
   const renderedAt = useRef(Date.now());
   const previousStep = useRef(step);
+  const quoteStarted = useRef(false);
+  const contactStepCompleted = useRef(false);
   const formErrorId = useId();
+
+  const trackQuoteStart = useCallback(() => {
+    if (quoteStarted.current) return;
+
+    quoteStarted.current = true;
+    trackHciEvent({ name: 'quote_started', division });
+  }, [division]);
+
+  useEffect(() => {
+    if (preselectedService || prefilledBrief || isCartQuote) {
+      trackQuoteStart();
+    }
+  }, [preselectedService, prefilledBrief, isCartQuote, trackQuoteStart]);
 
   useEffect(() => {
     if (previousStep.current !== step) {
@@ -133,6 +149,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
   }, [isCartQuote]);
 
   const updateField = (field: string, value: string) => {
+    if (value.trim()) trackQuoteStart();
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -144,6 +161,11 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
 
   const goNext = () => {
     if (step < 3 && canProceed()) {
+      if (step === 1) {
+        trackHciEvent({ name: 'quote_step_completed', division, step: 1 });
+      } else if (step === 2) {
+        trackHciEvent({ name: 'quote_step_completed', division, step: 2 });
+      }
       setDirection('forward');
       setStep((s) => (s + 1) as Step);
     }
@@ -161,6 +183,11 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     if (step < 3) {
       goNext();
       return;
+    }
+
+    if (!contactStepCompleted.current) {
+      contactStepCompleted.current = true;
+      trackHciEvent({ name: 'quote_step_completed', division, step: 3 });
     }
 
     setStatus('submitting');
@@ -185,6 +212,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
         throw new Error(body.error || 'Something went wrong.');
       }
 
+      trackHciEvent({ name: 'quote_submitted', division });
       setStatus('sent');
     } catch (err) {
       setStatus('error');

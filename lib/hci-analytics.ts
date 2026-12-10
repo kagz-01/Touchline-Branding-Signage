@@ -1,0 +1,26 @@
+import { track } from '@vercel/analytics';
+
+type QuoteDivision = 'branding' | 'signage';
+type FinderDivision = QuoteDivision | 'both';
+
+type HciAnalyticsEvent =
+  | { name: 'quote_started'; division: QuoteDivision }
+  | { name: 'quote_step_completed'; division: QuoteDivision; step: 1 | 2 | 3 }
+  | { name: 'quote_submitted'; division: QuoteDivision }
+  | { name: 'solution_finder_completed'; division: FinderDivision }
+  | { name: 'whatsapp_handoff_click' };
+
+export function trackHciEvent(event: HciAnalyticsEvent): void {
+  switch (event.name) {
+    case 'quote_started':
+    case 'quote_submitted':
+    case 'solution_finder_completed':
+      track(event.name, { division: event.division });
+      return;
+    case 'quote_step_completed':
+      track(event.name, { division: event.division, step: event.step });
+      return;
+    case 'whatsapp_handoff_click':
+      track(event.name);
+  }
+}

@@ -66,7 +66,7 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-6 space-y-2 mt-2">
               <li>Delivery partners (for shipping your orders)</li>
               <li>Payment processors (for handling transactions)</li>
-              <li>Analytics providers (anonymised usage data)</li>
+              <li>Vercel Web Analytics (aggregated page views and predefined interaction events; custom events exclude contact details and form content)</li>
               <li>Law enforcement (when legally required)</li>
             </ul>
           </section>
@@ -83,8 +83,8 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-display text-2xl mb-4">6. Cookies</h2>
             <p>
-              We use essential cookies to maintain your session and brand preferences. We do not use
-              advertising or tracking cookies. See our{' '}
+              We use essential cookies to maintain your session and brand preferences. Vercel Web
+              Analytics is cookie-free; see our{' '}
               <a href="/cookies" className="text-[var(--accent-text)] underline">Cookie Policy</a>{' '}
               for details.
             </p>

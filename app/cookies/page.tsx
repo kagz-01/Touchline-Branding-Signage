@@ -36,10 +36,23 @@ export default function CookiesPage() {
               </div>
 
               <div>
-                <h3 className="font-display text-lg mb-2">Analytics cookies</h3>
+                <h3 className="font-display text-lg mb-2">Analytics</h3>
                 <p>
-                  We do not currently use analytics cookies. If we add analytics in the future,
-                  this policy will be updated and you will be notified.
+                  We use Vercel Web Analytics for aggregated page views and predefined interaction
+                  events. It does not use cookies. Query strings are removed from page URLs before
+                  they are sent, and interaction events contain no contact details, free-text
+                  briefs, selected products, or WhatsApp message content. Events use only a
+                  milestone name and, where needed, a division or step number. Vercel describes
+                  its visitor hash as daily-reset and not used to identify visitors across days or
+                  websites. See{' '}
+                  <a
+                    href="https://vercel.com/docs/analytics/privacy-policy"
+                    className="text-[var(--accent-text)] underline"
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Vercel&apos;s Web Analytics privacy information
+                  </a>.
                 </p>
               </div>
 
