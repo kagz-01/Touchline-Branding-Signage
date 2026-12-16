@@ -152,9 +152,9 @@ export const CLIMATE_ZONES: Record<ClimateZone, {
   brandingMethods: BrandingMethod[];
 }> = {
   coastal: {
-    name: 'Coastal (Hot & Humid)',
-    regions: ['Mombasa', 'Malindi', 'Kilifi', 'Lamu', 'Diani'],
-    conditions: ['Salt air corrosion', 'High humidity (60-80% RH)', 'Intense UV', 'Monsoon rains'],
+    name: 'Coastal context',
+    regions: ['Mombasa', 'Malindi', 'Kilifi', 'Lamu', 'Diani', 'Watamu', 'Tiwi', 'Shanzu', 'Nyali'],
+    conditions: ['Salt-air exposure near the coast', 'Rainfall and humidity vary by season', 'Sun exposure depends on the site and use'],
     materialRecommendations: [
       'Corrosion-resistant stainless steel drinkware and accessories',
       'Colourfast polyester fabrics for outdoor apparel',
@@ -171,9 +171,23 @@ export const CLIMATE_ZONES: Record<ClimateZone, {
     brandingMethods: ['embroidery', 'sublimation', 'uv-printing', 'laser-engraving'],
   },
   highland: {
-    name: 'Highland (Mild & Mixed)',
-    regions: ['Nairobi', 'Nakuru', 'Nyeri', 'Nanyuki', 'Thika'],
-    conditions: ['Temperature fluctuations', 'Moderate UV', 'Morning frost in some areas', 'Rainy seasons'],
+    name: 'Highland context',
+    regions: [
+      'Nairobi',
+      'Nakuru',
+      'Nyeri',
+      'Nanyuki',
+      'Thika',
+      'Kiambu',
+      'Machakos',
+      'Kajiado',
+      "Murang'a",
+      'Nyandarua',
+      'Laikipia',
+      'Eldoret',
+      'Uasin Gishu',
+    ],
+    conditions: ['Temperature varies with elevation and season', 'Rainfall varies by place and season'],
     materialRecommendations: [
       'Cotton twill and poly-cotton blends for uniforms',
       'Colourfast inks for printed tees, bags and event merchandise',
@@ -190,9 +204,9 @@ export const CLIMATE_ZONES: Record<ClimateZone, {
     brandingMethods: ['screen-printing', 'embroidery', 'dtf', 'sublimation'],
   },
   lake: {
-    name: 'Lake Region (Wet & Tropical)',
-    regions: ['Kisumu', 'Bungoma', 'Kakamega', 'Siaya', 'Homa Bay'],
-    conditions: ['High humidity (60-80% RH)', 'Heavy rainfall', 'Lake Victoria saline air', 'Heat'],
+    name: 'Lake-region context',
+    regions: ['Kisumu', 'Bungoma', 'Kakamega', 'Siaya', 'Homa Bay', 'Migori', 'Nyamira', 'Kericho'],
+    conditions: ['Warm conditions in many lowland areas', 'Rainfall and humidity vary by location'],
     materialRecommendations: [
       'Quick-drying polyester for active and event apparel',
       'Colourfast sublimation on suitable polyester products',
@@ -209,9 +223,9 @@ export const CLIMATE_ZONES: Record<ClimateZone, {
     brandingMethods: ['embroidery', 'sublimation', 'dtf', 'screen-printing'],
   },
   arid: {
-    name: 'Arid & Semi-Arid',
-    regions: ['Turkana', 'Isiolo', 'Marsabit', 'Garissa', 'Wajir', 'Mandera'],
-    conditions: ['Extreme heat', 'Intense UV', 'Dust', 'Low humidity', 'Temperature swings'],
+    name: 'Arid and semi-arid context',
+    regions: ['Turkana', 'Isiolo', 'Marsabit', 'Garissa', 'Wajir', 'Mandera', 'Tana River'],
+    conditions: ['Hot, dry conditions in some locations', 'Sun and dust exposure depend on the site and use'],
     materialRecommendations: [
       'UV-resistant inks and finishes for outdoor promotional items',
       'Colourfast fabrics for uniforms and event merchandise',
@@ -228,9 +242,9 @@ export const CLIMATE_ZONES: Record<ClimateZone, {
     brandingMethods: ['laser-engraving', 'uv-printing', 'sublimation'],
   },
   urban: {
-    name: 'Urban Centers',
+    name: 'Urban use context',
     regions: ['Nairobi CBD', 'Westlands', 'Upper Hill', 'Industrial Area', 'Mombasa CBD'],
-    conditions: ['Pollution', 'High foot traffic', 'Vehicle exhaust', 'Limited outdoor exposure for indoor branding'],
+    conditions: ['Use and exposure depend on the venue', 'Frequent handling may affect product choice'],
     materialRecommendations: [
       'Hard-wearing twill and canvas for uniforms and bags',
       'Washable prints and embroidery for frequently used workwear',
@@ -552,38 +566,6 @@ export const METHOD_GUIDES: Record<BrandingMethod, {
 };
 
 // ---------------------------------------------------------------------------
-// SEASONAL DEMAND PATTERNS — Kenya
-// ---------------------------------------------------------------------------
-
-export const SEASONAL_DEMAND = {
-  // Monthly patterns
-  months: {
-    january: { demand: 'medium', items: ['Diaries', 'Notebooks', 'Pens', 'Calendars'], reason: 'New year gifting' },
-    february: { demand: 'low', items: ['Valentine corporate gifts', 'Staff appreciation'], reason: 'Valentine\'s Day' },
-    march: { demand: 'low', items: ['Event branding', 'Conference kits'], reason: 'Conference season begins' },
-    april: { demand: 'high', items: ['Umbrellas', 'Rain gear', 'Event branding'], reason: 'Long rains begin + Easter' },
-    may: { demand: 'high', items: ['Umbrellas', 'Mother\'s Day corporate'], reason: 'Long rains continue' },
-    june: { demand: 'medium', items: ['Madaraka Day branding', 'Mid-year events'], reason: 'National holiday' },
-    july: { demand: 'medium', items: ['School terms', 'Cold weather gear'], reason: 'School holidays + cold season' },
-    august: { demand: 'medium', items: ['Harambee Day branding', 'Sports events'], reason: 'National holidays' },
-    september: { demand: 'high', items: ['Year-end planning', 'Tender submissions'], reason: 'Begin year-end procurement' },
-    october: { demand: 'very-high', items: ['Puff jackets', 'Hoodies', 'Warm gear', 'Year-end gifts'], reason: 'Short rains + year-end push' },
-    november: { demand: 'very-high', items: ['Year-end gifts', 'Hampers', 'Executive gifts', 'Umbrellas'], reason: 'Peak year-end gifting' },
-    december: { demand: 'peak', items: ['All corporate gifting', 'Hampers', 'Staff rewards'], reason: 'Holiday season + deadline rush' },
-  },
-
-  // Event calendar
-  events: [
-    { name: 'Madaraka Day', date: 'June 1', brandingNeeds: ['National branding', 'Government signage', 'Event banners'] },
-    { name: 'Mashujaa Day', date: 'October 20', brandingNeeds: ['National branding', 'Government signage', 'Event banners'] },
-    { name: 'Jamhuri Day', date: 'December 12', brandingNeeds: ['National branding', 'Government signage', 'Event banners'] },
-    { name: 'New Year', date: 'January 1', brandingNeeds: ['Diaries', 'Calendars', 'Corporate gifts'] },
-    { name: 'Easter', date: 'Variable', brandingNeeds: ['Event branding', 'Gift items'] },
-    { name: 'School Terms', date: 'January, May, September', brandingNeeds: ['Uniforms', 'School merchandise', 'Sports kits'] },
-  ],
-};
-
-// ---------------------------------------------------------------------------
 // PRICING BENCHMARKS — Kenya 2026
 // ---------------------------------------------------------------------------
 
@@ -622,34 +604,33 @@ export const PRICING_BENCHMARKS = {
 // ZONE DETECTION HELPERS
 // ---------------------------------------------------------------------------
 
+function normalizeLocationName(location: string): string {
+  return location.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
 /**
- * Detect climate zone from Kenyan location/county
+ * Return a broad planning profile only for locations explicitly listed in the data.
  */
-export function detectClimateZone(location: string): ClimateZone {
-  const loc = location.toLowerCase();
+export function detectClimateZone(location: string): ClimateZone | null {
+  const normalizedLocation = normalizeLocationName(location);
+  if (!normalizedLocation) return null;
 
-  // Coastal zones
-  if (['mombasa', 'malindi', 'kilifi', 'lamu', 'diani', 'watamu', 'tiwi', 'shanzu', 'nyali'].some(r => loc.includes(r))) {
-    return 'coastal';
-  }
+  const zoneEntries = Object.entries(CLIMATE_ZONES) as [ClimateZone, (typeof CLIMATE_ZONES)[ClimateZone]][];
+  const exactMatch = zoneEntries.find(([, zone]) =>
+    zone.regions.some((region) => normalizeLocationName(region) === normalizedLocation)
+  );
+  if (exactMatch) return exactMatch[0];
 
-  // Lake region
-  if (['kisumu', 'bungoma', 'kakamega', 'siaya', 'homa bay', 'migori', 'nyamira', 'kericho'].some(r => loc.includes(r))) {
-    return 'lake';
-  }
+  const locationWithoutQualifier = normalizedLocation
+    .replace(/\b(county|town|city|kenya)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!locationWithoutQualifier) return null;
 
-  // Arid/semi-arid
-  if (['turkana', 'isolo', 'marsabit', 'garissa', 'wajir', 'mandera', 'tana river', 'lamu'].some(r => loc.includes(r))) {
-    return 'arid';
-  }
-
-  // Highland
-  if (['nairobi', 'nakuru', 'nyeri', 'nanyuki', 'thika', 'kiambu', 'machakos', 'kajiado', 'muranga', 'nyandarua', 'laikipia', 'eldoret', 'uasin gishu'].some(r => loc.includes(r))) {
-    return 'highland';
-  }
-
-  // Default to urban (most likely)
-  return 'urban';
+  const qualifiedMatch = zoneEntries.find(([, zone]) =>
+    zone.regions.some((region) => normalizeLocationName(region) === locationWithoutQualifier)
+  );
+  return qualifiedMatch?.[0] ?? null;
 }
 
 /**
@@ -667,13 +648,4 @@ export function getRecommendedProducts(zone: ClimateZone, industry: IndustrySect
       zoneData.materialRecommendations.some(m => p.toLowerCase().includes(m.toLowerCase().split(' ')[0]))
     ),
   };
-}
-
-/**
- * Get seasonal product recommendations
- */
-export function getSeasonalRecommendations(month: number) {
-  const monthNames = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-  const monthKey = monthNames[month - 1] as keyof typeof SEASONAL_DEMAND.months;
-  return SEASONAL_DEMAND.months[monthKey];
 }

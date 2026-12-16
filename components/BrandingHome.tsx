@@ -375,7 +375,7 @@ export function BrandingHome() {
               { href: '#services', label: 'Sourcing Domains' },
               { href: '#pipeline', label: 'Production Pipeline' },
               { href: '#methods', label: 'Print Methods' },
-              { href: '#roi-calculator', label: 'Reach Estimator' },
+              { href: '#roi-calculator', label: 'Merchandise Planner' },
               {
                 href: '#roi-calculator',
                 label: 'Tender Checklist',
@@ -384,7 +384,13 @@ export function BrandingHome() {
               <a
                 key={label}
                 href={href}
-                onClick={label === 'Tender Checklist' ? () => setActiveToolTab('tender') : undefined}
+                onClick={
+                  label === 'Tender Checklist'
+                    ? () => setActiveToolTab('tender')
+                    : label === 'Merchandise Planner'
+                      ? () => setActiveToolTab('planner')
+                      : undefined
+                }
                 className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)]"
               >
                 {label}
@@ -759,7 +765,7 @@ export function BrandingHome() {
         </div>
       </section>
 
-      {/* ── 6. INTERACTIVE TOOLS: ROI & TENDER (Dedicated Tabbed Suite) ───────── */}
+      {/* ── 6. PROCUREMENT TOOLS: MERCHANDISE PLANNER & TENDER CHECKLIST ─────── */}
       <section id="roi-calculator" className="section-py bg-[var(--bg-soft)] border-b border-[var(--border)] scroll-section !scroll-mt-44 lg:!scroll-mt-32">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>

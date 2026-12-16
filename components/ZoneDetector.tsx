@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import Link from 'next/link';
 import {
   detectClimateZone,
-  getSeasonalRecommendations,
   CLIMATE_ZONES,
   type ClimateZone,
 } from '@/config/branding-knowledge';
@@ -17,37 +17,31 @@ const ZONE_ICONS: Record<ClimateZone, React.ReactNode> = {
 };
 
 const ZONE_DESCRIPTIONS: Record<ClimateZone, string> = {
-  coastal: 'Humid, salty air and strong sun can wear down metal hardware, fabrics and printed finishes',
-  highland: 'Cool mornings, mild UV and seasonal rain suit versatile everyday textiles and decoration',
-  lake: 'Warm, humid weather and heavy rain call for quick-drying fabrics and moisture-protected stock',
-  arid: 'Strong sun, heat and dust make fade-resistant decoration and heat-tolerant products a better fit',
-  urban: 'Frequent handling and laundering put extra wear on merchandise, so favor durable fabrics and finishes',
+  coastal: 'Salt-air, moisture, and direct-sun exposure may matter for products used outdoors; conditions vary by site.',
+  highland: 'Temperature and rainfall vary across this broad area; choose products for their actual use and care needs.',
+  lake: 'Temperature and rainfall vary by location; consider moisture protection for transport and storage where needed.',
+  arid: 'Heat, sun, and dust exposure may affect outdoor use; confirm product and decoration suitability for the location.',
+  urban: 'This profile reflects a use context, not a climate classification; exposure depends on the venue.',
 };
 
 export function ZoneDetector() {
   const [location, setLocation] = useState('');
-  const [detectedZone, setDetectedZone] = useState<ClimateZone | null>(null);
-  const [seasonal, setSeasonal] = useState(() => getSeasonalRecommendations(new Date().getMonth() + 1));
-
-  useEffect(() => {
-    const trimmedLocation = location.trim();
-    if (trimmedLocation.length > 2) {
-      const zone = detectClimateZone(trimmedLocation);
-      setDetectedZone(zone);
-    } else {
-      setDetectedZone(null);
-    }
-  }, [location]);
-
+  const normalizedLocation = location.trim();
+  const detectedZone = normalizedLocation.length > 2 ? detectClimateZone(normalizedLocation) : null;
   const zoneData = detectedZone ? CLIMATE_ZONES[detectedZone] : null;
+  const locationNotMapped = normalizedLocation.length > 2 && !detectedZone;
+  const quoteBrief = zoneData
+    ? `I need advice on branded products for use in ${normalizedLocation} (${zoneData.name}). Please confirm product, material, and decoration suitability for my actual use and care requirements.`
+    : '';
+  const quoteHref = `/book?brand=branding&service=Not+sure+%2F+other&source=branding-climate-guide&brief=${encodeURIComponent(quoteBrief)}`;
 
   return (
     <div className="space-y-8">
       {/* Zone Input */}
       <div className="glass rounded-[var(--radius-lg)] p-8">
-        <h3 className="font-display text-xl mb-4 text-[var(--text)]">Zone-Aware Branding</h3>
+        <h3 className="font-display text-xl mb-4 text-[var(--text)]">Regional merchandise guide</h3>
         <p className="text-sm text-[var(--text-muted)] mb-6">
-          Enter your location to get material and branding recommendations for your climate zone.
+          Enter a supported Kenyan town or area for broad product-planning considerations, not a precise climate classification or live forecast.
         </p>
 
         <div className="relative">
@@ -60,17 +54,37 @@ export function ZoneDetector() {
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="e.g. Nairobi or Mombasa"
+            aria-describedby="branding-location-help"
             className="w-full bg-transparent border-b-2 border-[var(--border)] pb-3 pr-32 text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-focus)] focus:outline-none transition-colors rounded-none text-lg"
           />
           {detectedZone && (
             <div className="absolute right-0 top-0 flex items-center gap-2">
               <span className="text-[var(--accent-text)]">{ZONE_ICONS[detectedZone]}</span>
               <span className="font-mono text-xs text-[var(--accent-text)] uppercase tracking-widest">
-                {detectedZone} zone
+                Regional profile
               </span>
             </div>
           )}
         </div>
+        <p id="branding-location-help" className="mt-3 text-xs text-[var(--text-muted)]">
+          Examples currently covered: Nairobi, Nakuru, Mombasa, Kisumu, and Garissa.
+        </p>
+        {locationNotMapped && (
+          <p role="status" className="mt-3 text-sm text-[var(--text-muted)]">
+            We do not have a mapped profile for that place yet. Try one of the example locations above; we will not assume a profile.
+          </p>
+        )}
+        <p className="mt-3 text-xs text-[var(--text-muted)]">
+          For current local conditions, check the Kenya Meteorological Department&apos;s{' '}
+          <a href="https://meteo.go.ke/mapviewer" target="_blank" rel="noreferrer" className="underline underline-offset-2 text-[var(--accent-text)]">
+            MapViewer
+          </a>{' '}
+          and{' '}
+          <a href="https://meteo.go.ke/Services/climate/" target="_blank" rel="noreferrer" className="underline underline-offset-2 text-[var(--accent-text)]">
+            climate services
+          </a>
+          .
+        </p>
       </div>
 
       {/* Zone Results */}
@@ -78,7 +92,7 @@ export function ZoneDetector() {
         <div className="grid md:grid-cols-2 gap-6 animate-fade-in-up">
           {/* Climate Conditions */}
           <div className="glass rounded-[var(--radius-lg)] p-6">
-            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Climate Conditions</h4>
+            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Broad regional context</h4>
             <p className="text-sm text-[var(--text-muted)] mb-4">{ZONE_DESCRIPTIONS[detectedZone!]}</p>
             <div className="flex flex-wrap gap-2">
               {zoneData.conditions.map((cond) => (
@@ -91,7 +105,7 @@ export function ZoneDetector() {
 
           {/* Material Recommendations */}
           <div className="glass rounded-[var(--radius-lg)] p-6">
-            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Merchandise &amp; Finish Recommendations</h4>
+            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Product factors to discuss</h4>
             <ul className="space-y-2">
               {zoneData.materialRecommendations.slice(0, 5).map((mat) => (
                 <li key={mat} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
@@ -104,7 +118,7 @@ export function ZoneDetector() {
 
           {/* Durability Guidelines */}
           <div className="glass rounded-[var(--radius-lg)] p-6">
-            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Durability Tips</h4>
+            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Checks before ordering</h4>
             <ul className="space-y-2">
               {zoneData.durabilityGuidelines.map((tip) => (
                 <li key={tip} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
@@ -117,7 +131,10 @@ export function ZoneDetector() {
 
           {/* Best Methods */}
           <div className="glass rounded-[var(--radius-lg)] p-6">
-            <h4 className="font-display text-lg mb-4 text-[var(--text)]">Best Branding Methods</h4>
+            <h4 className="font-display text-lg mb-2 text-[var(--text)]">Methods to compare, not a ranking</h4>
+            <p className="text-xs text-[var(--text-muted)] mb-4">
+              The right method depends on the product, artwork, expected wear, and care instructions.
+            </p>
             <div className="flex flex-wrap gap-2">
               {zoneData.brandingMethods.map((method) => (
                 <span key={method} className="px-3 py-1 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-mono uppercase">
@@ -129,28 +146,17 @@ export function ZoneDetector() {
         </div>
       )}
 
-      {/* Seasonal Recommendations */}
-      <div className="glass rounded-[var(--radius-lg)] p-8">
-        <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
-          <h4 className="min-w-0 font-display text-lg text-[var(--text)]">Seasonal Demand — {seasonal.reason}</h4>
-          <span className={`px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest ${
-            seasonal.demand === 'peak' ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' :
-            seasonal.demand === 'very-high' ? 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300' :
-            seasonal.demand === 'high' ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-300' :
-            'bg-[var(--accent)]/10 text-[var(--accent-text)]'
-          }`}>
-            {seasonal.demand} demand
-          </span>
+      {zoneData && (
+        <div className="glass rounded-[var(--radius-lg)] p-6 sm:p-8 border border-[var(--border)]">
+          <h4 className="font-display text-lg text-[var(--text)] mb-2">Want a product-specific recommendation?</h4>
+          <p className="text-sm text-[var(--text-muted)] mb-5">
+            Share the product, where it will be used, and how it will be cared for. Our team can confirm suitability and pricing for your actual requirements.
+          </p>
+          <Link href={quoteHref} className="btn-primary inline-flex min-h-11 items-center px-5 py-2.5 text-sm font-semibold">
+            Request a product-specific quote
+          </Link>
         </div>
-        <div className="flex flex-wrap gap-3">
-          {seasonal.items.map((item) => (
-            <span key={item} className="px-4 py-2 rounded-full bg-[var(--bg-soft)] text-[var(--text)] text-sm border border-[var(--border)]">
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-
+      )}
     </div>
   );
 }
