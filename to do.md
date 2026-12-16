@@ -79,6 +79,13 @@ conversion improvements until tested with users.
   the send control after a request.
 - [X] Give the message field and send control accessible names.
 
+## 8. Explain quote-request data use
+
+- [X] State why contact details are requested and link the quote form to the
+  privacy policy.
+- [ ] Confirm the 12-month enquiry-retention statement covers TouchDesk and
+  the website's admin records; update the disclosure if needed.
+
 ## Validation for implementation items
 
 - [X] Run the production build and `git diff --check`.

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect, useId } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import type { BrandConfig } from '@/config/brands';
 import { BRANDS } from '@/config/brands';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -599,6 +600,20 @@ function ContactStep({ formData, updateField }: { formData: Record<string, strin
           )}
         </div>
       </div>
+
+      <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+        We use these details to respond to your quote request. Read our{' '}
+        <Link
+          href="/privacy"
+          target="_blank"
+          rel="noreferrer"
+          className="text-[var(--accent-text)] underline underline-offset-2"
+        >
+          Privacy Policy
+          <span className="sr-only"> (opens in a new tab)</span>
+        </Link>{' '}
+        for information about data use, retention, and your rights.
+      </p>
     </div>
   );
 }
