@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -93,6 +93,7 @@ export function BulkPricingMatrix() {
   const [companyName, setCompanyName] = useState('');
   const [showDirectModal, setShowDirectModal] = useState(false);
   const [submissionError, setSubmissionError] = useState('');
+  const pendingRequest = useRef<{ fingerprint: string; id: string } | null>(null);
 
   const product = PRODUCTS.find((p) => p.id === selectedProductId) || PRODUCTS[0];
   const method = product.methods[selectedMethodIdx] || product.methods[0];
@@ -144,25 +145,33 @@ export function BulkPricingMatrix() {
 - Setup Fee: ${isSetupWaived ? 'WAIVED (100+ units)' : `KES ${effectiveSetupFee}`}
 - Expected Turnaround: ${turnaroundText}`;
 
+      const payload = {
+        brand: 'branding',
+        fullName: clientName.trim(),
+        phone: clientPhone.trim(),
+        companyName: companyName.trim() || undefined,
+        service: `${product.name} (${quantity} units)`,
+        message: summaryMessage,
+      };
+      const fingerprint = JSON.stringify(payload);
+      const requestId = pendingRequest.current?.fingerprint === fingerprint
+        ? pendingRequest.current.id
+        : crypto.randomUUID();
+      pendingRequest.current = { fingerprint, id: requestId };
+
       const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          brand: 'branding',
-          name: clientName,
-          phone: clientPhone,
-          company: companyName || undefined,
-          service: `${product.name} (${quantity} units)`,
-          message: summaryMessage,
-        }),
+        body: JSON.stringify({ ...payload, requestId }),
       });
 
       const data = await res.json();
-      if (!res.ok || !data.success) {
+      if (!res.ok || !data.ok) {
         throw new Error(data.error || 'Failed to submit request');
       }
 
-      setSubmittedId(data.id || data.reference || 'TD-TBR-CONFIRMED');
+      pendingRequest.current = null;
+      setSubmittedId(data.id);
     } catch (err: any) {
       setSubmissionError(err.message || 'Error communicating with TouchDesk');
     } finally {

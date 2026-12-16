@@ -63,6 +63,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
   const [direction, setDirection] = useState<'forward' | 'back'>('forward');
   const formRef = useRef<HTMLFormElement>(null);
   const renderedAt = useRef(Date.now());
+  const pendingRequest = useRef<{ fingerprint: string; id: string } | null>(null);
   const previousStep = useRef(step);
   const quoteStarted = useRef(false);
   const contactStepCompleted = useRef(false);
@@ -199,12 +200,17 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
       website: '',
       renderedAt: renderedAt.current,
     };
+    const fingerprint = JSON.stringify(payload);
+    const requestId = pendingRequest.current?.fingerprint === fingerprint
+      ? pendingRequest.current.id
+      : crypto.randomUUID();
+    pendingRequest.current = { fingerprint, id: requestId };
 
     try {
       const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, requestId }),
       });
 
       if (!res.ok) {
@@ -212,6 +218,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
         throw new Error(body.error || 'Something went wrong.');
       }
 
+      pendingRequest.current = null;
       trackHciEvent({ name: 'quote_submitted', division });
       setStatus('sent');
     } catch (err) {

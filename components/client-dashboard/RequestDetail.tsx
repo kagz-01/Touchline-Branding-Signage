@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, type FormEvent } from 'react';
 import Link from 'next/link';
 
 type Message = {
@@ -26,6 +26,8 @@ export default function RequestDetail({ id }: { id: string }) {
   const [loading, setLoading]   = useState(true);
   const [msg, setMsg]           = useState('');
   const [sending, setSending]   = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const [sendStatus, setSendStatus] = useState<string | null>(null);
   const bottomRef               = useRef<HTMLDivElement>(null);
 
   const load = () => {
@@ -47,17 +49,34 @@ export default function RequestDetail({ id }: { id: string }) {
     return () => clearInterval(timer);
   }, [id]);
 
-  const send = async () => {
-    if (!msg.trim()) return;
+  const send = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const messageToSend = msg.trim();
+    if (!messageToSend || sending) return;
+
     setSending(true);
-    await fetch(`/api/client/requests/${id}/messages`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content: msg }),
-    });
-    setMsg('');
-    setSending(false);
-    load();
+    setSendError(null);
+    setSendStatus(null);
+
+    try {
+      const response = await fetch(`/api/client/requests/${id}/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: messageToSend }),
+      });
+
+      if (!response.ok) {
+        throw new Error('The message request failed.');
+      }
+
+      setMsg((current) => current.trim() === messageToSend ? '' : current);
+      setSendStatus('Message sent.');
+      load();
+    } catch {
+      setSendError('Your message was not sent. Check your connection and try again; your draft is still here.');
+    } finally {
+      setSending(false);
+    }
   };
 
   if (loading) return (
@@ -155,22 +174,41 @@ export default function RequestDetail({ id }: { id: string }) {
         </div>
 
         {/* Message input */}
-        <div className="p-3 border-t border-[var(--border)] bg-[var(--bg-soft)] flex gap-2">
+        <form onSubmit={send} className="p-3 border-t border-[var(--border)] bg-[var(--bg-soft)] flex gap-2">
+          <label htmlFor="request-message" className="sr-only">Message to Touchline</label>
           <input
+            id="request-message"
+            name="message"
             value={msg}
-            onChange={(e) => setMsg(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
+            onChange={(event) => {
+              setMsg(event.target.value);
+              setSendError(null);
+              setSendStatus(null);
+            }}
+            disabled={sending}
+            autoComplete="off"
             placeholder="Type your message…"
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
+            className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors disabled:cursor-wait disabled:opacity-70"
           />
           <button
-            onClick={send}
+            type="submit"
+            aria-label={sending ? 'Sending message' : 'Send message'}
             disabled={sending || !msg.trim()}
             className="btn-primary px-4 py-2.5 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {sending ? '…' : '↑'}
+            <span aria-hidden="true">{sending ? '…' : '↑'}</span>
           </button>
-        </div>
+        </form>
+        {sendError && (
+          <p role="alert" className="border-t border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">
+            {sendError}
+          </p>
+        )}
+        {sendStatus && (
+          <p role="status" className="border-t border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
+            {sendStatus}
+          </p>
+        )}
       </div>
     </div>
   );
