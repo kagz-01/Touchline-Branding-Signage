@@ -19,7 +19,7 @@ import { ProjectPhoto } from './ProjectPhoto';
 import { FastQuoteWidget } from './FastQuoteWidget';
 import { ApparelSpecificationGuide } from './ApparelSpecificationGuide';
 import { BrandingBudgetPlanner } from './BrandingBudgetPlanner';
-import { ColorSubstrateAdvisor } from './ColorSubstrateAdvisor';
+import { BrandColorPreview } from './BrandColorPreview';
 import { TurnaroundDeliveryScheduler } from './TurnaroundDeliveryScheduler';
 import { ProductDetailsDialog, type ProductDetails } from './ProductDetailsDialog';
 
@@ -275,7 +275,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
             href="#color-fidelity"
             className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)] transition-all whitespace-nowrap shadow-xs"
           >
-            Color Advisor
+            Color Preview
           </a>
           <a
             href="#turnaround-scheduler"
@@ -436,25 +436,25 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         </div>
       </section>
 
-      {/* ── 6. INNOVATIVE FEATURE 3: COLOR SUBSTRATE ADVISOR ─────── */}
+      {/* ── 6. BRAND COLOR PREVIEW ────────────────────────────────── */}
       <section id="color-fidelity" className="section-py bg-[var(--bg-soft)] scroll-section border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
               <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
-                Colorfast Science
+                Digital mock-up
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
-                Pantone & Substrate <span className="grad-text">Color Fidelity Advisor</span>
+                Brand Color <span className="grad-text">Preview</span>
               </h2>
               <p className="text-lead max-w-2xl mx-auto">
-                See how corporate inks translate across optical white cotton, dark pique, and stainless drinkware without color shifting.
+                Preview a selected color against illustrative material backgrounds. This is not a print proof; request physical approval when accurate color matching matters.
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={100}>
-            <ColorSubstrateAdvisor />
+            <BrandColorPreview />
           </Reveal>
         </div>
       </section>
