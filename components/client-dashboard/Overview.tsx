@@ -86,9 +86,10 @@ export default function Overview() {
       {/* Quick actions */}
       <div>
         <h2 className="text-sm font-mono uppercase tracking-widest text-[var(--text-muted)] mb-3">Quick Actions</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           {[
             { label: 'Request a Quote', href: '/client-dashboard/requests/new?type=quote', color: 'var(--accent)' },
+            { label: 'Request a Rate Card', href: '/client-dashboard/requests/new?type=rate_card', color: 'var(--accent)' },
             { label: 'Request Invoice', href: '/client-dashboard/requests/new?type=invoice', color: 'var(--accent2)' },
             { label: 'Delivery Note', href: '/client-dashboard/requests/new?type=delivery_note', color: 'var(--accent2)' },
             { label: 'General Request', href: '/client-dashboard/requests/new?type=general', color: 'var(--text-muted)' },

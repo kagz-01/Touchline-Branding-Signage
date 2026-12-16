@@ -8,7 +8,7 @@ import { sendRequestToTouchDesk, TouchDeskIntakeError } from '@/lib/touchdesk-in
 
 const schema = z.object({
   requestId: z.string().uuid().optional(),
-  type: z.enum(['quote', 'delivery_note', 'invoice', 'general']),
+  type: z.enum(['quote', 'rate_card', 'delivery_note', 'invoice', 'general']),
   title: z.string().min(3).max(120),
   description: z.string().min(10).max(2000),
   priority: z.enum(['low', 'normal', 'high', 'urgent']).default('normal'),
@@ -53,7 +53,15 @@ export async function POST(req: Request) {
   if (!supabase) return NextResponse.json({ error: 'DB unavailable' }, { status: 503 });
 
   const requestId = parsed.data.requestId ?? crypto.randomUUID();
-  const prefix = parsed.data.type === 'quote' ? 'QT' : parsed.data.type === 'invoice' ? 'INV' : parsed.data.type === 'delivery_note' ? 'DN' : 'REQ';
+  const prefix = parsed.data.type === 'quote'
+    ? 'QT'
+    : parsed.data.type === 'rate_card'
+      ? 'RC'
+      : parsed.data.type === 'invoice'
+        ? 'INV'
+        : parsed.data.type === 'delivery_note'
+          ? 'DN'
+          : 'REQ';
   const ref = `${prefix}-${requestId.toUpperCase()}`;
 
   const { data: existing, error: existingError } = await supabase
@@ -74,6 +82,7 @@ export async function POST(req: Request) {
     touchDeskRequest = await sendRequestToTouchDesk({
       requestId,
       source: 'client_portal',
+      requestType: parsed.data.type,
       contactName: session.user.name || session.user.email,
       companyName: session.user.name || session.user.email,
       email: session.user.email,

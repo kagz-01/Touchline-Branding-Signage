@@ -5,6 +5,7 @@ export type TouchDeskRequestSource = 'website' | 'client_portal';
 export interface TouchDeskRequestPayload {
   requestId: string;
   source: TouchDeskRequestSource;
+  requestType?: 'quote' | 'rate_card' | 'invoice' | 'delivery_note' | 'general';
   contactName: string;
   companyName?: string;
   phone?: string;
@@ -38,6 +39,7 @@ const CustomerPortalResponseSchema = z.object({
     quantity: z.string(),
     division: z.enum(['branding', 'signage']),
     status: z.string(),
+    requestType: z.enum(['quote', 'rate_card', 'invoice', 'delivery_note', 'general']).default('quote'),
     createdAt: z.string(),
     quoteId: z.string(),
   })),
@@ -51,6 +53,45 @@ const CustomerPortalResponseSchema = z.object({
     updatedAt: z.string(),
     sharePath: z.string().regex(/^\/d\/[0-9a-f]{36}$/).nullable(),
   })),
+  invoices: z.array(z.object({
+    id: z.string().min(1).max(100),
+    number: z.string(),
+    title: z.string(),
+    division: z.enum(['branding', 'signage']),
+    status: z.string(),
+    docDate: z.string(),
+    dueDate: z.string(),
+    totalCents: z.number().int().nonnegative(),
+    balanceCents: z.number().int(),
+    sharePath: z.string().regex(/^\/d\/[0-9a-f]{36}$/).nullable(),
+  })).default([]),
+  deliveries: z.array(z.object({
+    id: z.string().min(1).max(100),
+    number: z.string(),
+    status: z.string(),
+    docDate: z.string(),
+    jobId: z.string(),
+    sharePath: z.string().regex(/^\/d\/[0-9a-f]{36}$/).nullable(),
+  })).default([]),
+  jobs: z.array(z.object({
+    id: z.string().min(1).max(100),
+    number: z.string(),
+    title: z.string(),
+    division: z.enum(['branding', 'signage']),
+    status: z.string(),
+    updatedAt: z.string(),
+    deliveryNumbers: z.array(z.string()),
+  })).default([]),
+  sharedDocuments: z.array(z.object({
+    id: z.string().min(1).max(100),
+    kind: z.enum(['ratecard', 'receipt', 'statement', 'jobcard']),
+    number: z.string(),
+    title: z.string(),
+    division: z.enum(['branding', 'signage', 'all']),
+    status: z.string(),
+    date: z.string(),
+    sharePath: z.string().regex(/^\/d\/[0-9a-f]{36}$/),
+  })).default([]),
 });
 
 export type TouchDeskCustomerPortal = z.infer<typeof CustomerPortalResponseSchema>;

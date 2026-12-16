@@ -5,11 +5,12 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import AccountIcon, { type AccountIconName } from './AccountIcon';
 import { AccountPageHeader } from './AccountUI';
 
-type RequestType = 'quote' | 'delivery_note' | 'invoice' | 'general';
+type RequestType = 'quote' | 'rate_card' | 'delivery_note' | 'invoice' | 'general';
 type Priority = 'low' | 'normal' | 'high' | 'urgent';
 
 const TYPES: { value: RequestType; label: string; desc: string; icon: AccountIconName }[] = [
   { value: 'quote',         label: 'Request a Quote',   desc: 'Get pricing for a new project',           icon: 'quote' },
+  { value: 'rate_card',     label: 'Request a Rate Card', desc: 'Ask for current pricing for a service',  icon: 'ratecard' },
   { value: 'invoice',       label: 'Request Invoice',   desc: 'Get an invoice for completed work',        icon: 'invoice' },
   { value: 'delivery_note', label: 'Delivery Note',     desc: 'Request a delivery note for your order',   icon: 'delivery' },
   { value: 'general',       label: 'General Request',   desc: 'Any other inquiry or support needed',      icon: 'general' },
@@ -19,7 +20,8 @@ export default function NewRequestForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const requestedType = searchParams?.get('type');
-  const preType: RequestType = requestedType === 'delivery_note'
+  const preType: RequestType = requestedType === 'rate_card'
+    || requestedType === 'delivery_note'
     || requestedType === 'invoice'
     || requestedType === 'general'
     ? requestedType
@@ -149,7 +151,13 @@ export default function NewRequestForm() {
                 setTitle(e.target.value);
                 setError('');
               }}
-              placeholder={type === 'quote' ? 'e.g. 500 branded polo shirts for AGM' : type === 'invoice' ? 'e.g. Invoice for signage installation' : 'Brief title…'}
+              placeholder={type === 'quote'
+                ? 'e.g. 500 branded polo shirts for AGM'
+                : type === 'rate_card'
+                  ? 'e.g. Current signage rate card'
+                  : type === 'invoice'
+                    ? 'e.g. Invoice for signage installation'
+                    : 'Brief title…'}
               className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
             />
             <p id="request-title-hint" className="mt-1 text-xs text-[var(--text-muted)]">Use 3–120 characters.</p>

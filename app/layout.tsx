@@ -16,6 +16,7 @@ import { PublicAnalytics } from '@/components/PublicAnalytics';
 import './globals.css';
 import AuthProvider from '@/components/AuthProvider';
 import { AnimationEngine } from '@/components/AnimationEngine';
+import PublicChrome from '@/components/PublicChrome';
 
 // Self-hosted fonts — no Google Fonts dependency, works offline
 const anton = localFont({
@@ -146,10 +147,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const brand = brandId === 'hub' ? null : getBrand(brandId);
   const pathname = headers().get('x-pathname') || '';
   const isAdmin = pathname.startsWith('/admin');
-  const isCustomerArea = pathname.startsWith('/account') || pathname.startsWith('/client-dashboard');
-  const hidePublicChrome = isAdmin || isCustomerArea;
-  const normalizedPathname = pathname.replace(/\/+$/, '') || '/';
-  const showFooter = normalizedPathname === '/';
 
   // JSON-LD LocalBusiness structured data for Google local search
   const jsonLd = brand
@@ -183,29 +180,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   const body = (
     <body
-      className={`${anton.variable} ${grotesk.variable} ${inter.variable} ${jetbrains.variable} ${playfair.variable} font-body bg-[var(--bg)] text-[var(--text)] antialiased ${hidePublicChrome ? '' : 'pb-16 md:pb-0'}`}
+      className={`${anton.variable} ${grotesk.variable} ${inter.variable} ${jetbrains.variable} ${playfair.variable} font-body bg-[var(--bg)] text-[var(--text)] antialiased`}
     >
-      {!hidePublicChrome && (
-        <>
-          <div className="gradient-bg" aria-hidden="true" />
-          <div className="noise-overlay" aria-hidden="true" />
-        </>
-      )}
-      {hidePublicChrome ? (
-        children
-      ) : (
-        <>
-          <Header brand={brand} />
-          <main>{children}</main>
-          {showFooter && <Footer brand={brand} />}
-          <BottomNav brand={brand} />
-          <WhatsAppButton brand={brand} />
-          <CommandPalette />
-        </>
-      )}
-      {!hidePublicChrome && (
-        <PublicAnalytics />
-      )}
+      <PublicChrome
+        initialPathname={pathname}
+        header={<Header brand={brand} />}
+        footer={<Footer brand={brand} />}
+        bottomNav={<BottomNav brand={brand} />}
+        whatsAppButton={<WhatsAppButton brand={brand} />}
+        commandPalette={<CommandPalette />}
+        analytics={<PublicAnalytics />}
+      >
+        {children}
+      </PublicChrome>
       <SpeedInsights />
     </body>
   );

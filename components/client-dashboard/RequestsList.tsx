@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { z } from 'zod';
-import AccountIcon from './AccountIcon';
+import AccountIcon, { type AccountIconName } from './AccountIcon';
 import { AccountEmptyState, AccountPageHeader, AccountStatusBadge } from './AccountUI';
 import { useTouchDeskActivity } from './useTouchDeskActivity';
 
@@ -50,9 +50,10 @@ function matchesFilter(status: string, filter: string) {
   return ['completed', 'closed', 'rejected'].includes(status);
 }
 
-function requestIcon(type: string) {
+function requestIcon(type: string): AccountIconName {
   if (type === 'invoice') return 'invoice';
   if (type === 'delivery_note') return 'delivery';
+  if (type === 'rate_card') return 'ratecard';
   if (type === 'quote') return 'quote';
   return 'request';
 }
@@ -216,8 +217,8 @@ export default function RequestsList() {
           {touchDeskFiltered.length > 0 && (
             <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
               <div className="border-b border-[var(--border)] px-5 py-4">
-                <h2 className="text-sm font-semibold text-[var(--text)]">Website requests</h2>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">Live updates from the Touchline team.</p>
+                <h2 className="text-sm font-semibold text-[var(--text)]">TouchDesk requests</h2>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">Live updates from requests sent through your account and Touchline website.</p>
               </div>
               <ul className="divide-y divide-[var(--border)]">
                 {touchDeskFiltered.map((request) => {
@@ -226,13 +227,16 @@ export default function RequestsList() {
                     <li key={request.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                       <div className="flex min-w-0 items-start gap-4">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
-                          <AccountIcon name="quote" />
+                          <AccountIcon name={requestIcon(request.requestType)} />
                         </span>
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-[var(--text)]">{request.title}</p>
                           <p className="mt-1 text-xs text-[var(--text-muted)]">
                             {request.referenceNumber} · {request.division} · {formatDate(request.createdAt)}
                             {request.quantity ? ` · ${request.quantity}` : ''}
+                          </p>
+                          <p className="mt-1 text-xs capitalize text-[var(--text-muted)]">
+                            {request.requestType.replaceAll('_', ' ')} request
                           </p>
                           <div className="mt-2"><AccountStatusBadge status={quote?.status ?? request.status} /></div>
                         </div>

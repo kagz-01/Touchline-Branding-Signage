@@ -11,11 +11,13 @@ export type AccountIconName =
   | 'quote'
   | 'invoice'
   | 'delivery'
+  | 'ratecard'
   | 'general'
   | 'phone'
   | 'mail'
   | 'plus'
   | 'chevron'
+  | 'home'
   | 'signout'
   | 'download'
   | 'clock'
@@ -80,6 +82,12 @@ const iconShapes: Record<AccountIconName, ReactNode> = {
       <path d="M3.5 7 12 11l8.5-4M12 11v10M8 5l8.5 4" />
     </>
   ),
+  ratecard: (
+    <>
+      <path d="M4 5.5h16v13H4z" />
+      <path d="M8 9h8M8 12h5M8 15h3M16.5 15h.01" />
+    </>
+  ),
   general: (
     <>
       <path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-6a7.5 7.5 0 1 1 17.5-3.5Z" />
@@ -95,6 +103,12 @@ const iconShapes: Record<AccountIconName, ReactNode> = {
   ),
   plus: <path d="M12 5v14M5 12h14" />,
   chevron: <path d="m9 18 6-6-6-6" />,
+  home: (
+    <>
+      <path d="m3.5 10 8.5-7 8.5 7v10.5H3.5z" />
+      <path d="M9 20.5v-6h6v6" />
+    </>
+  ),
   signout: (
     <>
       <path d="M10 4H5.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2H10M14 8l4 4-4 4M8 12h10" />

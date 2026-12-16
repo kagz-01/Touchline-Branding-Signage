@@ -26,14 +26,19 @@ const FILTERS = [
   { value: 'all', label: 'All documents' },
   { value: 'invoice', label: 'Invoices' },
   { value: 'quotation', label: 'Quotations' },
+  { value: 'rate_card', label: 'Rate cards' },
   { value: 'delivery_note', label: 'Delivery notes' },
   { value: 'receipt', label: 'Receipts' },
+  { value: 'statement', label: 'Statements' },
+  { value: 'job_card', label: 'Job cards' },
 ] as const;
 
 function documentIcon(type: string): AccountIconName {
   if (type === 'invoice') return 'invoice';
   if (type === 'delivery_note') return 'delivery';
   if (type === 'quotation') return 'quote';
+  if (type === 'rate_card') return 'ratecard';
+  if (type === 'job_card') return 'project';
   return 'document';
 }
 
@@ -53,6 +58,9 @@ export default function DocumentsList() {
   const [attempt, setAttempt] = useState(0);
   const {
     quotes: touchDeskQuotes,
+    invoices: touchDeskInvoices,
+    deliveries: touchDeskDeliveries,
+    sharedDocuments: touchDeskSharedDocuments,
     loading: touchDeskLoading,
     error: touchDeskError,
     retry: retryTouchDesk,
@@ -90,13 +98,34 @@ export default function DocumentsList() {
     (filter === 'all' || filter === 'quotation')
     && !listedNumbers.has(quote.number.toLowerCase())
   ));
-  const hasDocuments = filteredDocuments.length > 0 || liveQuotes.length > 0;
+  const liveInvoices = touchDeskInvoices.filter((invoice) => (
+    (filter === 'all' || filter === 'invoice')
+    && !listedNumbers.has(invoice.number.toLowerCase())
+  ));
+  const liveDeliveries = touchDeskDeliveries.filter((delivery) => (
+    (filter === 'all' || filter === 'delivery_note')
+    && !listedNumbers.has(delivery.number.toLowerCase())
+  ));
+  const liveSharedDocuments = touchDeskSharedDocuments.filter((document) => {
+    const type = document.kind === 'ratecard'
+      ? 'rate_card'
+      : document.kind === 'jobcard'
+        ? 'job_card'
+        : document.kind;
+    return (filter === 'all' || filter === type)
+      && !listedNumbers.has(document.number.toLowerCase());
+  });
+  const hasDocuments = filteredDocuments.length > 0
+    || liveQuotes.length > 0
+    || liveInvoices.length > 0
+    || liveDeliveries.length > 0
+    || liveSharedDocuments.length > 0;
 
   return (
     <div className="space-y-6">
       <AccountPageHeader
         title="Documents"
-        description="Find quotations, invoices, receipts and delivery notes shared with your account."
+        description="Find quotations, rate cards, invoices, receipts, delivery notes and other documents shared with your account."
       />
 
       <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter documents">
@@ -201,6 +230,103 @@ export default function DocumentsList() {
                   ) : (
                     <span className="text-xs text-[var(--text-muted)]">No active link</span>
                   )}
+                </div>
+              </li>
+            ))}
+
+            {liveInvoices.map((invoice) => (
+              <li key={`touchdesk-invoice-${invoice.id}`} className="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                  <AccountIcon name="invoice" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-[var(--text)]">{invoice.title || 'Invoice'}</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    {invoice.number} · {invoice.division} · TouchDesk
+                    {invoice.dueDate ? ` · Due ${formatDate(invoice.dueDate)}` : ''}
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    Balance KES {Math.max(0, Math.round(invoice.balanceCents / 100)).toLocaleString('en-KE')}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between gap-3 sm:justify-end">
+                  <AccountStatusBadge status={invoice.status} />
+                  <span className="min-w-24 text-right text-sm font-semibold tabular-nums text-[var(--text)]">
+                    KES {Math.round(invoice.totalCents / 100).toLocaleString('en-KE')}
+                  </span>
+                  {invoice.sharePath ? (
+                    <a
+                      href={`https://desk.touchlineltd.co.ke${invoice.sharePath}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                    >
+                      Open invoice
+                    </a>
+                  ) : (
+                    <span className="text-xs text-[var(--text-muted)]">No active link</span>
+                  )}
+                </div>
+              </li>
+            ))}
+
+            {liveDeliveries.map((delivery) => (
+              <li key={`touchdesk-delivery-${delivery.id}`} className="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                  <AccountIcon name="delivery" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-[var(--text)]">Delivery note</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    {delivery.number} · TouchDesk{delivery.docDate ? ` · ${formatDate(delivery.docDate)}` : ''}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between gap-3 sm:justify-end">
+                  <AccountStatusBadge status={delivery.status} />
+                  {delivery.sharePath ? (
+                    <a
+                      href={`https://desk.touchlineltd.co.ke${delivery.sharePath}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                    >
+                      Open delivery note
+                    </a>
+                  ) : (
+                    <span className="text-xs text-[var(--text-muted)]">No active link</span>
+                  )}
+                </div>
+              </li>
+            ))}
+
+            {liveSharedDocuments.map((document) => (
+              <li key={`touchdesk-${document.kind}-${document.id}`} className="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                  <AccountIcon name={documentIcon(
+                    document.kind === 'ratecard'
+                      ? 'rate_card'
+                      : document.kind === 'jobcard'
+                        ? 'job_card'
+                        : document.kind,
+                  )} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-[var(--text)]">{document.title}</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    {document.number} · {document.division} · TouchDesk
+                    {document.date ? ` · ${document.kind === 'ratecard' ? 'Valid until' : 'Issued'} ${formatDate(document.date)}` : ''}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between gap-3 sm:justify-end">
+                  <AccountStatusBadge status={document.status} />
+                  <a
+                    href={`https://desk.touchlineltd.co.ke${document.sharePath}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                  >
+                    Open document
+                  </a>
                 </div>
               </li>
             ))}
