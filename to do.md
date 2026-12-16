@@ -53,6 +53,8 @@ conversion improvements until tested with users.
 
 - [X] Confirm the response SLA is within one business day and align the public
   quote and account copy.
+- [X] Remove the unsupported fixed quotation turnaround and avoid implying
+  every request requires a site visit or scheduled call.
 - [X] Temporarily qualify strike-off timing and flask performance claims while
   supporting records are pending.
 - [ ] Review the portfolio's strike-off approval timing and flask insulation

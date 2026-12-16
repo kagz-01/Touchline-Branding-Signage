@@ -431,9 +431,9 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
             <div className="space-y-5 relative">
               <div className="absolute left-[11px] top-4 bottom-4 w-px bg-[var(--border)]" />
               {[
-                { step: 1, title: 'Specs received', desc: 'We review your requirements immediately.' },
-                { step: 2, title: 'Site visit or call', desc: 'Our team reaches out within one business day.' },
-                { step: 3, title: 'Quote delivered', desc: 'Detailed pricing with timeline and materials.' },
+                { step: 1, title: 'Request received', desc: 'We review the information you shared.' },
+                { step: 2, title: 'Team follow-up', desc: 'We contact you within one business day with any questions or next steps.' },
+                { step: 3, title: 'Quotation', desc: 'Once requirements are confirmed, we prepare an itemized quote with confirmed pricing and timing.' },
               ].map((item) => (
                 <div key={item.step} className="relative flex items-start gap-4">
                   <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 z-10 transition-all duration-500 ${
@@ -850,7 +850,7 @@ function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Recor
       </h2>
 
       <p className="text-editorial-lg max-w-lg mx-auto mb-12">
-        Our team has your specs. We&apos;ll be in touch within one business day to schedule a site visit or call.
+        Our team will review your request and contact you within one business day to clarify details or confirm next steps.
       </p>
 
       {/* Timeline */}
@@ -862,24 +862,24 @@ function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Recor
           {[
             {
               step: 1,
-              title: 'Specifications received',
-              desc: 'Your request is logged and our team is reviewing it.',
+              title: 'Request received',
+              desc: 'Your request is logged for review.',
               status: 'complete',
               time: 'Now',
             },
             {
               step: 2,
-              title: 'Site visit or call',
-              desc: `We'll reach out to schedule a convenient time.`,
+              title: 'Review & follow-up',
+              desc: 'We’ll contact you with any questions or next steps.',
               status: 'current',
               time: 'Within one business day',
             },
             {
               step: 3,
-              title: 'Quotation delivered',
-              desc: 'You receive a detailed quote with pricing, timeline, and materials.',
+              title: 'Quotation',
+              desc: 'We’ll prepare an itemized quote after confirming your requirements.',
               status: 'upcoming',
-              time: '1-3 days',
+              time: 'Timing confirmed after review',
             },
           ].map((item) => (
             <div key={item.step} className="relative flex items-start gap-4">
