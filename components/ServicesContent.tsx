@@ -18,7 +18,7 @@ import { ZoneDetector } from './ZoneDetector';
 import { ProjectPhoto } from './ProjectPhoto';
 import { FastQuoteWidget } from './FastQuoteWidget';
 import { FabricGsmInspector } from './FabricGsmInspector';
-import { BulkPricingMatrix } from './BulkPricingMatrix';
+import { BrandingBudgetPlanner } from './BrandingBudgetPlanner';
 import { ColorSubstrateAdvisor } from './ColorSubstrateAdvisor';
 import { TurnaroundDeliveryScheduler } from './TurnaroundDeliveryScheduler';
 import { ProductDetailsDialog, type ProductDetails } from './ProductDetailsDialog';
@@ -129,14 +129,14 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
 
               <Reveal delay={160}>
                 <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
-                  From precision Tajima embroidery on 240 GSM pique polos to industrial safety PPE and multi-county tender merchandise rollouts. Explore our technical capabilities, test fabrics in our lab specifier, and calculate bulk factory pricing.
+                  From corporate apparel and workwear to tender-scale merchandise rollouts. Explore our capabilities, compare fabric options, and plan a product subtotal from published catalog prices before requesting a confirmed quote.
                 </p>
               </Reveal>
 
               <Reveal delay={220}>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a href="#bulk-calculator" className="btn-primary glow-accent px-6 py-3 text-sm font-semibold">
-                    Calculate Bulk Pricing <span>→</span>
+                    Plan Merchandise Budget <span>→</span>
                   </a>
                   <Link
                     href="/catalog/branding/pdf"
@@ -269,7 +269,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
             href="#bulk-calculator"
             className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90 transition-all whitespace-nowrap shadow-xs"
           >
-            Bulk Price Matrix
+            Merchandise Budget Planner
           </a>
           <a
             href="#color-fidelity"
@@ -413,25 +413,25 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         </div>
       </section>
 
-      {/* ── 5. INNOVATIVE FEATURE 2: BULK PRICING MATRIX ─────────── */}
+      {/* ── 5. MERCHANDISE BUDGET PLANNER ─────────────────────────── */}
       <section id="bulk-calculator" className="section-py bg-[var(--bg)] scroll-section border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
               <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
-                Direct TouchDesk Quotation Engine
+                Indicative catalog pricing
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
-                Real-Time <span className="grad-text">Bulk Volume & Pricing Matrix</span>
+                <span className="grad-text">Merchandise Budget Planner</span>
               </h2>
               <p className="text-lead max-w-2xl mx-auto">
-                Adjust quantity and decoration techniques to see real factory tier pricing. Setup fees are automatically waived on 100+ units.
+                Use published catalog unit prices to estimate a product subtotal. Branding, quantity pricing, taxes, and delivery are confirmed in your quote.
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={100}>
-            <BulkPricingMatrix />
+            <BrandingBudgetPlanner />
           </Reveal>
         </div>
       </section>
