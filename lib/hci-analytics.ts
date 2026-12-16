@@ -8,7 +8,11 @@ type HciAnalyticsEvent =
   | { name: 'quote_step_completed'; division: QuoteDivision; step: 1 | 2 | 3 }
   | { name: 'quote_submitted'; division: QuoteDivision }
   | { name: 'solution_finder_completed'; division: FinderDivision }
-  | { name: 'whatsapp_handoff_click' };
+  | { name: 'whatsapp_handoff_click' }
+  | { name: 'merchandise_planner_quote_started' }
+  | { name: 'merchandise_planner_quote_submitted' }
+  | { name: 'tender_checklist_quote_started' }
+  | { name: 'tender_checklist_quote_submitted' };
 
 export function trackHciEvent(event: HciAnalyticsEvent): void {
   switch (event.name) {
@@ -21,6 +25,12 @@ export function trackHciEvent(event: HciAnalyticsEvent): void {
       track(event.name, { division: event.division, step: event.step });
       return;
     case 'whatsapp_handoff_click':
+      track(event.name);
+      return;
+    case 'merchandise_planner_quote_started':
+    case 'merchandise_planner_quote_submitted':
+    case 'tender_checklist_quote_started':
+    case 'tender_checklist_quote_submitted':
       track(event.name);
   }
 }

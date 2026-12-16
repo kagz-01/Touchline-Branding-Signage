@@ -27,6 +27,16 @@ const QUANTITY_OPTIONS = [
 ];
 const BRANDING_QUOTE_CART_KEY = 'touchline-branding-quote-cart';
 
+function quantityRangeFor(value: string | null): string {
+  const quantity = Number(value);
+  if (!value || !Number.isSafeInteger(quantity) || quantity < 1) return '';
+  if (quantity <= 10) return '1-10 units';
+  if (quantity <= 50) return '11-50 units';
+  if (quantity <= 100) return '51-100 units';
+  if (quantity <= 500) return '101-500 units';
+  return '500+ units';
+}
+
 function isBrandingQuoteItem(value: unknown): value is BrandingCartItem {
   if (!value || typeof value !== 'object') return false;
   return (
@@ -51,7 +61,11 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
   const searchParams = useSearchParams();
   const preselectedService = searchParams?.get('service') || '';
   const prefilledBrief = searchParams?.get('brief')?.slice(0, 1200) || '';
+  const preselectedQuantity = quantityRangeFor(searchParams?.get('quantity') ?? null);
   const isCartQuote = searchParams?.get('fromCart') === '1';
+  const isMerchandisePlannerQuote =
+    searchParams?.get('source') === 'merchandise-budget-planner';
+  const isTenderChecklistQuote = searchParams?.get('source') === 'tender-readiness-checklist';
 
   const initialDivision = (brand.id === 'signage' ? 'signage' : 'branding') as 'branding' | 'signage';
   const [division, setDivision] = useState<'branding' | 'signage'>(initialDivision);
@@ -80,7 +94,20 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     if (preselectedService || prefilledBrief || isCartQuote) {
       trackQuoteStart();
     }
-  }, [preselectedService, prefilledBrief, isCartQuote, trackQuoteStart]);
+    if (isMerchandisePlannerQuote) {
+      trackHciEvent({ name: 'merchandise_planner_quote_started' });
+    }
+    if (isTenderChecklistQuote) {
+      trackHciEvent({ name: 'tender_checklist_quote_started' });
+    }
+  }, [
+    preselectedService,
+    prefilledBrief,
+    isCartQuote,
+    isMerchandisePlannerQuote,
+    isTenderChecklistQuote,
+    trackQuoteStart,
+  ]);
 
   useEffect(() => {
     if (previousStep.current !== step) {
@@ -97,7 +124,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     phone: '',
     email: '',
     service: preselectedService,
-    quantity: '',
+    quantity: preselectedQuantity,
     preferredDate: '',
     location: '',
     message: prefilledBrief,
@@ -220,6 +247,12 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
 
       pendingRequest.current = null;
       trackHciEvent({ name: 'quote_submitted', division });
+      if (isMerchandisePlannerQuote) {
+        trackHciEvent({ name: 'merchandise_planner_quote_submitted' });
+      }
+      if (isTenderChecklistQuote) {
+        trackHciEvent({ name: 'tender_checklist_quote_submitted' });
+      }
       setStatus('sent');
     } catch (err) {
       setStatus('error');

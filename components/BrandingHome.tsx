@@ -12,7 +12,7 @@ import {
 import { Logo } from './Logo';
 import { Reveal } from './Reveal';
 import { ZoneDetector } from './ZoneDetector';
-import { BrandingROICalculator } from './BrandingROICalculator';
+import { BrandingBudgetPlanner } from './BrandingBudgetPlanner';
 import { TenderComplianceChecker } from './TenderComplianceChecker';
 import { FastQuoteWidget } from './FastQuoteWidget';
 import { DivisionHeroShowcase, type HeroSlide } from './DivisionHeroShowcase';
@@ -203,7 +203,7 @@ const COMPARISON_DATA = [
 export function BrandingHome() {
   const [activeComparison, setActiveComparison] = useState(0);
   const [heroIdx, setHeroIdx] = useState(0);
-  const [activeToolTab, setActiveToolTab] = useState<'roi' | 'tender'>('roi');
+  const [activeToolTab, setActiveToolTab] = useState<'planner' | 'tender'>('planner');
   const [activeProductDetail, setActiveProductDetail] = useState<ProductDetails | null>(null);
 
   useEffect(() => {
@@ -773,7 +773,7 @@ export function BrandingHome() {
                 </h2>
               </div>
               <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl md:justify-self-end">
-                Estimate merchandise reach or review common tender items; verify each against the current bid documents.
+                Plan a merchandise subtotal from listed catalog prices, or review common tender items against the current bid documents.
               </p>
             </div>
           </Reveal>
@@ -786,15 +786,15 @@ export function BrandingHome() {
               className="grid w-full max-w-xl grid-cols-1 gap-2 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs sm:inline-grid sm:grid-cols-2 sm:w-auto"
             >
               <button
-                onClick={() => setActiveToolTab('roi')}
-                aria-pressed={activeToolTab === 'roi'}
+                onClick={() => setActiveToolTab('planner')}
+                aria-pressed={activeToolTab === 'planner'}
                 className={`inline-flex min-h-11 items-center justify-center px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-center transition-all ${
-                  activeToolTab === 'roi'
+                  activeToolTab === 'planner'
                     ? 'border border-[#c8960c] bg-[#c8960c] text-neutral-950 font-bold shadow-md'
                     : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[#c8960c]/50 hover:text-[var(--text)]'
                 }`}
               >
-                Reach &amp; Cost Estimate
+                Merchandise Budget Planner
               </button>
               <button
                 onClick={() => setActiveToolTab('tender')}
@@ -811,8 +811,8 @@ export function BrandingHome() {
           </div>
 
           <div>
-            {activeToolTab === 'roi' ? (
-              <BrandingROICalculator />
+            {activeToolTab === 'planner' ? (
+              <BrandingBudgetPlanner />
             ) : (
               <TenderComplianceChecker />
             )}
