@@ -17,7 +17,7 @@ import { Reveal } from './Reveal';
 import { ZoneDetector } from './ZoneDetector';
 import { ProjectPhoto } from './ProjectPhoto';
 import { FastQuoteWidget } from './FastQuoteWidget';
-import { FabricGsmInspector } from './FabricGsmInspector';
+import { ApparelSpecificationGuide } from './ApparelSpecificationGuide';
 import { BrandingBudgetPlanner } from './BrandingBudgetPlanner';
 import { ColorSubstrateAdvisor } from './ColorSubstrateAdvisor';
 import { TurnaroundDeliveryScheduler } from './TurnaroundDeliveryScheduler';
@@ -263,7 +263,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
             href="#fabric-inspector"
             className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)] transition-all whitespace-nowrap shadow-xs"
           >
-            Fabric & GSM Lab
+            Apparel Specs
           </a>
           <a
             href="#bulk-calculator"
@@ -390,25 +390,25 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         </div>
       </section>
 
-      {/* ── 4. INNOVATIVE FEATURE 1: FABRIC & GSM INSPECTOR ──────── */}
+      {/* ── 4. APPAREL SPECIFICATION GUIDE ───────────────────────── */}
       <section id="fabric-inspector" className="section-py bg-[var(--bg-soft)] scroll-section border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
               <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
-                Interactive Specifier Tool
+                Published product specifications
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
-                Fabric Weight & <span className="grad-text">GSM Durability Inspector</span>
+                Apparel Fabric & <span className="grad-text">GSM Guide</span>
               </h2>
               <p className="text-lead max-w-2xl mx-auto">
-                Test fabric grades in real time. Compare yarn density, wash-cycle endurance, and optimal decoration compatibility.
+                Compare apparel specifications listed in our product catalog. These are product details, not laboratory test results; confirm suitability for your use in a quote.
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={100}>
-            <FabricGsmInspector />
+            <ApparelSpecificationGuide />
           </Reveal>
         </div>
       </section>
