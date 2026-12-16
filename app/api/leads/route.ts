@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { isEmailConfigured, sendConfiguredEmail } from '@/lib/email';
+import { sendRequestToTouchDesk, TouchDeskIntakeError } from '@/lib/touchdesk-intake';
+import { getClientIp } from '@/lib/account-auth';
 
 // ── Zod schema — single source of truth for validation ──────────────────────
 const LeadSchema = z.object({
@@ -18,6 +20,7 @@ const LeadSchema = z.object({
   // Spam defenses (invisible to real visitors):
   website: z.string().optional(), // honeypot — bots fill every field; humans never see this
   renderedAt: z.number().optional(), // ms timestamp — real humans can't submit in < 2s
+  requestId: z.string().uuid().optional(),
 });
 
 type LeadPayload = z.infer<typeof LeadSchema>;
@@ -26,12 +29,8 @@ const MIN_FILL_TIME_MS = 2000;
 
 // In-memory rate limit — fine for a single serverless region's warm instances.
 // Swap for Upstash/Redis if you need it to hold across cold starts or regions.
-const recentSubmissions = new Map<string, number>();
+const recentSubmissions = new Map<string, { submittedAt: number; requestId: string }>();
 const RATE_LIMIT_WINDOW_MS = 60_000;
-
-function getClientIp(req: NextRequest) {
-  return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
-}
 
 async function sendLeadEmail(body: LeadPayload) {
   if (!isEmailConfigured()) return;
@@ -85,33 +84,17 @@ export async function POST(req: NextRequest) {
   }
 
   // 5. Per-IP rate limit
-  const ip = getClientIp(req);
+  const ip = getClientIp(req.headers);
   const lastSubmission = recentSubmissions.get(ip);
-  if (lastSubmission && Date.now() - lastSubmission < RATE_LIMIT_WINDOW_MS) {
+  if (
+    lastSubmission
+    && Date.now() - lastSubmission.submittedAt < RATE_LIMIT_WINDOW_MS
+    && (!body.requestId || lastSubmission.requestId !== body.requestId)
+  ) {
     return NextResponse.json(
       { error: 'Please wait a moment before submitting again.' },
       { status: 429 }
     );
-  }
-
-  // 6. Store directly in TouchDesk (`requests` table in Supabase)
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    // Supabase not configured yet — log and return success so dev flow is testable
-    console.warn('[leads] Supabase not configured — logging lead instead of storing:', body);
-    recentSubmissions.set(ip, Date.now());
-    // Still try to send email even without Supabase
-    sendLeadEmail(body).catch((err) => console.error('[leads] Email failed:', err));
-    return NextResponse.json({ ok: true, stored: false });
-  }
-
-  // Resolve active TouchDesk company id
-  let companyId = '95a364bb-e3d2-40c0-8e23-91211320a848';
-  try {
-    const { data: comp } = await supabase.from('companies').select('id').limit(1);
-    if (comp && comp[0]?.id) companyId = comp[0].id;
-  } catch {
-    // Keep fallback
   }
 
   // Determine division
@@ -137,7 +120,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const requestId = crypto.randomUUID();
+  const requestId = body.requestId ?? crypto.randomUUID();
   const productLabel = body.service
     ? `${body.service}${body.quantity ? ` · ${body.quantity}` : ''}`
     : 'General Quotation Request';
@@ -148,51 +131,103 @@ export async function POST(req: NextRequest) {
     body.brand === 'hub' ? 'Submitted via: Touchline Hub (touchlineltd.co.ke)' : null,
   ].filter(Boolean);
 
-  const { error: requestError } = await supabase.from('requests').insert({
-    id: requestId,
-    company_id: companyId,
-    source: 'website',
-    contact_name: body.fullName.trim(),
-    company_name: body.companyName?.trim() || body.fullName.trim(),
-    phone: body.phone.trim(),
-    email: body.email?.trim() || '',
-    product: productLabel,
-    quantity: body.quantity || '',
-    deadline: body.preferredDate || '',
-    message: messageParts.join('\n\n'),
-    division,
-    status: 'new',
-  });
-
-  if (requestError) {
-    console.error('[leads] TouchDesk requests insert failed:', requestError.message);
+  let touchDeskRequest: { id: string; duplicate: boolean };
+  try {
+    touchDeskRequest = await sendRequestToTouchDesk(
+      {
+        requestId,
+        source: 'website',
+        contactName: body.fullName.trim(),
+        companyName: body.companyName?.trim() || body.fullName.trim(),
+        phone: body.phone.trim(),
+        email: body.email?.trim() || '',
+        product: productLabel,
+        quantity: body.quantity || '',
+        deadline: body.preferredDate || '',
+        message: messageParts.join('\n\n'),
+        division,
+      },
+      ip,
+    );
+  } catch (error) {
+    if (error instanceof TouchDeskIntakeError) {
+      if (error.status >= 500) console.error('[leads] TouchDesk intake failed:', error.message);
+      return NextResponse.json(
+        { error: 'We could not deliver your request to TouchDesk. Please try again or contact us directly.' },
+        { status: error.status },
+      );
+    }
+    console.error('[leads] Unexpected TouchDesk intake failure.');
     return NextResponse.json(
-      { error: 'Could not save your request. Please try again.' },
-      { status: 500 }
+      { error: 'We could not deliver your request to TouchDesk. Please try again or contact us directly.' },
+      { status: 502 },
     );
   }
 
-  // Attempt sync to legacy leads table if present
-  try {
-    await supabase.from('leads').insert({
-      id: requestId,
-      brand: division,
-      full_name: body.fullName.trim(),
-      phone: body.phone.trim(),
-      email: body.email?.trim() || null,
-      service: body.service || null,
-      preferred_date: body.preferredDate || null,
-      location: body.location || null,
-      message: messageParts.join('\n\n') || null,
-      status: 'new',
-    });
-  } catch {
-    // Non-fatal if legacy leads table is absent
+  // Keep the website's admin queue in sync without making it a second
+  // prerequisite for the canonical TouchDesk request.
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    let companyId: string | null = null;
+    try {
+      const { data: companies, error: companyError } = await supabase.from('companies').select('id').limit(1);
+      if (companyError) {
+        console.error('[leads] Could not resolve local company for admin mirror:', companyError.message);
+      } else {
+        companyId = companies?.[0]?.id ?? null;
+      }
+
+      if (companyId) {
+        const { error: mirrorError } = await supabase.from('requests').upsert({
+          id: touchDeskRequest.id,
+          company_id: companyId,
+          source: 'website',
+          contact_name: body.fullName.trim(),
+          company_name: body.companyName?.trim() || body.fullName.trim(),
+          phone: body.phone.trim(),
+          email: body.email?.trim() || '',
+          product: productLabel,
+          quantity: body.quantity || '',
+          deadline: body.preferredDate || '',
+          message: messageParts.join('\n\n'),
+          division,
+          status: 'new',
+        }, { onConflict: 'id', ignoreDuplicates: true });
+        if (mirrorError) console.error('[leads] Website admin mirror failed:', mirrorError.message);
+      }
+
+      const { error: legacyError } = await supabase.from('leads').upsert({
+        id: touchDeskRequest.id,
+        brand: division,
+        full_name: body.fullName.trim(),
+        phone: body.phone.trim(),
+        email: body.email?.trim() || null,
+        service: body.service || null,
+        preferred_date: body.preferredDate || null,
+        location: body.location || null,
+        message: messageParts.join('\n\n') || null,
+        status: 'new',
+      }, { onConflict: 'id', ignoreDuplicates: true });
+      if (legacyError) console.error('[leads] Legacy lead mirror failed:', legacyError.message);
+    } catch (error) {
+      console.error(
+        '[leads] Website admin mirror failed:',
+        error instanceof Error ? error.message : 'Unknown database error.',
+      );
+    }
   }
 
-  // 7. Send email notification (non-blocking — don't fail the response if email fails)
-  sendLeadEmail(body).catch((err) => console.error('[leads] Email failed:', err));
+  // Email is a secondary notification; TouchDesk intake is the source of truth.
+  if (!touchDeskRequest.duplicate) {
+    sendLeadEmail(body).catch((err) => console.error('[leads] Email failed:', err));
+  }
 
-  recentSubmissions.set(ip, Date.now());
-  return NextResponse.json({ ok: true, stored: true, id: requestId });
+  recentSubmissions.set(ip, { submittedAt: Date.now(), requestId });
+  return NextResponse.json({
+    ok: true,
+    stored: true,
+    destination: 'TouchDesk',
+    id: touchDeskRequest.id,
+    duplicate: touchDeskRequest.duplicate,
+  });
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -21,6 +21,8 @@ export function FastQuoteWidget({
   const [submitting, setSubmitting] = useState(false);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const pendingRequest = useRef<{ fingerprint: string; id: string } | null>(null);
+  const renderedAt = useRef(Date.now() - 3000);
 
   const services =
     division === 'branding'
@@ -52,18 +54,25 @@ export function FastQuoteWidget({
     setError('');
 
     try {
+      const payload = {
+        brand: division,
+        fullName: fullName.trim(),
+        companyName: companyName.trim(),
+        phone: phone.trim(),
+        service,
+        message: `Fast quote request submitted via the Touchline ${division === 'branding' ? 'Branding' : 'Signage'} quote form.`,
+        renderedAt: renderedAt.current,
+      };
+      const fingerprint = JSON.stringify(payload);
+      const requestId = pendingRequest.current?.fingerprint === fingerprint
+        ? pendingRequest.current.id
+        : crypto.randomUUID();
+      pendingRequest.current = { fingerprint, id: requestId };
+
       const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          brand: division,
-          fullName: fullName.trim(),
-          companyName: companyName.trim(),
-          phone: phone.trim(),
-          service,
-          message: `Fast quote request submitted via the Touchline ${division === 'branding' ? 'Branding' : 'Signage'} quote form.`,
-          renderedAt: Date.now() - 3000,
-        }),
+        body: JSON.stringify({ ...payload, requestId }),
       });
 
       const data = await res.json();
@@ -71,6 +80,7 @@ export function FastQuoteWidget({
         throw new Error(data.error || 'Failed to submit request.');
       }
 
+      pendingRequest.current = null;
       setSubmittedId(data.id || 'OK');
       setSubmitting(false);
     } catch (err: unknown) {

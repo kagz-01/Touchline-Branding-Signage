@@ -22,9 +22,9 @@ color block in `app/globals.css`, new subdomain check in `lib/brand.ts`.
   your other Touchline apps \u2014 installable via "Add to Home Screen")
 - Cross-sell banner on every brand page linking to the other vertical
 - Footer link out to TouchGiftShop on every page
-- `/api/leads` \u2014 stores quote/site-visit requests in Supabase (`leads` table,
-  schema in `db/schema.sql`), logs to console if Supabase isn't configured yet
-  so you can demo the flow before wiring the database
+- `/api/leads` \u2014 delivers quote/site-visit requests to TouchDesk through its
+  authenticated server-to-server intake API, then best-effort mirrors them to
+  the website's Supabase admin queue when configured
 - Spam protection on the booking form: an invisible honeypot field, a
   minimum-fill-time check, and a basic per-IP rate limit \u2014 all silent to
   real visitors (see `app/api/leads/route.ts` and `components/BookingForm.tsx`)
@@ -150,15 +150,33 @@ branches for `<img src="/logos/branding.svg" ... />` and
 4. Add the environment variables from `.env.example` in Vercel \u2192 Settings \u2192
    Environment Variables.
 
-## Setting up leads storage
+## Delivering website requests to TouchDesk
 
-1. In Supabase, run `db/schema.sql` (SQL editor) to create the complete schema,
-   with row-level security \u2014 the public can only insert, never read leads back.
-2. Add `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (and the anon
-   key, for consistency with your other Touchline apps) to your environment.
-3. Every submitted quote/site-visit request lands in `leads` with a `brand`
-   column, ready for the boss/manager to review and, if you want to close the
-   loop, insert a corresponding task in inventory-platform.
+Public quote forms and signed-in customer requests are sent to the
+authenticated `POST /api/public/request` endpoint. TouchDesk assigns the
+workspace from the token; the website never supplies or guesses a company ID.
+The TouchDesk request is canonical. The website's Supabase `requests`/`leads`
+tables are only best-effort admin mirrors, while `client_requests` keeps the
+customer portal's own request history.
+
+1. In TouchDesk, open **Website Request Integration** as the Boss and copy the
+   intake token. This token is secret and must stay server-side.
+2. Set `TOUCHDESK_PUBLIC_REQUEST_TOKEN` in the website's Vercel **Production**
+   environment. The production URL defaults to
+   `https://desk.touchlineltd.co.ke/api/public/request`; set
+   `TOUCHDESK_PUBLIC_REQUEST_URL` only when using a different trusted endpoint.
+3. For local development, set both variables to a non-production TouchDesk
+   instance. The app deliberately refuses to use the production default from
+   development, to avoid sending test requests to the live desk.
+4. Deploy the website and submit a controlled test request against a
+   non-production TouchDesk workspace before enabling the integration for
+   customers. Do not put the token in a `NEXT_PUBLIC_` variable.
+
+Configure Supabase separately if the website's admin queue and customer
+request history are needed. Apply `db/schema.sql` and set
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and
+`SUPABASE_SERVICE_ROLE_KEY`. A missing Supabase mirror does not redirect or
+discard a request that TouchDesk has accepted.
 
 ## Design
 
@@ -179,7 +197,8 @@ color swap:
   placeholder monogram icons are already in place so nothing is broken/missing
   in the meantime, see `scripts/generate-icons.js`
 - Real project photography in the portfolio gallery (currently placeholder tiles)
-- Supabase project/keys (works without them \u2014 leads just log to console)
+- Supabase project/keys (optional for TouchDesk delivery; required for website
+  admin mirrors and customer portal history)
 - Google OAuth credentials + `ADMIN_EMAILS` for the `/admin` dashboard (works
   without them \u2014 sign-in will just fail with a clear error until configured)
 - `INTEGRATION_API_KEY` / `INVENTORY_PLATFORM_URL` for the "Convert to Task"

@@ -16,7 +16,12 @@ const TYPES: { value: RequestType; label: string; desc: string; icon: string }[]
 export default function NewRequestForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const preType = (searchParams?.get('type') ?? 'quote') as RequestType;
+  const requestedType = searchParams?.get('type');
+  const preType: RequestType = requestedType === 'delivery_note'
+    || requestedType === 'invoice'
+    || requestedType === 'general'
+    ? requestedType
+    : 'quote';
   const requestedDivision = searchParams?.get('division');
   const initialDivision = requestedDivision === 'branding' || requestedDivision === 'signage'
     ? requestedDivision
@@ -31,23 +36,38 @@ export default function NewRequestForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError]         = useState('');
   const titleRef = useRef<HTMLInputElement>(null);
+  const pendingSubmission = useRef<{ fingerprint: string; requestId: string } | null>(null);
+  const isTitleValid = title.trim().length >= 3 && title.trim().length <= 120;
+  const isDescriptionValid = description.trim().length >= 10 && description.trim().length <= 2000;
 
   useEffect(() => { if (step === 2) titleRef.current?.focus(); }, [step]);
 
   const submit = async () => {
     setSubmitting(true);
     setError('');
+    const request = { type, title, description, priority, division };
+    const fingerprint = JSON.stringify(request);
+    const requestId = pendingSubmission.current?.fingerprint === fingerprint
+      ? pendingSubmission.current.requestId
+      : crypto.randomUUID();
+    pendingSubmission.current = { fingerprint, requestId };
     try {
       const res = await fetch('/api/client/requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type, title, description, priority, division }),
+        body: JSON.stringify({ ...request, requestId }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Something went wrong');
+      if (!res.ok) {
+        throw new Error(
+          res.status === 422
+            ? 'Use 3–120 characters for the title and 10–2,000 characters for the description, then try again.'
+            : 'We could not submit your request. Please try again.',
+        );
+      }
       router.push(`/client-dashboard/requests/${data.request.id}`);
-    } catch (e: any) {
-      setError(e.message);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : 'We could not submit your request. Please try again.');
       setSubmitting(false);
     }
   };
@@ -85,6 +105,8 @@ export default function NewRequestForm() {
             {TYPES.map((t) => (
               <button
                 key={t.value}
+                type="button"
+                aria-pressed={type === t.value}
                 onClick={() => setType(t.value)}
                 className={`text-left p-4 rounded-2xl border-2 transition-all ${
                   type === t.value
@@ -108,31 +130,60 @@ export default function NewRequestForm() {
       {step === 2 && (
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-[var(--text)] mb-2">Request title *</label>
+            <label htmlFor="request-title" className="block text-sm font-medium text-[var(--text)] mb-2">Request title *</label>
             <input
               ref={titleRef}
+              id="request-title"
+              name="title"
+              required
+              minLength={3}
+              maxLength={120}
+              aria-invalid={Boolean(title.trim()) && !isTitleValid}
+              aria-describedby="request-title-hint"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                setError('');
+              }}
               placeholder={type === 'quote' ? 'e.g. 500 branded polo shirts for AGM' : type === 'invoice' ? 'e.g. Invoice for signage installation' : 'Brief title…'}
               className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
             />
+            <p id="request-title-hint" className="mt-1 text-xs text-[var(--text-muted)]">Use 3–120 characters.</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[var(--text)] mb-2">Description *</label>
+            <label htmlFor="request-description" className="block text-sm font-medium text-[var(--text)] mb-2">Description *</label>
             <textarea
+              id="request-description"
+              name="description"
+              required
+              minLength={10}
+              maxLength={2000}
+              aria-invalid={Boolean(description.trim()) && !isDescriptionValid}
+              aria-describedby="request-description-hint"
               value={description}
-              onChange={(e) => setDesc(e.target.value)}
+              onChange={(e) => {
+                setDesc(e.target.value);
+                setError('');
+              }}
               rows={5}
               placeholder="Provide as much detail as possible — quantities, specifications, deadlines, budget range…"
               className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors resize-none"
             />
+            <p id="request-description-hint" className="mt-1 text-xs text-[var(--text-muted)]">Use 10–2,000 characters.</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[var(--text)] mb-2">Division</label>
+              <label htmlFor="request-division" className="block text-sm font-medium text-[var(--text)] mb-2">Division</label>
               <select
+                id="request-division"
+                name="division"
                 value={division}
-                onChange={(e) => setDivision(e.target.value as any)}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  if (value === 'hub' || value === 'branding' || value === 'signage') {
+                    setDivision(value);
+                  }
+                }}
                 className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
               >
                 <option value="hub">Not sure</option>
@@ -141,8 +192,10 @@ export default function NewRequestForm() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)] mb-2">Priority</label>
+              <label htmlFor="request-priority" className="block text-sm font-medium text-[var(--text)] mb-2">Priority</label>
               <select
+                id="request-priority"
+                name="priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as Priority)}
                 className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors"
@@ -159,8 +212,8 @@ export default function NewRequestForm() {
               ← Back
             </button>
             <button
-              onClick={() => { if (title.trim() && description.trim()) setStep(3); }}
-              disabled={!title.trim() || !description.trim()}
+              onClick={() => { if (isTitleValid && isDescriptionValid) setStep(3); }}
+              disabled={!isTitleValid || !isDescriptionValid}
               className="flex-1 btn-primary py-3 font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Review →
@@ -196,9 +249,9 @@ export default function NewRequestForm() {
               </div>
             </div>
           </div>
-          {error && <p className="text-sm text-red-500 bg-red-50 dark:bg-red-900/20 px-4 py-3 rounded-xl">{error}</p>}
+          {error && <p role="alert" className="text-sm text-red-500 bg-red-50 dark:bg-red-900/20 px-4 py-3 rounded-xl">{error}</p>}
           <div className="flex gap-3">
-            <button onClick={() => setStep(2)} className="flex-1 py-3 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)] transition-colors font-medium text-sm">
+            <button onClick={() => { setError(''); setStep(2); }} className="flex-1 py-3 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)] transition-colors font-medium text-sm">
               ← Edit
             </button>
             <button

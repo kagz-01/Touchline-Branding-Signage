@@ -70,6 +70,13 @@ conversion improvements until tested with users.
 - [ ] After the planned Vercel Pro or Enterprise upgrade, confirm custom events
   appear in the dashboard and use the baseline to evaluate future UX changes.
 
+## 7. Make customer request messaging reliable and accessible
+
+- [X] Check the message-send response and keep the draft when sending fails.
+- [X] Show announced success and actionable failure feedback; always restore
+  the send control after a request.
+- [X] Give the message field and send control accessible names.
+
 ## Validation for implementation items
 
 - [X] Run the production build and `git diff --check`.
