@@ -14,7 +14,9 @@ type HciAnalyticsEvent =
   | { name: 'tender_checklist_quote_started' }
   | { name: 'tender_checklist_quote_submitted' }
   | { name: 'branding_climate_quote_started' }
-  | { name: 'branding_climate_quote_submitted' };
+  | { name: 'branding_climate_quote_submitted' }
+  | { name: 'branding_method_quote_started' }
+  | { name: 'branding_method_quote_submitted' };
 
 export function trackHciEvent(event: HciAnalyticsEvent): void {
   switch (event.name) {
@@ -35,6 +37,8 @@ export function trackHciEvent(event: HciAnalyticsEvent): void {
     case 'tender_checklist_quote_submitted':
     case 'branding_climate_quote_started':
     case 'branding_climate_quote_submitted':
+    case 'branding_method_quote_started':
+    case 'branding_method_quote_submitted':
       track(event.name);
   }
 }

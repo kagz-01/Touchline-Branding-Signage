@@ -67,6 +67,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     searchParams?.get('source') === 'merchandise-budget-planner';
   const isTenderChecklistQuote = searchParams?.get('source') === 'tender-readiness-checklist';
   const isBrandingClimateQuote = searchParams?.get('source') === 'branding-climate-guide';
+  const isBrandingMethodQuote = searchParams?.get('source') === 'branding-method-guide';
 
   const initialDivision = (brand.id === 'signage' ? 'signage' : 'branding') as 'branding' | 'signage';
   const [division, setDivision] = useState<'branding' | 'signage'>(initialDivision);
@@ -104,6 +105,9 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     if (isBrandingClimateQuote) {
       trackHciEvent({ name: 'branding_climate_quote_started' });
     }
+    if (isBrandingMethodQuote) {
+      trackHciEvent({ name: 'branding_method_quote_started' });
+    }
   }, [
     preselectedService,
     prefilledBrief,
@@ -111,6 +115,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     isMerchandisePlannerQuote,
     isTenderChecklistQuote,
     isBrandingClimateQuote,
+    isBrandingMethodQuote,
     trackQuoteStart,
   ]);
 
@@ -260,6 +265,9 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
       }
       if (isBrandingClimateQuote) {
         trackHciEvent({ name: 'branding_climate_quote_submitted' });
+      }
+      if (isBrandingMethodQuote) {
+        trackHciEvent({ name: 'branding_method_quote_submitted' });
       }
       setStatus('sent');
     } catch (err) {

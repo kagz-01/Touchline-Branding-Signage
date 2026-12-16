@@ -160,6 +160,7 @@ const BRANDING_STEPS = [
 const COMPARISON_DATA = [
   {
     method: 'Screen Printing',
+    serviceName: 'Screen Printing',
     bestFor: 'T-shirts, tote bags, and flat textiles in large batches',
     durability: 'Depends on fabric, ink, and care; request a sample test',
     cost: 'Quoted by garment, artwork, and quantity',
@@ -170,6 +171,7 @@ const COMPARISON_DATA = [
   },
   {
     method: 'Computerized Embroidery',
+    serviceName: 'Embroidery',
     bestFor: 'Executive polos, caps, corporate fleece jackets, and uniform crests',
     durability: 'Depends on thread, garment, and care',
     cost: 'Quoted by garment, artwork, and stitch detail',
@@ -180,6 +182,7 @@ const COMPARISON_DATA = [
   },
   {
     method: 'Direct-to-Film (DTF)',
+    serviceName: 'Direct-to-Film (DTF)',
     bestFor: 'Full-color photographic graphics, complex gradients, and dark fabrics',
     durability: 'Depends on transfer, fabric, and care',
     cost: 'Quoted by garment, artwork, and quantity',
@@ -190,6 +193,7 @@ const COMPARISON_DATA = [
   },
   {
     method: 'Dye Sublimation',
+    serviceName: 'Sublimation',
     bestFor: 'Sportswear, cycling jerseys, performance dri-fit, and flags',
     durability: 'Depends on fabric blend and care',
     cost: 'Quoted by garment, artwork, and quantity',
@@ -205,6 +209,10 @@ export function BrandingHome() {
   const [heroIdx, setHeroIdx] = useState(0);
   const [activeToolTab, setActiveToolTab] = useState<'planner' | 'tender'>('planner');
   const [activeProductDetail, setActiveProductDetail] = useState<ProductDetails | null>(null);
+  const selectedMethod = COMPARISON_DATA[activeComparison];
+  const methodQuoteHref = `/book?brand=branding&service=${encodeURIComponent(selectedMethod.serviceName)}&source=branding-method-guide&brief=${encodeURIComponent(
+    `I am considering ${selectedMethod.method}. Please confirm suitability for my product, artwork, quantity, intended use, and care needs, then provide an itemized quote.`
+  )}`;
 
   useEffect(() => {
     const desktopQuery = window.matchMedia('(min-width: 1024px)');
@@ -761,6 +769,12 @@ export function BrandingHome() {
             <p className="mt-6 text-xs text-[var(--text-muted)]">
               Minimums, costs, lead times, and finish suitability depend on product, artwork, quantity, and availability; confirm them in your quote.
             </p>
+            <Link
+              href={methodQuoteHref}
+              className="btn-primary mt-5 inline-flex min-h-11 items-center justify-center px-5 py-2.5 text-sm font-semibold"
+            >
+              Request a quote for {selectedMethod.method}
+            </Link>
           </div>
         </div>
       </section>
