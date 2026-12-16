@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { BrandId } from '@/lib/brand';
+import { AccountPageHeader, AccountSectionHeading, AccountStatusBadge } from '@/components/client-dashboard/AccountUI';
+import { useTouchDeskActivity } from '@/components/client-dashboard/useTouchDeskActivity';
 
 type RequestItem = {
   id: string;
@@ -36,6 +38,20 @@ const divisionNames: Record<BrandId, string> = {
   signage: 'Touchline Signage',
 };
 
+const touchDeskRequestStatusLabels: Record<string, string> = {
+  new: 'Received',
+  contacted: 'Being reviewed',
+  quoted: 'Quote prepared',
+  closed: 'Closed',
+};
+
+const touchDeskQuoteStatusLabels: Record<string, string> = {
+  approved: 'Quotation prepared',
+  sent: 'Quotation sent',
+  viewed: 'Quotation viewed',
+  accepted: 'Quotation accepted',
+};
+
 export default function AccountHome({
   user,
   division,
@@ -49,6 +65,13 @@ export default function AccountHome({
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const {
+    requests: touchDeskRequests,
+    quotes: touchDeskQuotes,
+    loading: touchDeskLoading,
+    error: touchDeskError,
+    retry: retryTouchDesk,
+  } = useTouchDeskActivity();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -84,22 +107,26 @@ export default function AccountHome({
   }, []);
 
   const quoteHref = `/client-dashboard/requests/new?type=quote&division=${division}`;
+  const requestsHref = `/client-dashboard/requests?division=${division}`;
+  const documentsHref = `/client-dashboard/documents?division=${division}`;
   const firstName = user.name?.trim().split(/\s+/)[0] || 'there';
+  const localRequestIds = new Set(requests.map((request) => request.id));
+  const visibleTouchDeskRequests = touchDeskRequests.filter((request) => !localRequestIds.has(request.id));
+  const linkedQuoteIds = new Set(visibleTouchDeskRequests.map((request) => request.quoteId).filter(Boolean));
+  const standaloneQuotes = touchDeskQuotes.filter((quote) => !linkedQuoteIds.has(quote.id));
 
   return (
     <div className="mx-auto max-w-5xl space-y-7">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent-text)]">Customer account</p>
-          <h1 className="mt-2 text-3xl font-bold text-[var(--text)]">Hello, {firstName}</h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
-            Your quotations, requests and project documents in one place.
-          </p>
-        </div>
-        <Link href={quoteHref} className="btn-primary inline-flex min-h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold">
-          Request a quote
-        </Link>
-      </div>
+      <AccountPageHeader
+        title={`Welcome, ${firstName}`}
+        description="A clear view of your requests, quotations and documents."
+        action={(
+          <Link href={quoteHref} className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold">
+            <span aria-hidden="true">+</span>
+            Request a quote
+          </Link>
+        )}
+      />
 
       <section className="flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center">
         {user.image ? (
@@ -121,11 +148,89 @@ export default function AccountHome({
       </section>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <AccountLink href="/client-dashboard/requests" title="Quotes & requests" detail="Check replies and request progress" />
-        <AccountLink href="/client-dashboard/documents" title="Documents" detail="View quotations, invoices and delivery notes" />
-        <AccountLink href="/client-dashboard/projects" title="Projects" detail="Follow active work and updates" />
+        <AccountLink href={requestsHref} title="Quotes & requests" detail="Check replies and request progress" />
+        <AccountLink href={documentsHref} title="Documents" detail="View quotations, invoices and delivery notes" />
+        <AccountLink href={`/client-dashboard/projects?division=${division}`} title="Projects" detail="Follow active work and updates" />
         <AccountLink href={`/account/profile?division=${division}`} title="Profile settings" detail="Update your contact and business details" />
       </div>
+
+      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+        <AccountSectionHeading
+          title="Live quote tracking"
+          description="Requests and quotations shared with this email, updated from TouchDesk."
+          action={<span className="hidden rounded-full border border-[var(--border)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)] sm:inline-flex">TouchDesk</span>}
+        />
+
+        {touchDeskLoading ? (
+          <div className="space-y-3 p-5" aria-label="Loading TouchDesk activity">
+            <div className="h-16 animate-pulse rounded-xl bg-[var(--bg-soft)]" />
+          </div>
+        ) : touchDeskError ? (
+          <div className="flex flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between">
+            <p role="status" className="text-sm text-[var(--text-muted)]">{touchDeskError}</p>
+            <button type="button" onClick={retryTouchDesk} className="min-h-11 self-start rounded-xl border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] sm:self-auto">
+              Try again
+            </button>
+          </div>
+        ) : visibleTouchDeskRequests.length + standaloneQuotes.length > 0 ? (
+          <ul className="divide-y divide-[var(--border)]">
+            {visibleTouchDeskRequests.map((request) => {
+              const quote = touchDeskQuotes.find((item) => item.id === request.quoteId);
+              const statusLabel = quote
+                ? touchDeskQuoteStatusLabels[quote.status] ?? 'Quotation updated'
+                : touchDeskRequestStatusLabels[request.status] ?? 'Request updated';
+
+              return (
+                <li key={request.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-[var(--text)]">{request.title}</p>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      {request.referenceNumber} · {request.division} · {new Date(request.createdAt).toLocaleDateString('en-KE')}
+                      {request.quantity ? ` · ${request.quantity}` : ''}
+                    </p>
+                    <div className="mt-2"><AccountStatusBadge status={quote?.status ?? request.status} /></div>
+                  </div>
+                  {quote?.sharePath && (
+                    <a
+                      href={`https://desk.touchlineltd.co.ke${quote.sharePath}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                    >
+                      Open quotation
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+            {standaloneQuotes.map((quote) => (
+              <li key={quote.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-[var(--text)]">{quote.title || 'Quotation'}</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    {quote.number} · {quote.division} · {touchDeskQuoteStatusLabels[quote.status] ?? 'Updated'}
+                  </p>
+                </div>
+                {quote.sharePath && (
+                  <a
+                    href={`https://desk.touchlineltd.co.ke${quote.sharePath}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                  >
+                    Open quotation
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="px-5 py-7 text-center">
+            <p className="text-sm font-medium text-[var(--text)]">No requests or quotations linked yet</p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">New requests made with this verified email will appear here as the team updates them.</p>
+          </div>
+        )}
+      </section>
 
       {error && (
         <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
@@ -134,13 +239,11 @@ export default function AccountHome({
       )}
 
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
-          <div>
-            <h2 className="font-semibold text-[var(--text)]">Recent activity</h2>
-            <p className="mt-0.5 text-xs text-[var(--text-muted)]">Your latest quote and service requests</p>
-          </div>
-          <Link href="/client-dashboard/requests" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>
-        </div>
+        <AccountSectionHeading
+          title="Recent activity"
+          description="Your latest quote and service requests."
+          action={<Link href={requestsHref} className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>}
+        />
 
         {loading ? (
           <div className="space-y-3 p-5" aria-label="Loading account activity">
@@ -151,16 +254,14 @@ export default function AccountHome({
           <ul className="divide-y divide-[var(--border)]">
             {requests.slice(0, 4).map((request) => (
               <li key={request.id}>
-                <Link href={`/client-dashboard/requests/${request.id}`} className="flex items-center justify-between gap-3 px-5 py-4 hover:bg-[var(--bg-soft)]">
+                <Link href={`/client-dashboard/requests/${request.id}?division=${division}`} className="flex items-center justify-between gap-3 px-5 py-4 hover:bg-[var(--bg-soft)]">
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium text-[var(--text)]">{request.title}</span>
                     <span className="mt-1 block text-xs text-[var(--text-muted)]">
                       {request.reference_number} · {request.division} · {new Date(request.created_at).toLocaleDateString('en-KE')}
                     </span>
                   </span>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase ${statusClass[request.status] ?? 'bg-[var(--bg-soft)] text-[var(--text-muted)]'}`}>
-                    {request.status.replaceAll('_', ' ')}
-                  </span>
+                  <AccountStatusBadge status={request.status} />
                 </Link>
               </li>
             ))}
@@ -178,13 +279,11 @@ export default function AccountHome({
 
       {documents.length > 0 && (
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
-            <div>
-              <h2 className="font-semibold text-[var(--text)]">Latest documents</h2>
-              <p className="mt-0.5 text-xs text-[var(--text-muted)]">Quotes, invoices and delivery notes</p>
-            </div>
-            <Link href="/client-dashboard/documents" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>
-          </div>
+          <AccountSectionHeading
+            title="Latest documents"
+            description="Quotes, invoices and delivery notes."
+            action={<Link href={documentsHref} className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>}
+          />
           <ul className="divide-y divide-[var(--border)]">
             {documents.slice(0, 3).map((document) => (
               <li key={document.id} className="flex items-center justify-between gap-3 px-5 py-4">

@@ -2,15 +2,17 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import AccountIcon, { type AccountIconName } from './AccountIcon';
+import { AccountPageHeader } from './AccountUI';
 
 type RequestType = 'quote' | 'delivery_note' | 'invoice' | 'general';
 type Priority = 'low' | 'normal' | 'high' | 'urgent';
 
-const TYPES: { value: RequestType; label: string; desc: string; icon: string }[] = [
-  { value: 'quote',         label: 'Request a Quote',   desc: 'Get pricing for a new project',           icon: '💼' },
-  { value: 'invoice',       label: 'Request Invoice',   desc: 'Get an invoice for completed work',        icon: '🧾' },
-  { value: 'delivery_note', label: 'Delivery Note',     desc: 'Request a delivery note for your order',   icon: '📦' },
-  { value: 'general',       label: 'General Request',   desc: 'Any other inquiry or support needed',      icon: '📋' },
+const TYPES: { value: RequestType; label: string; desc: string; icon: AccountIconName }[] = [
+  { value: 'quote',         label: 'Request a Quote',   desc: 'Get pricing for a new project',           icon: 'quote' },
+  { value: 'invoice',       label: 'Request Invoice',   desc: 'Get an invoice for completed work',        icon: 'invoice' },
+  { value: 'delivery_note', label: 'Delivery Note',     desc: 'Request a delivery note for your order',   icon: 'delivery' },
+  { value: 'general',       label: 'General Request',   desc: 'Any other inquiry or support needed',      icon: 'general' },
 ];
 
 export default function NewRequestForm() {
@@ -73,12 +75,11 @@ export default function NewRequestForm() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-[var(--text)]">New Request</h1>
-        <p className="text-sm text-[var(--text-muted)] mt-1">We'll review and get back to you within one business day.</p>
-      </div>
+    <div className="mx-auto max-w-3xl space-y-6">
+      <AccountPageHeader
+        title="New request"
+        description="Tell us what you need. The Touchline team will review the details and confirm next steps."
+      />
 
       {/* Step indicator */}
       <div className="flex items-center gap-2">
@@ -88,7 +89,7 @@ export default function NewRequestForm() {
               step > s ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]' :
               step === s ? 'border-[var(--accent)] text-[var(--accent-text)]' :
               'border-[var(--border)] text-[var(--text-muted)]'
-            }`}>{step > s ? '✓' : s}</span>
+            }`}>{step > s ? <AccountIcon name="check" className="h-4 w-4" /> : s}</span>
             {s < 3 && <div className={`flex-1 h-px w-8 ${step > s ? 'bg-[var(--accent)]' : 'bg-[var(--border)]'}`} />}
           </div>
         ))}
@@ -108,20 +109,23 @@ export default function NewRequestForm() {
                 type="button"
                 aria-pressed={type === t.value}
                 onClick={() => setType(t.value)}
-                className={`text-left p-4 rounded-2xl border-2 transition-all ${
+                className={`min-h-32 text-left p-4 rounded-2xl border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-focus)] ${
                   type === t.value
-                    ? 'border-[var(--accent)] bg-[var(--accent)]/5'
-                    : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/50'
+                    ? 'border-[var(--accent)] bg-[var(--surface)] shadow-sm'
+                    : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]'
                 }`}
               >
-                <span className="text-2xl">{t.icon}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                  <AccountIcon name={t.icon} />
+                </span>
                 <p className="mt-2 font-semibold text-sm text-[var(--text)]">{t.label}</p>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">{t.desc}</p>
               </button>
             ))}
           </div>
-          <button onClick={() => setStep(2)} className="btn-primary w-full py-3 font-semibold">
-            Continue →
+          <button onClick={() => setStep(2)} className="btn-primary flex min-h-12 w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold">
+            Continue
+            <AccountIcon name="chevron" className="h-4 w-4" />
           </button>
         </div>
       )}
@@ -208,15 +212,17 @@ export default function NewRequestForm() {
             </div>
           </div>
           <div className="flex gap-3">
-            <button onClick={() => setStep(1)} className="flex-1 py-3 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)] transition-colors font-medium text-sm">
-              ← Back
+            <button onClick={() => setStep(1)} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)] transition-colors font-medium text-sm">
+              <AccountIcon name="chevron" className="h-4 w-4 rotate-180" />
+              Back
             </button>
             <button
               onClick={() => { if (isTitleValid && isDescriptionValid) setStep(3); }}
               disabled={!isTitleValid || !isDescriptionValid}
-              className="flex-1 btn-primary py-3 font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl btn-primary py-3 font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              Review →
+              Review
+              <AccountIcon name="chevron" className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -227,7 +233,9 @@ export default function NewRequestForm() {
         <div className="space-y-5">
           <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-4">
             <div className="flex justify-between items-start">
-              <span className="text-2xl">{TYPES.find((t) => t.value === type)?.icon}</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                <AccountIcon name={TYPES.find((t) => t.value === type)?.icon ?? 'request'} />
+              </span>
               <span className="text-xs font-mono uppercase text-[var(--text-muted)] bg-[var(--bg-soft)] px-2 py-1 rounded">{type.replace('_', ' ')}</span>
             </div>
             <div>
@@ -251,15 +259,17 @@ export default function NewRequestForm() {
           </div>
           {error && <p role="alert" className="text-sm text-red-500 bg-red-50 dark:bg-red-900/20 px-4 py-3 rounded-xl">{error}</p>}
           <div className="flex gap-3">
-            <button onClick={() => { setError(''); setStep(2); }} className="flex-1 py-3 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)] transition-colors font-medium text-sm">
-              ← Edit
+            <button onClick={() => { setError(''); setStep(2); }} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)] transition-colors font-medium text-sm">
+              <AccountIcon name="chevron" className="h-4 w-4 rotate-180" />
+              Edit
             </button>
             <button
               onClick={submit}
               disabled={submitting}
-              className="flex-1 btn-primary py-3 font-semibold disabled:opacity-50"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl btn-primary py-3 font-semibold disabled:opacity-50"
             >
-              {submitting ? 'Sending…' : 'Submit Request ✓'}
+              {submitting ? 'Sending…' : 'Submit request'}
+              {!submitting && <AccountIcon name="check" className="h-4 w-4" />}
             </button>
           </div>
         </div>

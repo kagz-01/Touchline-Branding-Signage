@@ -1,15 +1,25 @@
+import Link from 'next/link';
+import AccountIcon from './AccountIcon';
+import { AccountEmptyState, AccountPageHeader } from './AccountUI';
+
 export default function ProjectsView() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-[var(--text)]">Projects</h1>
-        <p className="text-sm text-[var(--text-muted)] mt-0.5">Track the progress of your active projects</p>
-      </div>
-      <div className="text-center py-16 rounded-2xl border border-dashed border-[var(--border)]">
-        <p className="text-4xl mb-3">🏗️</p>
-        <p className="text-sm font-medium text-[var(--text)]">No active projects</p>
-        <p className="text-xs text-[var(--text-muted)] mt-1">Projects will appear here once a request is approved by the Touchline team</p>
-      </div>
+    <div className="mx-auto max-w-4xl space-y-6">
+      <AccountPageHeader
+        title="Projects"
+        description="Follow project updates and keep related conversations and documents in one place."
+      />
+      <AccountEmptyState
+        icon="project"
+        title="Project tracking is not connected yet"
+        description="For updates on work in progress, open the related request conversation or contact the Touchline team."
+        action={(
+          <Link href="/client-dashboard/requests" className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold">
+            <AccountIcon name="request" className="h-4 w-4" />
+            View requests
+          </Link>
+        )}
+      />
     </div>
   );
 }

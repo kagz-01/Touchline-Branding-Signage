@@ -149,9 +149,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const isCustomerArea = pathname.startsWith('/account') || pathname.startsWith('/client-dashboard');
   const hidePublicChrome = isAdmin || isCustomerArea;
   const normalizedPathname = pathname.replace(/\/+$/, '') || '/';
-  const showFooter = normalizedPathname === '/'
-    || normalizedPathname === '/branding'
-    || normalizedPathname === '/signage';
+  const showFooter = normalizedPathname === '/';
 
   // JSON-LD LocalBusiness structured data for Google local search
   const jsonLd = brand

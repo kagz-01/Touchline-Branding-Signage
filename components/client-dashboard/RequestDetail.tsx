@@ -1,53 +1,90 @@
 'use client';
 
-import { useEffect, useState, useRef, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { z } from 'zod';
+import AccountIcon from './AccountIcon';
+import { AccountEmptyState, AccountPageHeader, AccountStatusBadge } from './AccountUI';
 
-type Message = {
-  id: string; sender_name: string; sender_role: 'client' | 'admin';
-  content: string; created_at: string;
-};
-type Request = {
-  id: string; type: string; title: string; description: string; status: string;
-  reference_number: string; priority: string; division: string; created_at: string;
-};
+const RequestSchema = z.object({
+  id: z.string(),
+  type: z.string(),
+  title: z.string(),
+  description: z.string(),
+  status: z.string(),
+  reference_number: z.string(),
+  priority: z.string(),
+  division: z.string(),
+  created_at: z.string(),
+});
 
-const statusColors: Record<string, string> = {
-  pending:   'text-amber-600 bg-amber-50 dark:bg-amber-900/20',
-  in_review: 'text-blue-600 bg-blue-50 dark:bg-blue-900/20',
-  approved:  'text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20',
-  rejected:  'text-red-600 bg-red-50 dark:bg-red-900/20',
-  completed: 'text-gray-600 bg-gray-50 dark:bg-gray-800',
-};
+const MessageSchema = z.object({
+  id: z.string(),
+  sender_name: z.string(),
+  sender_role: z.enum(['client', 'admin']),
+  content: z.string(),
+  created_at: z.string(),
+});
+
+const RequestResponseSchema = z.object({
+  request: RequestSchema.nullable(),
+  messages: z.array(MessageSchema),
+});
+
+type Request = z.infer<typeof RequestSchema>;
+type Message = z.infer<typeof MessageSchema>;
 
 export default function RequestDetail({ id }: { id: string }) {
-  const [request, setRequest]   = useState<Request | null>(null);
+  const searchParams = useSearchParams();
+  const requestedDivision = searchParams?.get('division');
+  const division = requestedDivision === 'branding' || requestedDivision === 'signage'
+    ? requestedDivision
+    : 'hub';
+  const [request, setRequest] = useState<Request | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
-  const [loading, setLoading]   = useState(true);
-  const [msg, setMsg]           = useState('');
-  const [sending, setSending]   = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [msg, setMsg] = useState('');
+  const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [sendStatus, setSendStatus] = useState<string | null>(null);
-  const bottomRef               = useRef<HTMLDivElement>(null);
+  const [attempt, setAttempt] = useState(0);
+  const bottomRef = useRef<HTMLDivElement>(null);
 
-  const load = () => {
-    fetch(`/api/client/requests/${id}`)
-      .then((r) => r.json())
-      .then(({ request: r, messages: m }) => {
-        if (r) setRequest(r);
-        if (m) setMessages(m);
-      })
-      .finally(() => setLoading(false));
-  };
-
-  useEffect(() => { load(); }, [id]);
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
-
-  // Poll for new messages every 15s
-  useEffect(() => {
-    const timer = setInterval(load, 15000);
-    return () => clearInterval(timer);
+  const load = useCallback(async (signal?: AbortSignal) => {
+    try {
+      const response = await fetch(`/api/client/requests/${id}`, { signal, cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error(response.status === 404 ? 'This request could not be found.' : 'We could not load this request.');
+      }
+      const body: unknown = await response.json();
+      const result = RequestResponseSchema.safeParse(body);
+      if (!result.success) throw new Error('The request service returned an invalid response.');
+      setRequest(result.data.request);
+      setMessages(result.data.messages);
+      setLoadError(null);
+    } catch (error) {
+      if (signal?.aborted || (error instanceof DOMException && error.name === 'AbortError')) return;
+      setLoadError(error instanceof Error ? error.message : 'We could not load this request.');
+    } finally {
+      if (!signal?.aborted) setLoading(false);
+    }
   }, [id]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void load(controller.signal);
+    const timer = setInterval(() => void load(controller.signal), 15000);
+    return () => {
+      clearInterval(timer);
+      controller.abort();
+    };
+  }, [attempt, load]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
 
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -65,13 +102,11 @@ export default function RequestDetail({ id }: { id: string }) {
         body: JSON.stringify({ content: messageToSend }),
       });
 
-      if (!response.ok) {
-        throw new Error('The message request failed.');
-      }
+      if (!response.ok) throw new Error('The message request failed.');
 
       setMsg((current) => current.trim() === messageToSend ? '' : current);
       setSendStatus('Message sent.');
-      load();
+      void load();
     } catch {
       setSendError('Your message was not sent. Check your connection and try again; your draft is still here.');
     } finally {
@@ -79,102 +114,119 @@ export default function RequestDetail({ id }: { id: string }) {
     }
   };
 
-  if (loading) return (
-    <div className="space-y-4">
-      {[...Array(3)].map((_, i) => <div key={i} className="h-20 rounded-2xl bg-[var(--surface)] animate-pulse" />)}
-    </div>
-  );
+  if (loading) {
+    return (
+      <div className="space-y-4" aria-label="Loading request" aria-live="polite">
+        {[0, 1, 2].map((row) => <div key={row} className="h-20 animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />)}
+      </div>
+    );
+  }
 
-  if (!request) return (
-    <div className="text-center py-16">
-      <p className="text-sm text-[var(--text-muted)]">Request not found.</p>
-      <Link href="/client-dashboard/requests" className="mt-4 btn-primary text-sm py-2 px-5 inline-block">Back to Requests</Link>
-    </div>
-  );
+  if (!request) {
+    return (
+      <div className="mx-auto max-w-3xl space-y-4">
+        {loadError && (
+          <div role="alert" className="flex flex-col gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-red-700 dark:text-red-300">{loadError}</p>
+            <button type="button" onClick={() => setAttempt((current) => current + 1)} className="min-h-10 self-start text-sm font-semibold text-red-700 underline dark:text-red-300 sm:self-auto">
+              Try again
+            </button>
+          </div>
+        )}
+        <AccountEmptyState
+          icon="request"
+          title="Request unavailable"
+          description="This request may have been removed or is temporarily unavailable."
+          action={(
+            <Link href={`/client-dashboard/requests?division=${division}`} className="btn-primary inline-flex min-h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold">
+              Back to requests
+            </Link>
+          )}
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      {/* Breadcrumb */}
-      <nav className="text-xs text-[var(--text-muted)] flex items-center gap-1.5">
-        <Link href="/client-dashboard" className="hover:text-[var(--accent-text)]">Dashboard</Link>
-        <span>/</span>
-        <Link href="/client-dashboard/requests" className="hover:text-[var(--accent-text)]">Requests</Link>
-        <span>/</span>
+    <div className="mx-auto max-w-3xl space-y-6">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+        <Link href={`/account?division=${division}`} className="min-h-8 inline-flex items-center hover:text-[var(--accent-text)]">My account</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={`/client-dashboard/requests?division=${division}`} className="min-h-8 inline-flex items-center hover:text-[var(--accent-text)]">Requests</Link>
+        <span aria-hidden="true">/</span>
         <span className="text-[var(--text)]">{request.reference_number}</span>
       </nav>
 
-      {/* Request details card */}
-      <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div>
-            <span className="text-xs font-mono text-[var(--text-muted)]">{request.reference_number}</span>
-            <h1 className="text-xl font-bold text-[var(--text)] mt-1">{request.title}</h1>
-          </div>
-          <span className={`self-start text-xs font-bold uppercase px-3 py-1 rounded-full ${statusColors[request.status] ?? ''}`}>
-            {request.status.replace('_', ' ')}
-          </span>
-        </div>
-        <p className="text-sm text-[var(--text)] whitespace-pre-wrap">{request.description}</p>
-        <div className="flex flex-wrap gap-4 pt-2 border-t border-[var(--border)]">
-          <div>
-            <p className="text-[10px] font-mono uppercase text-[var(--text-muted)]">Type</p>
-            <p className="text-sm capitalize text-[var(--text)]">{request.type.replace('_', ' ')}</p>
-          </div>
-          <div>
-            <p className="text-[10px] font-mono uppercase text-[var(--text-muted)]">Division</p>
-            <p className="text-sm capitalize text-[var(--text)]">{request.division}</p>
-          </div>
-          <div>
-            <p className="text-[10px] font-mono uppercase text-[var(--text-muted)]">Priority</p>
-            <p className="text-sm capitalize text-[var(--text)]">{request.priority}</p>
-          </div>
-          <div>
-            <p className="text-[10px] font-mono uppercase text-[var(--text-muted)]">Submitted</p>
-            <p className="text-sm text-[var(--text)]">{new Date(request.created_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
-          </div>
-        </div>
-      </div>
+      <AccountPageHeader
+        title={request.title}
+        description={`Request ${request.reference_number}`}
+        action={<AccountStatusBadge status={request.status} />}
+      />
 
-      {/* Messaging thread */}
-      <div className="rounded-2xl border border-[var(--border)] overflow-hidden flex flex-col">
-        <div className="px-4 py-3 border-b border-[var(--border)] bg-[var(--bg-soft)]">
-          <p className="text-sm font-semibold text-[var(--text)]">Conversation</p>
-          <p className="text-xs text-[var(--text-muted)]">Messages are visible to you and the Touchline team</p>
+      {loadError && (
+        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-red-700 dark:text-red-300">{loadError}</p>
+          <button type="button" onClick={() => setAttempt((current) => current + 1)} className="min-h-10 self-start text-sm font-semibold text-red-700 underline dark:text-red-300 sm:self-auto">
+            Try again
+          </button>
+        </div>
+      )}
+
+      <section className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5" aria-labelledby="request-details-heading">
+        <h2 id="request-details-heading" className="text-sm font-semibold text-[var(--text)]">Request details</h2>
+        <p className="whitespace-pre-wrap text-sm leading-6 text-[var(--text)]">{request.description}</p>
+        <dl className="grid grid-cols-2 gap-4 border-t border-[var(--border)] pt-4 sm:grid-cols-4">
+          {[
+            ['Type', request.type.replaceAll('_', ' ')],
+            ['Division', request.division],
+            ['Priority', request.priority],
+            ['Submitted', new Date(request.created_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' })],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">{label}</dt>
+              <dd className="mt-1 text-sm capitalize text-[var(--text)]">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]" aria-labelledby="conversation-heading">
+        <div className="border-b border-[var(--border)] bg-[var(--bg-soft)] px-4 py-3 sm:px-5">
+          <h2 id="conversation-heading" className="text-sm font-semibold text-[var(--text)]">Conversation</h2>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">Messages are visible to you and the Touchline team.</p>
         </div>
 
-        {/* Message list */}
-        <div className="flex-1 p-4 space-y-4 max-h-96 overflow-y-auto bg-[var(--bg)]">
+        <div className="max-h-96 space-y-4 overflow-y-auto bg-[var(--bg)] p-4" aria-live="polite">
           {messages.length === 0 && (
-            <div className="text-center py-8">
-              <p className="text-3xl mb-2">💬</p>
-              <p className="text-xs text-[var(--text-muted)]">No messages yet. Start the conversation below.</p>
+            <div className="py-8 text-center">
+              <AccountIcon name="message" className="mx-auto h-7 w-7 text-[var(--text-muted)]" />
+              <p className="mt-2 text-sm text-[var(--text-muted)]">No messages yet. Start the conversation below.</p>
             </div>
           )}
-          {messages.map((m) => {
-            const isClient = m.sender_role === 'client';
+          {messages.map((message) => {
+            const isClient = message.sender_role === 'client';
             return (
-              <div key={m.id} className={`flex ${isClient ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+              <div key={message.id} className={`flex ${isClient ? 'justify-end' : 'justify-start'}`}>
+                <article className={`max-w-[88%] rounded-2xl px-4 py-3 sm:max-w-[80%] ${
                   isClient
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] rounded-br-sm'
-                    : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] rounded-bl-sm'
+                    ? 'rounded-br-sm bg-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'rounded-bl-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]'
                 }`}>
                   {!isClient && (
-                    <p className="text-[10px] font-bold uppercase tracking-wider mb-1 opacity-70">{m.sender_name} · Touchline</p>
+                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wider opacity-70">{message.sender_name} · Touchline</p>
                   )}
-                  <p className="text-sm whitespace-pre-wrap">{m.content}</p>
-                  <p className={`text-[10px] mt-1.5 ${isClient ? 'text-[var(--accent-ink)]/70 text-right' : 'text-[var(--text-muted)]'}`}>
-                    {new Date(m.created_at).toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' })}
-                  </p>
-                </div>
+                  <p className="whitespace-pre-wrap text-sm leading-6">{message.content}</p>
+                  <time dateTime={message.created_at} className={`mt-1.5 block text-[10px] ${isClient ? 'text-right text-[var(--accent-ink)]/70' : 'text-[var(--text-muted)]'}`}>
+                    {new Date(message.created_at).toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' })}
+                  </time>
+                </article>
               </div>
             );
           })}
           <div ref={bottomRef} />
         </div>
 
-        {/* Message input */}
-        <form onSubmit={send} className="p-3 border-t border-[var(--border)] bg-[var(--bg-soft)] flex gap-2">
+        <form onSubmit={send} className="flex gap-2 border-t border-[var(--border)] bg-[var(--bg-soft)] p-3 sm:p-4">
           <label htmlFor="request-message" className="sr-only">Message to Touchline</label>
           <input
             id="request-message"
@@ -187,30 +239,26 @@ export default function RequestDetail({ id }: { id: string }) {
             }}
             disabled={sending}
             autoComplete="off"
-            placeholder="Type your message…"
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-focus)] transition-colors disabled:cursor-wait disabled:opacity-70"
+            placeholder="Type your message"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] disabled:cursor-wait disabled:opacity-70"
           />
           <button
             type="submit"
             aria-label={sending ? 'Sending message' : 'Send message'}
             disabled={sending || !msg.trim()}
-            className="btn-primary px-4 py-2.5 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+            className="btn-primary inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
           >
-            <span aria-hidden="true">{sending ? '…' : '↑'}</span>
+            <AccountIcon name="send" className="h-4 w-4" />
+            <span className="sr-only sm:not-sr-only">{sending ? 'Sending' : 'Send'}</span>
           </button>
         </form>
         {sendError && (
-          <p role="alert" className="border-t border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">
-            {sendError}
-          </p>
+          <p role="alert" className="border-t border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">{sendError}</p>
         )}
         {sendStatus && (
-          <p role="status" className="border-t border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
-            {sendStatus}
-          </p>
+          <p role="status" className="border-t border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">{sendStatus}</p>
         )}
-      </div>
+      </section>
     </div>
   );
 }
-

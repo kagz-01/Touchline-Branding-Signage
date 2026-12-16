@@ -26,7 +26,7 @@ export default async function AccountProfilePage({
   }
 
   return (
-    <ClientDashboardShell session={session} returnHref={getBrandBaseUrl(division, host)}>
+    <ClientDashboardShell session={session} division={division} returnHref={getBrandBaseUrl(division, host)}>
       <ProfileSettings
         user={{
           name: session.user.name ?? null,

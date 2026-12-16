@@ -26,7 +26,7 @@ export default async function AccountPage({
   }
 
   return (
-    <ClientDashboardShell session={session} returnHref={getBrandBaseUrl(division, host)}>
+    <ClientDashboardShell session={session} division={division} returnHref={getBrandBaseUrl(division, host)}>
       <AccountHome
         user={{
           name: session.user.name ?? null,

@@ -83,8 +83,8 @@ conversion improvements until tested with users.
 
 - [X] State why contact details are requested and link the quote form to the
   privacy policy.
-- [ ] Confirm the 12-month enquiry-retention statement covers TouchDesk and
-  the website's admin records; update the disclosure if needed.
+- [X] Confirm the 12-month enquiry-retention period covers TouchDesk and the
+  website admin queue, and disclose both systems in the policy.
 
 ## Validation for implementation items
 

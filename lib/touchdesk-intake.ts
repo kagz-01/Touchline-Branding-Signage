@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 export type TouchDeskRequestSource = 'website' | 'client_portal';
 
 export interface TouchDeskRequestPayload {
@@ -26,6 +28,32 @@ export class TouchDeskIntakeError extends Error {
 
 const DEFAULT_ENDPOINT = 'https://desk.touchlineltd.co.ke/api/public/request';
 const REQUEST_TIMEOUT_MS = 10_000;
+
+const CustomerPortalResponseSchema = z.object({
+  requests: z.array(z.object({
+    id: z.string().uuid(),
+    referenceNumber: z.string(),
+    title: z.string(),
+    description: z.string(),
+    quantity: z.string(),
+    division: z.enum(['branding', 'signage']),
+    status: z.string(),
+    createdAt: z.string(),
+    quoteId: z.string(),
+  })),
+  quotes: z.array(z.object({
+    id: z.string().min(1).max(100),
+    number: z.string(),
+    title: z.string(),
+    division: z.enum(['branding', 'signage']),
+    status: z.enum(['approved', 'sent', 'viewed', 'accepted']),
+    validUntil: z.string(),
+    updatedAt: z.string(),
+    sharePath: z.string().regex(/^\/d\/[0-9a-f]{36}$/).nullable(),
+  })),
+});
+
+export type TouchDeskCustomerPortal = z.infer<typeof CustomerPortalResponseSchema>;
 
 function getIntakeConfig() {
   const token = process.env.TOUCHDESK_PUBLIC_REQUEST_TOKEN?.trim();
@@ -115,6 +143,61 @@ export async function sendRequestToTouchDesk(
   } catch (error) {
     if (error instanceof TouchDeskIntakeError) throw error;
     throw new TouchDeskIntakeError('Could not reach TouchDesk. Please try again.', 502);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export async function getTouchDeskCustomerPortal(
+  email: string,
+): Promise<TouchDeskCustomerPortal> {
+  const { endpoint, token } = getIntakeConfig();
+  const portalToken = process.env.TOUCHDESK_CUSTOMER_PORTAL_TOKEN?.trim();
+  if (!portalToken) {
+    throw new TouchDeskIntakeError('TouchDesk customer tracking is not configured.', 503);
+  }
+
+  const portalEndpoint = new URL('/api/public/customer-portal', endpoint.origin);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(portalEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-touchline-token': token,
+        'x-touchline-portal-token': portalToken,
+      },
+      body: JSON.stringify({ email }),
+      signal: controller.signal,
+      cache: 'no-store',
+      redirect: 'error',
+    });
+
+    if (!response.ok) {
+      throw new TouchDeskIntakeError(
+        'TouchDesk customer tracking is temporarily unavailable.',
+        response.status === 503 ? 503 : 502,
+      );
+    }
+
+    const result: unknown = await response.json().catch(() => null);
+    const parsed = CustomerPortalResponseSchema.safeParse(result);
+    if (!parsed.success) {
+      throw new TouchDeskIntakeError(
+        'TouchDesk returned an invalid customer tracking response.',
+        502,
+      );
+    }
+
+    return parsed.data;
+  } catch (error) {
+    if (error instanceof TouchDeskIntakeError) throw error;
+    throw new TouchDeskIntakeError(
+      'Could not load live customer tracking from TouchDesk.',
+      502,
+    );
   } finally {
     clearTimeout(timeout);
   }

@@ -12,12 +12,13 @@ export default async function ClientDashboardLayout({ children }: { children: Re
   const session = await getServerSession(authOptions);
   const hostHeaders = headers();
   const host = hostHeaders.get('x-forwarded-host') || hostHeaders.get('host') || '';
+  const division = getBrandFromHeaders();
   if (!session?.user?.email) {
-    redirect(`/account/login?division=${getBrandFromHeaders()}`);
+    redirect(`/account/login?division=${division}`);
   }
 
   return (
-    <ClientDashboardShell session={session} returnHref={getBrandBaseUrl(getBrandFromHeaders(), host)}>
+    <ClientDashboardShell session={session} division={division} returnHref={getBrandBaseUrl(division, host)}>
       {children}
     </ClientDashboardShell>
   );

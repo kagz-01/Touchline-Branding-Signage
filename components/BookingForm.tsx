@@ -82,6 +82,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
 
   const [step, setStep] = useState<Step>(1);
   const [status, setStatus] = useState<Status>('idle');
+  const [submittedRequestId, setSubmittedRequestId] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [direction, setDirection] = useState<'forward' | 'back'>('forward');
   const formRef = useRef<HTMLFormElement>(null);
@@ -297,6 +298,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
       if (isBrandingDeliveryQuote) {
         trackHciEvent({ name: 'branding_delivery_quote_submitted' });
       }
+      setSubmittedRequestId(requestId);
       setStatus('sent');
     } catch (err) {
       setStatus('error');
@@ -311,7 +313,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
   }
 
   if (status === 'sent') {
-    return <SuccessState brand={activeBrand} formData={formData} />;
+    return <SuccessState brand={activeBrand} formData={formData} requestId={submittedRequestId} />;
   }
 
   return (
@@ -835,7 +837,15 @@ function DetailsStep({ formData, updateField }: { formData: Record<string, strin
 /* Success State                                                        */
 /* ------------------------------------------------------------------ */
 
-function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Record<string, string> }) {
+function SuccessState({
+  brand,
+  formData,
+  requestId,
+}: {
+  brand: BrandConfig;
+  formData: Record<string, string>;
+  requestId: string;
+}) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const whatsappMessage = buildWhatsAppMessage(
     `I submitted a quote request.\n\nService: ${formData.service}\nQuantity: ${formData.quantity || 'Not specified'}\nLocation: ${formData.location || 'Not specified'}\n\nPlease advise me on the next steps.`,
@@ -929,9 +939,24 @@ function SuccessState({ brand, formData }: { brand: BrandConfig; formData: Recor
       <div className="glass-subtle rounded-[var(--radius-md)] p-4 inline-flex flex-col sm:flex-row items-center gap-3 mb-8">
         <span className="text-mono-label text-[9px] uppercase tracking-wider text-[var(--accent-text)]">TouchDesk Reference</span>
         <span className="font-mono text-sm font-semibold text-[var(--text)]">
-          TD-{brand.id === 'signage' ? 'TSG' : 'TBR'}-{Date.now().toString(36).toUpperCase()}
+          TD-{requestId.slice(0, 8).toUpperCase()}
         </span>
       </div>
+
+      {formData.email?.trim() && (
+        <div className="glass rounded-[var(--radius-lg)] p-6 text-left mb-8">
+          <h3 className="text-lg font-semibold text-[var(--text)]">Keep this request easy to track</h3>
+          <p className="mt-2 text-sm text-[var(--text-muted)]">
+            Create a free Touchline account with {formData.email.trim()} to see this request and any linked quotation alongside your other updates. Your team will still contact you as usual, and no account is needed to continue.
+          </p>
+          <Link
+            href={`/account/register?division=${brand.id}#email=${encodeURIComponent(formData.email.trim())}`}
+            className="btn-primary mt-4 inline-flex min-h-11 items-center justify-center rounded-full px-5"
+          >
+            Create a free account
+          </Link>
+        </div>
+      )}
 
       {/* Actions */}
       <div className="flex flex-wrap justify-center gap-4">

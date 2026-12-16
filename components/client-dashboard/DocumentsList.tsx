@@ -1,127 +1,220 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { z } from 'zod';
+import AccountIcon, { type AccountIconName } from './AccountIcon';
+import { AccountEmptyState, AccountPageHeader, AccountStatusBadge } from './AccountUI';
+import { useTouchDeskActivity } from './useTouchDeskActivity';
 
-type Doc = {
-  id: string; type: string; title: string; status: string;
-  amount?: number; issued_at: string; reference_number: string; file_url?: string; due_date?: string;
-};
+const DocumentsResponseSchema = z.object({
+  documents: z.array(z.object({
+    id: z.string(),
+    type: z.string(),
+    title: z.string(),
+    status: z.string(),
+    amount: z.number().nullable().optional(),
+    issued_at: z.string(),
+    reference_number: z.string(),
+    file_url: z.string().url().nullable().optional(),
+    due_date: z.string().nullable().optional(),
+  })),
+});
 
-const statusColors: Record<string, string> = {
-  draft:    'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
-  sent:     'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-  viewed:   'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
-  paid:     'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',
-  overdue:  'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
-};
+type Doc = z.infer<typeof DocumentsResponseSchema>['documents'][number];
 
-const typeIcons: Record<string, string> = {
-  invoice: '🧾', delivery_note: '📦', quotation: '💼', receipt: '✅', other: '📄',
-};
+const FILTERS = [
+  { value: 'all', label: 'All documents' },
+  { value: 'invoice', label: 'Invoices' },
+  { value: 'quotation', label: 'Quotations' },
+  { value: 'delivery_note', label: 'Delivery notes' },
+  { value: 'receipt', label: 'Receipts' },
+] as const;
 
-const FILTERS = ['all', 'invoice', 'quotation', 'delivery_note', 'receipt'];
+function documentIcon(type: string): AccountIconName {
+  if (type === 'invoice') return 'invoice';
+  if (type === 'delivery_note') return 'delivery';
+  if (type === 'quotation') return 'quote';
+  return 'document';
+}
+
+function formatDate(value: string) {
+  return new Date(value).toLocaleDateString('en-KE', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
 
 export default function DocumentsList() {
-  const [documents, setDocs] = useState<Doc[]>([]);
+  const [documents, setDocuments] = useState<Doc[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter]   = useState('all');
+  const [error, setError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]['value']>('all');
+  const [attempt, setAttempt] = useState(0);
+  const {
+    quotes: touchDeskQuotes,
+    loading: touchDeskLoading,
+    error: touchDeskError,
+    retry: retryTouchDesk,
+  } = useTouchDeskActivity();
+
+  const loadDocuments = useCallback(async (signal: AbortSignal) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch('/api/client/documents', { signal, cache: 'no-store' });
+      if (!response.ok) throw new Error('We could not load your documents.');
+      const body: unknown = await response.json();
+      const result = DocumentsResponseSchema.safeParse(body);
+      if (!result.success) throw new Error('The document service returned an invalid response.');
+      setDocuments(result.data.documents);
+    } catch (loadError) {
+      if (loadError instanceof DOMException && loadError.name === 'AbortError') return;
+      setError(loadError instanceof Error ? loadError.message : 'We could not load your documents.');
+    } finally {
+      if (!signal.aborted) setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    setLoading(true);
-    fetch('/api/client/documents')
-      .then((r) => r.json())
-      .then(({ documents: d }) => {
-        const filtered = filter === 'all' ? d : d?.filter((x: Doc) => x.type === filter);
-        setDocs(filtered ?? []);
-      })
-      .finally(() => setLoading(false));
-  }, [filter]);
+    const controller = new AbortController();
+    void loadDocuments(controller.signal);
+    return () => controller.abort();
+  }, [attempt, loadDocuments]);
+
+  const filteredDocuments = filter === 'all'
+    ? documents
+    : documents.filter((document) => document.type === filter);
+  const listedNumbers = new Set(documents.map((document) => document.reference_number.toLowerCase()));
+  const liveQuotes = touchDeskQuotes.filter((quote) => (
+    (filter === 'all' || filter === 'quotation')
+    && !listedNumbers.has(quote.number.toLowerCase())
+  ));
+  const hasDocuments = filteredDocuments.length > 0 || liveQuotes.length > 0;
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-[var(--text)]">Documents</h1>
-        <p className="text-sm text-[var(--text-muted)] mt-0.5">Invoices, delivery notes & quotations from Touchline</p>
-      </div>
+      <AccountPageHeader
+        title="Documents"
+        description="Find quotations, invoices, receipts and delivery notes shared with your account."
+      />
 
-      {/* Filter tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-        {FILTERS.map((f) => (
-          <button key={f} onClick={() => setFilter(f)}
-            className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wide transition-all ${
-              filter === f
-                ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                : 'bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--accent)]'
-            }`}>
-            {f.replace('_', ' ')}
+      <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter documents">
+        {FILTERS.map((item) => (
+          <button
+            key={item.value}
+            type="button"
+            aria-pressed={filter === item.value}
+            onClick={() => setFilter(item.value)}
+            className={`min-h-10 shrink-0 rounded-full border px-4 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-focus)] ${
+              filter === item.value
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)]'
+            }`}
+          >
+            {item.label}
           </button>
         ))}
       </div>
 
-      {loading && (
-        <div className="space-y-3">
-          {[...Array(4)].map((_, i) => <div key={i} className="h-20 rounded-2xl bg-[var(--surface)] animate-pulse" />)}
+      {error && (
+        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
+          <button type="button" onClick={() => setAttempt((current) => current + 1)} className="min-h-10 self-start text-sm font-semibold text-red-700 underline dark:text-red-300 sm:self-auto">
+            Try again
+          </button>
         </div>
       )}
 
-      {!loading && documents.length === 0 && (
-        <div className="text-center py-16 rounded-2xl border border-dashed border-[var(--border)]">
-          <p className="text-4xl mb-3">📂</p>
-          <p className="text-sm font-medium text-[var(--text)]">No documents yet</p>
-          <p className="text-xs text-[var(--text-muted)] mt-1">Documents shared by Touchline will appear here</p>
+      {touchDeskError && (
+        <div role="status" className="flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-[var(--text)]">{touchDeskError}</p>
+          <button type="button" onClick={retryTouchDesk} className="min-h-10 self-start text-sm font-semibold text-[var(--accent-text)] underline sm:self-auto">
+            Retry live updates
+          </button>
         </div>
       )}
 
-      {!loading && documents.length > 0 && (
-        <div className="rounded-2xl border border-[var(--border)] overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--bg-soft)]">
-                <th className="text-left px-5 py-3.5 text-xs font-mono uppercase text-[var(--text-muted)]">Document</th>
-                <th className="text-left px-5 py-3.5 text-xs font-mono uppercase text-[var(--text-muted)] hidden sm:table-cell">Date</th>
-                <th className="text-left px-5 py-3.5 text-xs font-mono uppercase text-[var(--text-muted)]">Status</th>
-                <th className="text-right px-5 py-3.5 text-xs font-mono uppercase text-[var(--text-muted)]">Amount</th>
-                <th className="px-5 py-3.5"></th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border)]">
-              {documents.map((d) => (
-                <tr key={d.id} className="bg-[var(--surface)] hover:bg-[var(--bg-soft)] transition-colors">
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-3">
-                      <span className="text-xl">{typeIcons[d.type] ?? '📄'}</span>
-                      <div>
-                        <p className="font-medium text-[var(--text)]">{d.title}</p>
-                        <p className="text-xs text-[var(--text-muted)] font-mono">{d.reference_number}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-5 py-4 text-[var(--text-muted)] hidden sm:table-cell">
-                    {new Date(d.issued_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' })}
-                  </td>
-                  <td className="px-5 py-4">
-                    <span className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${statusColors[d.status] ?? ''}`}>{d.status}</span>
-                  </td>
-                  <td className="px-5 py-4 text-right font-mono text-[var(--text)]">
-                    {d.amount ? `KES ${d.amount.toLocaleString()}` : '—'}
-                  </td>
-                  <td className="px-5 py-4">
-                    {d.file_url ? (
-                      <a href={d.file_url} target="_blank" rel="noopener noreferrer"
-                        className="text-xs text-[var(--accent-text)] hover:underline font-semibold">
-                        Download
-                      </a>
-                    ) : (
-                      <span className="text-xs text-[var(--text-muted)]">—</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {(loading || touchDeskLoading) && (
+        <div className="space-y-3" aria-label="Loading documents" aria-live="polite">
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="h-20 animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+          ))}
         </div>
+      )}
+
+      {!loading && !touchDeskLoading && hasDocuments && (
+        <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+          <ul className="divide-y divide-[var(--border)]">
+            {filteredDocuments.map((document) => (
+              <li key={document.id} className="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                  <AccountIcon name={documentIcon(document.type)} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-[var(--text)]">{document.title}</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    {document.reference_number} · {formatDate(document.issued_at)}
+                    {document.due_date ? ` · Due ${formatDate(document.due_date)}` : ''}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+                  <AccountStatusBadge status={document.status} />
+                  <span className="min-w-24 text-right text-sm font-semibold tabular-nums text-[var(--text)]">
+                    {document.amount != null ? `KES ${document.amount.toLocaleString('en-KE')}` : '—'}
+                  </span>
+                  {document.file_url ? (
+                    <a
+                      href={document.file_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] px-3 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                    >
+                      <AccountIcon name="download" className="h-4 w-4" />
+                      Open
+                    </a>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+
+            {liveQuotes.map((quote) => (
+              <li key={quote.id} className="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                  <AccountIcon name="quote" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-[var(--text)]">{quote.title || 'Quotation'}</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{quote.number} · {quote.division} · TouchDesk</p>
+                </div>
+                <div className="flex items-center justify-between gap-3 sm:justify-end">
+                  <AccountStatusBadge status={quote.status} />
+                  {quote.sharePath ? (
+                    <a
+                      href={`https://desk.touchlineltd.co.ke${quote.sharePath}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                    >
+                      Open quotation
+                    </a>
+                  ) : (
+                    <span className="text-xs text-[var(--text-muted)]">No active link</span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {!loading && !touchDeskLoading && !hasDocuments && (
+        <AccountEmptyState
+          icon="document"
+          title={filter === 'all' ? 'No documents yet' : `No ${FILTERS.find((item) => item.value === filter)?.label.toLowerCase()} yet`}
+          description="Documents shared by Touchline will appear here. Guest document links continue to work without signing in."
+        />
       )}
     </div>
   );
 }
-

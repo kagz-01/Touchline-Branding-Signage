@@ -1,74 +1,118 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { z } from 'zod';
+import AccountIcon from './AccountIcon';
+import { AccountEmptyState, AccountPageHeader, AccountStatusBadge } from './AccountUI';
 
-type Request = {
-  id: string; title: string; reference_number: string; type: string;
-  status: string; unread?: number;
-};
+const RequestsResponseSchema = z.object({
+  requests: z.array(z.object({
+    id: z.string(),
+    title: z.string(),
+    reference_number: z.string(),
+    type: z.string(),
+    status: z.string(),
+  })),
+});
 
-type Message = {
-  id: string; request_id: string; sender_name: string; sender_role: string;
-  content: string; created_at: string;
-};
+type Request = z.infer<typeof RequestsResponseSchema>['requests'][number];
 
 export default function MessagesInbox() {
+  const searchParams = useSearchParams();
+  const requestedDivision = searchParams?.get('division');
+  const division = requestedDivision === 'branding' || requestedDivision === 'signage'
+    ? requestedDivision
+    : 'hub';
   const [requests, setRequests] = useState<Request[]>([]);
-  const [loading, setLoading]   = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  const loadRequests = useCallback(async (signal: AbortSignal) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch('/api/client/requests', { signal, cache: 'no-store' });
+      if (!response.ok) throw new Error('We could not load your conversations.');
+      const body: unknown = await response.json();
+      const result = RequestsResponseSchema.safeParse(body);
+      if (!result.success) throw new Error('The conversation service returned an invalid response.');
+      setRequests(result.data.requests);
+    } catch (loadError) {
+      if (loadError instanceof DOMException && loadError.name === 'AbortError') return;
+      setError(loadError instanceof Error ? loadError.message : 'We could not load your conversations.');
+    } finally {
+      if (!signal.aborted) setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    fetch('/api/client/requests')
-      .then((r) => r.json())
-      .then(({ requests: data }) => setRequests(data ?? []))
-      .finally(() => setLoading(false));
-  }, []);
+    const controller = new AbortController();
+    void loadRequests(controller.signal);
+    return () => controller.abort();
+  }, [attempt, loadRequests]);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-[var(--text)]">Messages</h1>
-        <p className="text-sm text-[var(--text-muted)] mt-0.5">Your conversations with the Touchline team</p>
-      </div>
+      <AccountPageHeader
+        title="Messages"
+        description="Open a request to read or reply to its conversation with the Touchline team."
+      />
 
-      {loading && (
-        <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="h-20 rounded-2xl bg-[var(--surface)] animate-pulse" />)}
+      {error && (
+        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
+          <button type="button" onClick={() => setAttempt((current) => current + 1)} className="min-h-10 self-start text-sm font-semibold text-red-700 underline dark:text-red-300 sm:self-auto">
+            Try again
+          </button>
         </div>
       )}
 
-      {!loading && requests.length === 0 && (
-        <div className="text-center py-16 rounded-2xl border border-dashed border-[var(--border)]">
-          <p className="text-4xl mb-3">💬</p>
-          <p className="text-sm font-medium text-[var(--text)]">No conversations yet</p>
-          <p className="text-xs text-[var(--text-muted)] mt-1 mb-5">Create a request to start a conversation</p>
-          <Link href="/client-dashboard/requests/new" className="btn-primary text-sm py-2.5 px-6">New Request</Link>
-        </div>
-      )}
-
-      {!loading && requests.length > 0 && (
-        <div className="space-y-2">
-          {requests.map((r) => (
-            <Link key={r.id} href={`/client-dashboard/requests/${r.id}`}
-              className="flex items-center justify-between p-4 md:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent-text)] text-lg shrink-0">💬</span>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[var(--text)] truncate">{r.title}</p>
-                  <p className="text-xs text-[var(--text-muted)] font-mono">{r.reference_number}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0 ml-2">
-                <span className="text-xs capitalize text-[var(--text-muted)]">{r.status.replace('_', ' ')}</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-[var(--text-muted)] group-hover:translate-x-0.5 transition-transform">
-                  <path d="M9 18l6-6-6-6" />
-                </svg>
-              </div>
-            </Link>
+      {loading ? (
+        <div className="space-y-3" aria-label="Loading conversations" aria-live="polite">
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="h-20 animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
           ))}
         </div>
+      ) : requests.length > 0 ? (
+        <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+          <ul className="divide-y divide-[var(--border)]">
+            {requests.map((request) => (
+              <li key={request.id}>
+                <Link
+                  href={`/client-dashboard/requests/${request.id}?division=${division}`}
+                  className="flex min-h-20 items-center gap-4 px-4 py-4 transition-colors hover:bg-[var(--bg-soft)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-focus)] sm:px-5"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                    <AccountIcon name="message" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-[var(--text)]">{request.title}</span>
+                    <span className="mt-1 block text-xs text-[var(--text-muted)]">{request.reference_number} · {request.type.replaceAll('_', ' ')}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    <AccountStatusBadge status={request.status} />
+                    <AccountIcon name="chevron" className="hidden h-4 w-4 text-[var(--text-muted)] sm:block" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <AccountEmptyState
+          icon="message"
+          title="No conversations yet"
+          description="Messages are attached to a request so the project details and replies stay together."
+          action={(
+            <Link href={`/client-dashboard/requests/new?type=quote&division=${division}`} className="btn-primary inline-flex min-h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold">
+              Start a request
+            </Link>
+          )}
+        />
       )}
     </div>
   );
 }
-

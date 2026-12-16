@@ -3,8 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
+import { useEffect, useState } from 'react';
 import type { Session } from 'next-auth';
+import type { BrandId } from '@/lib/brand';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import AccountIcon from './AccountIcon';
 
 const NAV = [
   {
@@ -81,16 +84,31 @@ const NAV = [
   },
 ];
 
-function NavLink({ item, collapsed }: { item: typeof NAV[0]; collapsed?: boolean }) {
-  const pathname = usePathname();
-  // exact match for overview, startsWith for others
-  const isActive = item.href === '/account'
+function navHref(href: string, division: BrandId) {
+  return `${href}${href.includes('?') ? '&' : '?'}division=${division}`;
+}
+
+function isNavActive(pathname: string | null, item: typeof NAV[0]) {
+  return item.href === '/account'
     ? pathname === '/account'
     : Boolean(pathname?.startsWith(item.href));
+}
+
+function NavLink({
+  item,
+  division,
+  collapsed,
+}: {
+  item: typeof NAV[0];
+  division: BrandId;
+  collapsed?: boolean;
+}) {
+  const pathname = usePathname();
+  const isActive = isNavActive(pathname, item);
 
   return (
     <Link
-      href={item.href}
+      href={navHref(item.href, division)}
       className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
         isActive
           ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm'
@@ -111,10 +129,12 @@ export default function ClientDashboardShell({
   children,
   session,
   returnHref = '/',
+  division = 'hub',
 }: {
   children: React.ReactNode;
   session: Session;
   returnHref?: string;
+  division?: BrandId;
 }) {
   const user = session.user;
 
@@ -133,7 +153,7 @@ export default function ClientDashboardShell({
         {/* Nav */}
         <nav className="flex-1 px-3 py-4 space-y-1" aria-label="Client dashboard">
           {NAV.map((item) => (
-            <NavLink key={item.id} item={item} />
+            <NavLink key={item.id} item={item} division={division} />
           ))}
         </nav>
 
@@ -170,11 +190,10 @@ export default function ClientDashboardShell({
           <span className="text-sm font-semibold text-[var(--text)]">My Account</span>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <button onClick={() => signOut({ callbackUrl: returnHref })} className="text-xs text-[var(--text-muted)]">Sign out</button>
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-8 pb-24 md:pb-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 pb-28 md:p-8 md:pb-10">
           {children}
         </main>
 
@@ -182,9 +201,10 @@ export default function ClientDashboardShell({
         <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] pb-safe"
           style={{ background: 'color-mix(in srgb, var(--bg-soft) 92%, transparent)', backdropFilter: 'blur(20px)' }}>
           <div className="grid grid-cols-5">
-            {NAV.slice(0, 5).map((item) => {
-              return <MobileNavItem key={item.id} item={item} />;
-            })}
+            {NAV.filter((item) => ['overview', 'requests', 'documents', 'messages'].includes(item.id)).map((item) => (
+              <MobileNavItem key={item.id} item={item} division={division} />
+            ))}
+            <MobileMoreItem division={division} returnHref={returnHref} />
           </div>
         </nav>
       </div>
@@ -192,26 +212,86 @@ export default function ClientDashboardShell({
   );
 }
 
-function MobileNavItem({ item }: { item: typeof NAV[0] }) {
+function MobileNavItem({ item, division }: { item: typeof NAV[0]; division: BrandId }) {
   const pathname = usePathname();
-  const isActive = item.href === '/account'
-    ? pathname === '/account'
-    : Boolean(pathname?.startsWith(item.href));
+  const isActive = isNavActive(pathname, item);
 
   return (
     <Link
-      href={item.href}
-      className={`relative flex flex-col items-center gap-1 py-3 text-[10px] font-medium uppercase tracking-wide transition-all active:scale-95 ${
+      href={navHref(item.href, division)}
+      className={`relative flex min-h-14 flex-col items-center justify-center gap-1 py-2 text-[10px] font-medium uppercase tracking-wide transition-colors ${
         isActive ? 'text-[var(--accent-text)]' : 'text-[var(--text-muted)]'
       }`}
+      aria-current={isActive ? 'page' : undefined}
     >
       {isActive && (
-        <span className="absolute top-1.5 inset-x-2 h-8 rounded-full"
+        <span className="absolute inset-x-2 top-1 h-8 rounded-full"
           style={{ background: 'color-mix(in srgb, var(--accent) 12%, transparent)' }} />
       )}
       <span className="relative z-10">{item.icon}</span>
       <span className="relative z-10">{item.label}</span>
     </Link>
+  );
+}
+
+function MobileMoreItem({ division, returnHref }: { division: BrandId; returnHref: string }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const moreItems = NAV.filter((item) => ['projects', 'support', 'profile'].includes(item.id));
+  const isActive = moreItems.some((item) => isNavActive(pathname, item));
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  return (
+    <div className="relative">
+      <div id="mobile-account-more" hidden={!open} className="absolute bottom-full right-2 mb-2 w-56 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-xl">
+          {moreItems.map((item) => {
+            const active = isNavActive(pathname, item);
+            return (
+              <Link
+                key={item.id}
+                href={navHref(item.href, division)}
+                onClick={() => setOpen(false)}
+                aria-current={active ? 'page' : undefined}
+                className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
+                  active ? 'bg-[var(--accent)]/10 text-[var(--accent-text)]' : 'text-[var(--text)] hover:bg-[var(--bg-soft)]'
+                }`}
+              >
+                {item.icon}
+                {item.label}
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => signOut({ callbackUrl: returnHref })}
+            className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-xl border-t border-[var(--border)] px-3 pt-2 text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--bg-soft)] hover:text-[var(--text)]"
+          >
+            <AccountIcon name="signout" className="h-5 w-5" />
+            Sign out
+          </button>
+      </div>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-account-more"
+        aria-haspopup="true"
+        aria-label={open ? 'Close more account links' : 'Open more account links'}
+        onClick={() => setOpen((current) => !current)}
+        className={`relative flex min-h-14 w-full flex-col items-center justify-center gap-1 py-2 text-[10px] font-medium uppercase tracking-wide transition-colors ${
+          isActive || open ? 'text-[var(--accent-text)]' : 'text-[var(--text-muted)]'
+        }`}
+      >
+        {(isActive || open) && (
+          <span className="absolute inset-x-2 top-1 h-8 rounded-full"
+            style={{ background: 'color-mix(in srgb, var(--accent) 12%, transparent)' }} />
+        )}
+        <span className="relative z-10"><AccountIcon name="menu" /></span>
+        <span className="relative z-10">More</span>
+      </button>
+    </div>
   );
 }
 

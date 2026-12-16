@@ -1,128 +1,310 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { z } from 'zod';
+import AccountIcon from './AccountIcon';
+import { AccountEmptyState, AccountPageHeader, AccountStatusBadge } from './AccountUI';
+import { useTouchDeskActivity } from './useTouchDeskActivity';
 
 type Request = {
-  id: string; type: string; title: string; description: string;
-  status: string; division: string; reference_number: string; priority: string; created_at: string;
+  id: string;
+  type: string;
+  title: string;
+  description: string;
+  status: string;
+  division: string;
+  reference_number: string;
+  priority: string;
+  created_at: string;
 };
 
-const statusColors: Record<string, string> = {
-  pending:   'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
-  in_review: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-  approved:  'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',
-  rejected:  'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
-  completed: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
-};
+const RequestsResponseSchema = z.object({
+  requests: z.array(z.object({
+    id: z.string(),
+    type: z.string(),
+    title: z.string(),
+    description: z.string(),
+    status: z.string(),
+    division: z.string(),
+    reference_number: z.string(),
+    priority: z.string(),
+    created_at: z.string(),
+  })),
+});
 
-const typeIcons: Record<string, string> = {
-  quote: '💼', invoice: '🧾', delivery_note: '📦', general: '📋',
-};
+const FILTERS = [
+  { value: 'all', label: 'All activity' },
+  { value: 'awaiting', label: 'Needs review' },
+  { value: 'in_progress', label: 'In progress' },
+  { value: 'quoted', label: 'Quoted' },
+  { value: 'closed', label: 'Closed' },
+] as const;
 
-const FILTERS = ['all', 'pending', 'in_review', 'approved', 'completed'];
+function matchesFilter(status: string, filter: string) {
+  if (filter === 'all') return true;
+  if (filter === 'awaiting') return ['pending', 'new'].includes(status);
+  if (filter === 'in_progress') return ['in_review', 'contacted'].includes(status);
+  if (filter === 'quoted') return ['approved', 'quoted'].includes(status);
+  return ['completed', 'closed', 'rejected'].includes(status);
+}
+
+function requestIcon(type: string) {
+  if (type === 'invoice') return 'invoice';
+  if (type === 'delivery_note') return 'delivery';
+  if (type === 'quote') return 'quote';
+  return 'request';
+}
+
+function formatDate(value: string) {
+  return new Date(value).toLocaleDateString('en-KE', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
 
 export default function RequestsList() {
   const searchParams = useSearchParams();
+  const requestedDivision = searchParams?.get('division');
+  const division = requestedDivision === 'branding' || requestedDivision === 'signage'
+    ? requestedDivision
+    : 'hub';
   const [requests, setRequests] = useState<Request[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState('all');
+  const [error, setError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]['value']>('all');
+  const [attempt, setAttempt] = useState(0);
+  const {
+    requests: touchDeskRequests,
+    quotes: touchDeskQuotes,
+    loading: touchDeskLoading,
+    error: touchDeskError,
+    retry: retryTouchDesk,
+  } = useTouchDeskActivity();
+
+  const loadRequests = useCallback(async (signal: AbortSignal) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch('/api/client/requests', { signal, cache: 'no-store' });
+      if (!response.ok) throw new Error('We could not load your requests.');
+      const body: unknown = await response.json();
+      const result = RequestsResponseSchema.safeParse(body);
+      if (!result.success) throw new Error('The request service returned an invalid response.');
+      setRequests(result.data.requests);
+    } catch (loadError) {
+      if (loadError instanceof DOMException && loadError.name === 'AbortError') return;
+      setError(loadError instanceof Error ? loadError.message : 'We could not load your requests.');
+    } finally {
+      if (!signal.aborted) setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    setLoading(true);
-    const url = filter === 'all' ? '/api/client/requests' : `/api/client/requests?status=${filter}`;
-    fetch(url)
-      .then((r) => r.json())
-      .then(({ requests: data }) => setRequests(data ?? []))
-      .finally(() => setLoading(false));
-  }, [filter]);
+    const controller = new AbortController();
+    void loadRequests(controller.signal);
+    return () => controller.abort();
+  }, [attempt, loadRequests]);
+
+  const localIds = new Set(requests.map((request) => request.id));
+  const visibleTouchDeskRequests = touchDeskRequests.filter((request) => !localIds.has(request.id));
+  const localFiltered = requests.filter((request) => matchesFilter(request.status, filter));
+  const touchDeskFiltered = visibleTouchDeskRequests.filter((request) => matchesFilter(request.status, filter));
+  const linkedQuoteIds = new Set(visibleTouchDeskRequests.map((request) => request.quoteId).filter(Boolean));
+  const standaloneQuotes = touchDeskQuotes.filter((quote) => !linkedQuoteIds.has(quote.id));
+  const hasActivity = localFiltered.length > 0
+    || touchDeskFiltered.length > 0
+    || (filter === 'all' && standaloneQuotes.length > 0);
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-[var(--text)]">Requests</h1>
-          <p className="text-sm text-[var(--text-muted)] mt-0.5">Track quotations, invoices & delivery notes</p>
-        </div>
-        <Link
-          href="/client-dashboard/requests/new"
-          className="btn-primary text-sm font-semibold py-2.5 px-5 self-start sm:self-auto"
-        >
-          + New Request
-        </Link>
-      </div>
+      <AccountPageHeader
+        title="Requests & quotations"
+        description="Follow your request status and open quotations shared with your verified account email."
+        action={(
+          <Link
+            href={`/client-dashboard/requests/new?type=quote&division=${division}`}
+            className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold"
+          >
+            <AccountIcon name="plus" className="h-4 w-4" />
+            New request
+          </Link>
+        )}
+      />
 
-      {/* Filter tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-        {FILTERS.map((f) => (
+      <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter requests">
+        {FILTERS.map((item) => (
           <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wide transition-all ${
-              filter === f
-                ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm'
-                : 'bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--accent)]'
+            key={item.value}
+            type="button"
+            aria-pressed={filter === item.value}
+            onClick={() => setFilter(item.value)}
+            className={`min-h-10 shrink-0 rounded-full border px-4 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-focus)] ${
+              filter === item.value
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)]'
             }`}
           >
-            {f.replace('_', ' ')}
+            {item.label}
           </button>
         ))}
       </div>
 
-      {/* Loading skeletons */}
-      {loading && (
-        <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="h-24 rounded-2xl bg-[var(--surface)] animate-pulse" />)}
+      {error && (
+        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
+          <button type="button" onClick={() => setAttempt((current) => current + 1)} className="min-h-10 self-start text-sm font-semibold text-red-700 underline dark:text-red-300 sm:self-auto">
+            Try again
+          </button>
         </div>
       )}
 
-      {/* Empty */}
-      {!loading && requests.length === 0 && (
-        <div className="text-center py-16 rounded-2xl border border-dashed border-[var(--border)]">
-          <p className="text-4xl mb-3">📭</p>
-          <p className="text-sm font-medium text-[var(--text)]">No requests found</p>
-          <p className="text-xs text-[var(--text-muted)] mt-1 mb-5">Create your first request to get started</p>
-          <Link href="/client-dashboard/requests/new" className="btn-primary text-sm py-2.5 px-6">Create Request</Link>
+      {touchDeskError && (
+        <div role="status" className="flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-[var(--text)]">{touchDeskError}</p>
+          <button type="button" onClick={retryTouchDesk} className="min-h-10 self-start text-sm font-semibold text-[var(--accent-text)] underline sm:self-auto">
+            Retry live updates
+          </button>
         </div>
       )}
 
-      {/* List */}
-      {!loading && requests.length > 0 && (
-        <div className="space-y-3">
-          {requests.map((r) => (
-            <Link
-              key={r.id}
-              href={`/client-dashboard/requests/${r.id}`}
-              className="flex items-start justify-between gap-4 p-4 md:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group"
-            >
-              <div className="flex items-start gap-3 min-w-0">
-                <span className="text-2xl mt-0.5 shrink-0">{typeIcons[r.type] ?? '📋'}</span>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="text-xs font-mono text-[var(--text-muted)]">{r.reference_number}</span>
-                    <span className="text-xs text-[var(--text-muted)] capitalize border border-[var(--border)] px-1.5 py-0.5 rounded">
-                      {r.type.replace('_', ' ')}
-                    </span>
-                  </div>
-                  <p className="text-sm font-semibold text-[var(--text)] truncate">{r.title}</p>
-                  <p className="text-xs text-[var(--text-muted)] mt-0.5 line-clamp-1">{r.description}</p>
-                </div>
-              </div>
-              <div className="flex flex-col items-end gap-2 shrink-0">
-                <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full whitespace-nowrap ${statusColors[r.status] ?? ''}`}>
-                  {r.status.replace('_', ' ')}
-                </span>
-                <span className="text-xs text-[var(--text-muted)]">
-                  {new Date(r.created_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'short' })}
-                </span>
-              </div>
-            </Link>
+      {(loading || touchDeskLoading) && (
+        <div className="space-y-3" aria-label="Loading requests and quotations" aria-live="polite">
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="h-20 animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
           ))}
         </div>
+      )}
+
+      {!loading && !touchDeskLoading && hasActivity && (
+        <div className="space-y-8">
+          {localFiltered.length > 0 && (
+            <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+              <div className="border-b border-[var(--border)] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[var(--text)]">Account requests</h2>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">Requests and conversations started from your account.</p>
+              </div>
+              <ul className="divide-y divide-[var(--border)]">
+                {localFiltered.map((request) => (
+                  <li key={request.id}>
+                    <Link
+                      href={`/client-dashboard/requests/${request.id}?division=${division}`}
+                      className="flex min-h-20 items-center gap-4 px-4 py-4 transition-colors hover:bg-[var(--bg-soft)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-focus)] sm:px-5"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                        <AccountIcon name={requestIcon(request.type)} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-[var(--text)]">{request.title}</span>
+                        <span className="mt-1 block text-xs text-[var(--text-muted)]">
+                          {request.reference_number} · {request.division} · {formatDate(request.created_at)}
+                        </span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-2">
+                        <AccountStatusBadge status={request.status} />
+                        <AccountIcon name="chevron" className="hidden h-4 w-4 text-[var(--text-muted)] sm:block" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {touchDeskFiltered.length > 0 && (
+            <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+              <div className="border-b border-[var(--border)] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[var(--text)]">Website requests</h2>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">Live updates from the Touchline team.</p>
+              </div>
+              <ul className="divide-y divide-[var(--border)]">
+                {touchDeskFiltered.map((request) => {
+                  const quote = touchDeskQuotes.find((item) => item.id === request.quoteId);
+                  return (
+                    <li key={request.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                      <div className="flex min-w-0 items-start gap-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                          <AccountIcon name="quote" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-[var(--text)]">{request.title}</p>
+                          <p className="mt-1 text-xs text-[var(--text-muted)]">
+                            {request.referenceNumber} · {request.division} · {formatDate(request.createdAt)}
+                            {request.quantity ? ` · ${request.quantity}` : ''}
+                          </p>
+                          <div className="mt-2"><AccountStatusBadge status={quote?.status ?? request.status} /></div>
+                        </div>
+                      </div>
+                      {quote?.sharePath && (
+                        <a
+                          href={`https://desk.touchlineltd.co.ke${quote.sharePath}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                        >
+                          Open quotation
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
+          {filter === 'all' && standaloneQuotes.length > 0 && (
+            <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+              <div className="border-b border-[var(--border)] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[var(--text)]">Quotations</h2>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">Documents issued to this email address.</p>
+              </div>
+              <ul className="divide-y divide-[var(--border)]">
+                {standaloneQuotes.map((quote) => (
+                  <li key={quote.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                    <div className="flex min-w-0 items-start gap-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)]">
+                        <AccountIcon name="document" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-[var(--text)]">{quote.title || 'Quotation'}</p>
+                        <p className="mt-1 text-xs text-[var(--text-muted)]">{quote.number} · {quote.division}</p>
+                        <div className="mt-2"><AccountStatusBadge status={quote.status} /></div>
+                      </div>
+                    </div>
+                    {quote.sharePath && (
+                      <a
+                        href={`https://desk.touchlineltd.co.ke${quote.sharePath}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                      >
+                        Open quotation
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )}
+
+      {!loading && !touchDeskLoading && !hasActivity && (
+        <AccountEmptyState
+          icon="request"
+          title={filter === 'all' ? 'No requests yet' : 'No matching requests'}
+          description={filter === 'all'
+            ? 'When you request a quote or service with this account email, it will appear here.'
+            : 'Try another filter or send the team a new request.'}
+          action={filter === 'all' ? (
+            <Link href={`/client-dashboard/requests/new?type=quote&division=${division}`} className="btn-primary inline-flex min-h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold">
+              Start a quote request
+            </Link>
+          ) : undefined}
+        />
       )}
     </div>
   );
 }
-

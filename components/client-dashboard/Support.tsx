@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import AccountIcon, { type AccountIconName } from './AccountIcon';
+import { AccountPageHeader } from './AccountUI';
 
 const FAQS = [
   {
     q: 'How long does a quotation take?',
-    a: 'We typically respond to quotation requests within 24 business hours. For urgent requests, please mark your request as "Urgent" and we will prioritise it.',
+    a: 'The team reviews each request and contacts you to confirm the next steps. If timing is important, include your deadline in the request or contact us directly.',
   },
   {
-    q: 'How do I track my order?',
-    a: 'Once your request is approved, it becomes a project. You can track its progress under the Projects tab.',
+    q: 'How do I get an update on a request?',
+    a: 'Open the request from the Requests tab to review its status and message the Touchline team in the conversation.',
   },
   {
     q: 'Can I request changes after submitting?',
@@ -25,55 +27,68 @@ const FAQS = [
 ];
 
 export default function SupportView() {
+  const supportOptions: Array<{
+    title: string;
+    description: string;
+    href: string;
+    icon: AccountIconName;
+    external?: boolean;
+  }> = [
+    { title: 'Call Touchline', description: '+254 700 485400', href: 'tel:+254700485400', icon: 'phone' },
+    {
+      title: 'WhatsApp',
+      description: 'Message our support team',
+      href: buildWhatsAppUrl(buildWhatsAppMessage('I need help with my account. Please advise me on the next steps.')),
+      icon: 'message',
+      external: true,
+    },
+    { title: 'Email', description: 'info@touchlineltd.co.ke', href: 'mailto:info@touchlineltd.co.ke', icon: 'mail' },
+    { title: 'Submit a request', description: 'Send a question or service request', href: '/client-dashboard/requests/new?type=general', icon: 'request' },
+  ];
+
   return (
-    <div className="space-y-8 max-w-2xl">
-      <div>
-        <h1 className="text-2xl font-bold text-[var(--text)]">Support</h1>
-        <p className="text-sm text-[var(--text-muted)] mt-0.5">Get help and find answers to common questions</p>
-      </div>
+    <div className="mx-auto max-w-4xl space-y-6">
+      <AccountPageHeader
+        title="Support"
+        description="Choose the easiest way to reach the Touchline team or browse common questions."
+      />
 
       {/* Quick contact */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="tel:+254700485400"
-          className="flex items-center gap-4 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
-          <span className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-2xl group-hover:bg-[var(--accent)] transition-colors">📞</span>
-          <div>
-            <p className="font-semibold text-sm text-[var(--text)]">Call Us</p>
-            <p className="text-xs text-[var(--text-muted)]">+254 700 485400</p>
-          </div>
-        </a>
-        <a
-          href={buildWhatsAppUrl(buildWhatsAppMessage('I need help with my account. Please advise me on the next steps.'))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-4 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
-          <span className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-2xl group-hover:bg-[var(--accent)] transition-colors">💬</span>
-          <div>
-            <p className="font-semibold text-sm text-[var(--text)]">WhatsApp</p>
-            <p className="text-xs text-[var(--text-muted)]">Message our support team on WhatsApp</p>
-          </div>
-        </a>
-        <a href="mailto:info@touchlineltd.co.ke"
-          className="flex items-center gap-4 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
-          <span className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-2xl group-hover:bg-[var(--accent)] transition-colors">✉️</span>
-          <div>
-            <p className="font-semibold text-sm text-[var(--text)]">Email</p>
-            <p className="text-xs text-[var(--text-muted)]">info@touchlineltd.co.ke</p>
-          </div>
-        </a>
-        <Link href="/client-dashboard/requests/new?type=general"
-          className="flex items-center gap-4 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
-          <span className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-2xl group-hover:bg-[var(--accent)] transition-colors">📋</span>
-          <div>
-            <p className="font-semibold text-sm text-[var(--text)]">Submit Request</p>
-            <p className="text-xs text-[var(--text-muted)]">Create a support request</p>
-          </div>
-        </Link>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {supportOptions.map((option) => {
+          const content = (
+            <>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--accent-text)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]">
+                <AccountIcon name={option.icon} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-[var(--text)]">{option.title}</span>
+                <span className="mt-1 block truncate text-xs text-[var(--text-muted)]">{option.description}</span>
+              </span>
+              <AccountIcon name="chevron" className="ml-auto h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+            </>
+          );
+          const className = 'group flex min-h-20 items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-focus)] sm:p-5';
+
+          return option.external ? (
+            <a key={option.title} href={option.href} target="_blank" rel="noopener noreferrer" className={className}>
+              {content}
+            </a>
+          ) : option.href.startsWith('/') ? (
+            <Link key={option.title} href={option.href} className={className}>
+              {content}
+            </Link>
+          ) : (
+            <a key={option.title} href={option.href} className={className}>
+              {content}
+            </a>
+          );
+        })}
       </div>
 
       {/* FAQs */}
       <div>
-        <h2 className="text-sm font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">Frequently Asked Questions</h2>
+        <h2 className="mb-4 text-sm font-semibold text-[var(--text)]">Frequently asked questions</h2>
         <div className="space-y-3">
           {FAQS.map((faq, i) => (
             <details key={i} className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden">

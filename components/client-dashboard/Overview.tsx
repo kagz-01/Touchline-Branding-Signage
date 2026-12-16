@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
+import AccountIcon from './AccountIcon';
 
 type Stats = { pending_requests: number; unread_messages: number; total_documents: number; active_projects: number };
 type Request = { id: string; type: string; title: string; status: string; division: string; reference_number: string; created_at: string };
@@ -55,7 +56,7 @@ export default function Overview() {
       {/* Welcome */}
       <div>
         <h1 className="text-2xl md:text-3xl font-bold text-[var(--text)]">
-          Welcome back, {firstName} 👋
+          Welcome back, {firstName}
         </h1>
         <p className="text-sm text-[var(--text-muted)] mt-1">
           Here's what's happening with your projects.
@@ -131,7 +132,7 @@ export default function Overview() {
       {/* Empty state */}
       {!loading && requests.length === 0 && (
         <div className="text-center py-16 rounded-2xl border border-dashed border-[var(--border)]">
-          <p className="text-4xl mb-3">📋</p>
+          <AccountIcon name="request" className="mx-auto mb-3 h-8 w-8 text-[var(--text-muted)]" />
           <p className="text-sm font-medium text-[var(--text)]">No requests yet</p>
           <p className="text-xs text-[var(--text-muted)] mt-1 mb-5">Start by requesting a quotation, invoice or delivery note</p>
           <Link href="/client-dashboard/requests/new?type=quote" className="btn-primary text-sm font-semibold py-2.5 px-6">

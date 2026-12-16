@@ -46,8 +46,9 @@ export default function PrivacyPage() {
             <h2 className="font-display text-2xl mb-4">3. How we use your information</h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>To maintain your account and provide access to your profile and request history</li>
+              <li>To link website requests and quotations to your account when they are associated with your verified email address</li>
               <li>To verify email addresses and support password recovery</li>
-              <li>To respond to your enquiries and provide quotes</li>
+              <li>To manage website enquiries in our internal TouchDesk operations system, respond to you, and provide quotes</li>
               <li>To process orders and deliver products/services</li>
               <li>To send project updates and order confirmations</li>
               <li>To improve our website and services</li>
@@ -107,8 +108,8 @@ export default function PrivacyPage() {
             <h2 className="font-display text-2xl mb-4">8. Data retention</h2>
             <p>
               We retain your information for as long as necessary to provide our services and comply with
-              legal obligations. Enquiry data is retained for 12 months. Order data is retained for 7 years
-              as required by Kenyan tax law.
+              legal obligations. Enquiry records are retained for 12 months across TouchDesk and the
+              website admin queue. Order data is retained for 7 years as required by Kenyan tax law.
             </p>
           </section>
 

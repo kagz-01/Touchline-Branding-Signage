@@ -49,6 +49,13 @@ export default function AccountAccessFlow({
   };
 
   useEffect(() => {
+    if (mode !== 'register' || !window.location.hash.startsWith('#email=')) return;
+    const pendingEmail = new URLSearchParams(window.location.hash.slice(1)).get('email')?.trim();
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
+    if (pendingEmail && pendingEmail.length <= 254) setEmail(pendingEmail);
+  }, [mode]);
+
+  useEffect(() => {
     if (mode !== 'verify' || verificationStarted.current) return;
     verificationStarted.current = true;
 
