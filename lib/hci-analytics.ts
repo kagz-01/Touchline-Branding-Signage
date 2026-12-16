@@ -20,7 +20,9 @@ type HciAnalyticsEvent =
   | { name: 'apparel_specification_quote_started' }
   | { name: 'apparel_specification_quote_submitted' }
   | { name: 'branding_color_preview_quote_started' }
-  | { name: 'branding_color_preview_quote_submitted' };
+  | { name: 'branding_color_preview_quote_submitted' }
+  | { name: 'branding_delivery_quote_started' }
+  | { name: 'branding_delivery_quote_submitted' };
 
 export function trackHciEvent(event: HciAnalyticsEvent): void {
   switch (event.name) {
@@ -47,6 +49,8 @@ export function trackHciEvent(event: HciAnalyticsEvent): void {
     case 'apparel_specification_quote_submitted':
     case 'branding_color_preview_quote_started':
     case 'branding_color_preview_quote_submitted':
+    case 'branding_delivery_quote_started':
+    case 'branding_delivery_quote_submitted':
       track(event.name);
   }
 }

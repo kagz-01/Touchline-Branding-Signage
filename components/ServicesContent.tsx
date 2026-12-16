@@ -20,7 +20,7 @@ import { FastQuoteWidget } from './FastQuoteWidget';
 import { ApparelSpecificationGuide } from './ApparelSpecificationGuide';
 import { BrandingBudgetPlanner } from './BrandingBudgetPlanner';
 import { BrandColorPreview } from './BrandColorPreview';
-import { TurnaroundDeliveryScheduler } from './TurnaroundDeliveryScheduler';
+import { DeliveryPlanningRequest } from './DeliveryPlanningRequest';
 import { ProductDetailsDialog, type ProductDetails } from './ProductDetailsDialog';
 
 type BrandingCapability = ProductDetails & {
@@ -281,7 +281,7 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
             href="#turnaround-scheduler"
             className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--bg-soft)] border border-[var(--border)] transition-all whitespace-nowrap shadow-xs"
           >
-            Delivery Scheduler
+            Delivery Planning
           </a>
           <a
             href="#methods-guide"
@@ -459,25 +459,25 @@ export function ServicesContent({ brand }: { brand: BrandConfig }) {
         </div>
       </section>
 
-      {/* ── 7. INNOVATIVE FEATURE 4: TURNAROUND & DELIVERY SCHEDULER */}
+      {/* ── 7. DELIVERY PLANNING REQUEST ─────────────────────────── */}
       <section id="turnaround-scheduler" className="section-py bg-[var(--bg)] scroll-section border-b border-[var(--border)]">
         <div className="max-w-content mx-auto px-6">
           <Reveal>
             <div className="text-center mb-12">
               <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-text)] block mb-2 font-semibold">
-                Multi-county Delivery Planning
+                Delivery details for your quote
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[var(--text)] mb-4">
-                Turnaround & <span className="grad-text">County Delivery Scheduler</span>
+                <span className="grad-text">Delivery Planning Request</span>
               </h2>
               <p className="text-lead max-w-2xl mx-auto">
-                Select a destination region and batch size for an indicative production and transit timeline. Confirm availability and dates with your quote.
+                Share your delivery location, quantity, and preferred date. We confirm production capacity, delivery options, and timing in your quote.
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={100}>
-            <TurnaroundDeliveryScheduler />
+            <DeliveryPlanningRequest />
           </Reveal>
         </div>
       </section>

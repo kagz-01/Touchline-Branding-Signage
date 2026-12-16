@@ -72,6 +72,8 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     searchParams?.get('source') === 'apparel-specification-guide';
   const isBrandingColorPreviewQuote =
     searchParams?.get('source') === 'branding-color-preview';
+  const isBrandingDeliveryQuote =
+    searchParams?.get('source') === 'branding-delivery-planner';
 
   const initialDivision = (brand.id === 'signage' ? 'signage' : 'branding') as 'branding' | 'signage';
   const [division, setDivision] = useState<'branding' | 'signage'>(initialDivision);
@@ -118,6 +120,9 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     if (isBrandingColorPreviewQuote) {
       trackHciEvent({ name: 'branding_color_preview_quote_started' });
     }
+    if (isBrandingDeliveryQuote) {
+      trackHciEvent({ name: 'branding_delivery_quote_started' });
+    }
   }, [
     preselectedService,
     prefilledBrief,
@@ -128,6 +133,7 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
     isBrandingMethodQuote,
     isApparelSpecificationQuote,
     isBrandingColorPreviewQuote,
+    isBrandingDeliveryQuote,
     trackQuoteStart,
   ]);
 
@@ -286,6 +292,9 @@ export function BookingForm({ brand }: { brand: BrandConfig }) {
       }
       if (isBrandingColorPreviewQuote) {
         trackHciEvent({ name: 'branding_color_preview_quote_submitted' });
+      }
+      if (isBrandingDeliveryQuote) {
+        trackHciEvent({ name: 'branding_delivery_quote_submitted' });
       }
       setStatus('sent');
     } catch (err) {
